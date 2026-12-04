@@ -3,7 +3,6 @@ if (!defined('ABSPATH')) {
     exit;
 }
 // phpcs:disable WordPress.DB.DirectDatabaseQuery -- reads/writes the plugin's own custom tables; results are cached where reused.
-// phpcs:disable WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- IN() placeholders are built dynamically.
 
 /**
  * Change queue: every SEO change goes through propose → (approve) → apply, keeps the before/after
@@ -154,6 +153,9 @@ final class AISRM_Changes {
 
     public static function get($id) {
         global $wpdb;
+        if (!is_numeric($id)) {
+            return null;
+        }
         return $wpdb->get_row($wpdb->prepare('SELECT * FROM %i WHERE id = %d', AISRM_Install::table('changes'), $id));
     }
 

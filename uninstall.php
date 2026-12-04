@@ -30,8 +30,13 @@ if (empty($aisrm_settings['delete_on_uninstall'])) {
 
 global $wpdb;
 foreach (['changes', 'log', 'keywords', 'rank_history', 'crawl', 'snapshots', 'ai_history'] as $aisrm_table) {
-    $wpdb->query('DROP TABLE IF EXISTS ' . $wpdb->prefix . 'aisrm_' . $aisrm_table); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- fixed table names.
+    $wpdb->query($wpdb->prepare('DROP TABLE IF EXISTS %i', $wpdb->prefix . 'aisrm_' . $aisrm_table)); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.SchemaChange -- removes the plugin's own tables.
 }
-$wpdb->query("DELETE FROM {$wpdb->options} WHERE option_name LIKE 'aisrm\\_%' OR option_name LIKE '\\_transient\\_aisrm\\_%' OR option_name LIKE '\\_transient\\_timeout\\_aisrm\\_%'");
+$wpdb->query($wpdb->prepare(
+    "DELETE FROM {$wpdb->options} WHERE option_name LIKE %s OR option_name LIKE %s OR option_name LIKE %s",
+    $wpdb->esc_like('aisrm_') . '%',
+    $wpdb->esc_like('_transient_aisrm_') . '%',
+    $wpdb->esc_like('_transient_timeout_aisrm_') . '%'
+));
 $wpdb->query("DELETE FROM {$wpdb->postmeta} WHERE meta_key IN ('_aisrm_cwv', '_aisrm_schema')");
 // Image backups are kept on purpose (uploads/aisrm-backups) so originals are never lost by an uninstall.

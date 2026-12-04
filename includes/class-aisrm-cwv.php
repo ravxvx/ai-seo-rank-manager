@@ -3,7 +3,6 @@ if (!defined('ABSPATH')) {
     exit;
 }
 // phpcs:disable WordPress.DB.DirectDatabaseQuery -- reads/writes the plugin's own custom tables; results are cached where reused.
-// phpcs:disable WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- IN() placeholders are built dynamically.
 
 /**
  * Core Web Vitals per URL from the PageSpeed Insights API v5:

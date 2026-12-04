@@ -6,7 +6,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-04 22:54+0000\n"
+"POT-Creation-Date: 2026-12-04 23:14+0000\n"
 "X-Domain: ai-seo-rank-manager\n"
 
 #: ai-seo-rank-manager.php:23
@@ -53,19 +53,19 @@ msgstr ""
 msgid "Generate suggestions"
 msgstr ""
 
-#: assets/editor.js:77 includes/class-aisrm-panels.php:200 includes/class-aisrm-panels.php:739
+#: assets/editor.js:77 includes/class-aisrm-panels.php:202 includes/class-aisrm-panels.php:741
 msgid "SEO title"
 msgstr ""
 
-#: assets/editor.js:78 includes/class-aisrm-panels.php:200
+#: assets/editor.js:78 includes/class-aisrm-panels.php:202
 msgid "Meta description"
 msgstr ""
 
-#: assets/editor.js:79 includes/class-aisrm-panels.php:200 includes/class-aisrm-panels.php:739
+#: assets/editor.js:79 includes/class-aisrm-panels.php:202 includes/class-aisrm-panels.php:741
 msgid "Focus keyword"
 msgstr ""
 
-#: assets/editor.js:80 includes/class-aisrm-ajax.php:286 includes/class-aisrm-ajax.php:301 includes/class-aisrm-ajax.php:407 includes/class-aisrm-panels.php:498 includes/class-aisrm-panels.php:529
+#: assets/editor.js:80 includes/class-aisrm-ajax.php:286 includes/class-aisrm-ajax.php:301 includes/class-aisrm-ajax.php:407 includes/class-aisrm-panels.php:500 includes/class-aisrm-panels.php:531
 msgid "Intent"
 msgstr ""
 
@@ -93,7 +93,7 @@ msgstr ""
 msgid "Technical SEO"
 msgstr ""
 
-#: includes/class-aisrm-admin.php:30 includes/class-aisrm-panels.php:202
+#: includes/class-aisrm-admin.php:30 includes/class-aisrm-panels.php:204
 msgid "Content"
 msgstr ""
 
@@ -197,7 +197,7 @@ msgstr ""
 msgid "Google Analytics 4"
 msgstr ""
 
-#: includes/class-aisrm-admin.php:150 includes/class-aisrm-panels.php:453
+#: includes/class-aisrm-admin.php:150 includes/class-aisrm-panels.php:455
 msgid "Long-term history"
 msgstr ""
 
@@ -319,11 +319,11 @@ msgstr ""
 msgid "Add keyword"
 msgstr ""
 
-#: includes/class-aisrm-admin.php:227 includes/class-aisrm-panels.php:576
+#: includes/class-aisrm-admin.php:227 includes/class-aisrm-panels.php:578
 msgid "Site crawl"
 msgstr ""
 
-#: includes/class-aisrm-admin.php:227 includes/class-aisrm-panels.php:627
+#: includes/class-aisrm-admin.php:227 includes/class-aisrm-panels.php:629
 msgid "All issues"
 msgstr ""
 
@@ -443,7 +443,7 @@ msgstr ""
 msgid "Audit every image: ALT text, weight, dimensions, file names and formats."
 msgstr ""
 
-#: includes/class-aisrm-admin.php:311 includes/class-aisrm-panels.php:818
+#: includes/class-aisrm-admin.php:311 includes/class-aisrm-panels.php:820
 msgid "Store audit"
 msgstr ""
 
@@ -504,7 +504,7 @@ msgstr ""
 msgid "Rejected"
 msgstr ""
 
-#: includes/class-aisrm-admin.php:324 includes/class-aisrm-panels.php:752
+#: includes/class-aisrm-admin.php:324 includes/class-aisrm-panels.php:754
 msgid "All"
 msgstr ""
 
@@ -644,7 +644,7 @@ msgstr ""
 msgid "Credentials → Create OAuth client ID → Web application. Authorised redirect URI:"
 msgstr ""
 
-#: includes/class-aisrm-admin.php:419 includes/class-aisrm-panels.php:936
+#: includes/class-aisrm-admin.php:419 includes/class-aisrm-panels.php:938
 msgid "CONNECTED"
 msgstr ""
 
@@ -802,6 +802,10 @@ msgstr ""
 msgid "Slack incoming webhook URL (optional)"
 msgstr ""
 
+#: includes/class-aisrm-admin.php:457
+msgid "Paste the Slack incoming webhook URL"
+msgstr ""
+
 #: includes/class-aisrm-admin.php:458
 msgid "Background jobs run via Action Scheduler."
 msgstr ""
@@ -862,7 +866,7 @@ msgstr ""
 msgid "Save settings"
 msgstr ""
 
-#: includes/class-aisrm-admin.php:483 includes/class-aisrm-ajax.php:40 includes/class-aisrm-ajax.php:516 includes/class-aisrm-panels.php:35
+#: includes/class-aisrm-admin.php:483 includes/class-aisrm-ajax.php:40 includes/class-aisrm-ajax.php:516 includes/class-aisrm-panels.php:34
 msgid "Permission denied."
 msgstr ""
 
@@ -883,15 +887,15 @@ msgstr ""
 msgid "Real Google queries for this URL (28 days)"
 msgstr ""
 
-#: includes/class-aisrm-ajax.php:108 includes/class-aisrm-panels.php:283 includes/class-aisrm-panels.php:352
+#: includes/class-aisrm-ajax.php:108 includes/class-aisrm-panels.php:285 includes/class-aisrm-panels.php:354
 msgid "Query"
 msgstr ""
 
-#: includes/class-aisrm-ajax.php:108 includes/class-aisrm-panels.php:224 includes/class-aisrm-panels.php:283 includes/class-aisrm-panels.php:307 includes/class-aisrm-panels.php:352 includes/class-aisrm-reports.php:147
+#: includes/class-aisrm-ajax.php:108 includes/class-aisrm-panels.php:226 includes/class-aisrm-panels.php:285 includes/class-aisrm-panels.php:309 includes/class-aisrm-panels.php:354 includes/class-aisrm-reports.php:146
 msgid "Clicks"
 msgstr ""
 
-#: includes/class-aisrm-ajax.php:108 includes/class-aisrm-panels.php:283 includes/class-aisrm-panels.php:352
+#: includes/class-aisrm-ajax.php:108 includes/class-aisrm-panels.php:285 includes/class-aisrm-panels.php:354
 msgid "Impr."
 msgstr ""
 
@@ -1012,11 +1016,11 @@ msgstr ""
 msgid "All positions checked."
 msgstr ""
 
-#: includes/class-aisrm-ajax.php:286 includes/class-aisrm-ajax.php:301 includes/class-aisrm-panels.php:498 includes/class-aisrm-panels.php:529 includes/class-aisrm-panels.php:726
+#: includes/class-aisrm-ajax.php:286 includes/class-aisrm-ajax.php:301 includes/class-aisrm-panels.php:500 includes/class-aisrm-panels.php:531 includes/class-aisrm-panels.php:728
 msgid "Keyword"
 msgstr ""
 
-#: includes/class-aisrm-ajax.php:286 includes/class-aisrm-ajax.php:301 includes/class-aisrm-panels.php:498 includes/class-aisrm-panels.php:529 includes/class-aisrm-panels.php:726
+#: includes/class-aisrm-ajax.php:286 includes/class-aisrm-ajax.php:301 includes/class-aisrm-panels.php:500 includes/class-aisrm-panels.php:531 includes/class-aisrm-panels.php:728
 msgid "Volume"
 msgstr ""
 
@@ -1032,7 +1036,7 @@ msgstr ""
 msgid "Enter a valid domain."
 msgstr ""
 
-#: includes/class-aisrm-ajax.php:301 includes/class-aisrm-panels.php:529
+#: includes/class-aisrm-ajax.php:301 includes/class-aisrm-panels.php:531
 msgid "Trend"
 msgstr ""
 
@@ -1052,11 +1056,11 @@ msgstr ""
 msgid "Field LCP · INP · CLS"
 msgstr ""
 
-#: includes/class-aisrm-ajax.php:328 includes/class-aisrm-panels.php:675
+#: includes/class-aisrm-ajax.php:328 includes/class-aisrm-panels.php:677
 msgid "Lab score"
 msgstr ""
 
-#: includes/class-aisrm-ajax.php:328 includes/class-aisrm-panels.php:675
+#: includes/class-aisrm-ajax.php:328 includes/class-aisrm-panels.php:677
 msgid "Tested"
 msgstr ""
 
@@ -1069,11 +1073,11 @@ msgstr ""
 msgid "Enter a URL."
 msgstr ""
 
-#: includes/class-aisrm-ajax.php:347 includes/class-aisrm-panels.php:390
+#: includes/class-aisrm-ajax.php:347 includes/class-aisrm-panels.php:392
 msgid "Verdict"
 msgstr ""
 
-#: includes/class-aisrm-ajax.php:347 includes/class-aisrm-panels.php:390
+#: includes/class-aisrm-ajax.php:347 includes/class-aisrm-panels.php:392
 msgid "Coverage"
 msgstr ""
 
@@ -1117,7 +1121,7 @@ msgstr ""
 msgid "Value"
 msgstr ""
 
-#: includes/class-aisrm-ajax.php:368 includes/class-aisrm-ajax.php:372 includes/class-aisrm-panels.php:688
+#: includes/class-aisrm-ajax.php:368 includes/class-aisrm-ajax.php:372 includes/class-aisrm-panels.php:690
 msgid "Propose link"
 msgstr ""
 
@@ -1125,7 +1129,7 @@ msgstr ""
 msgid "Links to add in this post"
 msgstr ""
 
-#: includes/class-aisrm-ajax.php:374 includes/class-aisrm-ajax.php:375 includes/class-aisrm-panels.php:568
+#: includes/class-aisrm-ajax.php:374 includes/class-aisrm-ajax.php:375 includes/class-aisrm-panels.php:570
 msgid "Anchor"
 msgstr ""
 
@@ -1224,1485 +1228,1485 @@ msgstr ""
 msgid "✓ Connection works."
 msgstr ""
 
-#: includes/class-aisrm-alerts.php:23
+#: includes/class-aisrm-alerts.php:22
 #, php-format
 msgid "Ranking drop: \"%1$s\" moved from %2$d to %3$s"
 msgstr ""
 
-#: includes/class-aisrm-alerts.php:48
+#: includes/class-aisrm-alerts.php:47
 #, php-format
 msgid "Search Console clicks fell %1$s%% week over week (%2$d → %3$d)."
 msgstr ""
 
-#: includes/class-aisrm-alerts.php:71
+#: includes/class-aisrm-alerts.php:70
 #, php-format
 msgid "Indexing problem: %1$s – %2$s"
 msgstr ""
 
-#: includes/class-aisrm-alerts.php:99
+#: includes/class-aisrm-alerts.php:98
 #, php-format
 msgid "[%s] SEO alerts"
 msgstr ""
 
-#: includes/class-aisrm-alerts.php:35
+#: includes/class-aisrm-alerts.php:34
 #, php-format
 msgid "%1$d new broken page (404) found by the crawler: %2$s"
 msgid_plural "%1$d new broken pages (404) found by the crawler: %2$s"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-aisrm-panels.php:32
+#: includes/class-aisrm-panels.php:31
 msgid "Unknown panel."
 msgstr ""
 
-#: includes/class-aisrm-panels.php:46
+#: includes/class-aisrm-panels.php:45
 msgid "Google Search Console is not connected"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:46
+#: includes/class-aisrm-panels.php:45
 msgid "Connect your Google account to see real clicks, impressions, positions and queries."
 msgstr ""
 
-#: includes/class-aisrm-panels.php:46
+#: includes/class-aisrm-panels.php:45
 msgid "Connect Google"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:49
+#: includes/class-aisrm-panels.php:48
 msgid "No Search Console property selected"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:49
+#: includes/class-aisrm-panels.php:48
 msgid "Choose the property for this site in Settings → Google."
 msgstr ""
 
-#: includes/class-aisrm-panels.php:49
+#: includes/class-aisrm-panels.php:48
 msgid "Open settings"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:56
+#: includes/class-aisrm-panels.php:55
 msgid "GA4 is not connected"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:56
+#: includes/class-aisrm-panels.php:55
 msgid "Connect Google and choose a GA4 property to see traffic, sources and key events."
 msgstr ""
 
-#: includes/class-aisrm-panels.php:56
+#: includes/class-aisrm-panels.php:55
 msgid "Connect GA4"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:117 includes/class-aisrm-panels.php:119
+#: includes/class-aisrm-panels.php:119 includes/class-aisrm-panels.php:121
 msgid "ORGANIC CLICKS (28 DAYS)"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:119
+#: includes/class-aisrm-panels.php:121
 msgid "vs previous 28 days · Search Console"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:120 includes/class-aisrm-panels.php:246
+#: includes/class-aisrm-panels.php:122 includes/class-aisrm-panels.php:248
 msgid "AVG. POSITION"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:120
+#: includes/class-aisrm-panels.php:122
 #, php-format
 msgid "%s impressions"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:123
+#: includes/class-aisrm-panels.php:125
 msgid "ORGANIC CLICKS"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:123
+#: includes/class-aisrm-panels.php:125
 msgid "Search Console not connected"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:133 includes/class-aisrm-panels.php:138
+#: includes/class-aisrm-panels.php:135 includes/class-aisrm-panels.php:140
 msgid "ORGANIC SESSIONS (GA4)"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:138
+#: includes/class-aisrm-panels.php:140
 #, php-format
 msgid "%s key events"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:141
+#: includes/class-aisrm-panels.php:143
 msgid "ORGANIC SESSIONS"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:141
+#: includes/class-aisrm-panels.php:143
 msgid "GA4 not connected"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:144
+#: includes/class-aisrm-panels.php:146
 msgid "SEO METADATA SCORE"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:146
+#: includes/class-aisrm-panels.php:148
 msgid "Title, description and focus keyword coverage (not a Google score)"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:150
+#: includes/class-aisrm-panels.php:152
 msgid "NEEDS ATTENTION"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:152
+#: includes/class-aisrm-panels.php:154
 msgid "Items missing SEO title or description"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:159
+#: includes/class-aisrm-panels.php:161
 msgid "Workspace status"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:159
+#: includes/class-aisrm-panels.php:161
 msgid "Connections, queue and alerts"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:165 includes/class-aisrm-panels.php:166
+#: includes/class-aisrm-panels.php:167 includes/class-aisrm-panels.php:168
 msgid "Not connected"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:167 includes/class-aisrm-panels.php:168
+#: includes/class-aisrm-panels.php:169 includes/class-aisrm-panels.php:170
 #, php-format
 msgid "$%s spent this month"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:167
+#: includes/class-aisrm-panels.php:169
 msgid "Not configured"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:168
+#: includes/class-aisrm-panels.php:170
 msgid "API key missing"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:170
+#: includes/class-aisrm-panels.php:172
 msgid "Approval queue"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:170
+#: includes/class-aisrm-panels.php:172
 #, php-format
 msgid "%d change(s) waiting"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:174
+#: includes/class-aisrm-panels.php:176
 msgid "Technical health"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:174
+#: includes/class-aisrm-panels.php:176
 #, php-format
 msgid "Crawl health %1$d/100 · %2$d errors"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:174 includes/class-aisrm-panels.php:578
+#: includes/class-aisrm-panels.php:176 includes/class-aisrm-panels.php:580
 msgid "No crawl yet"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:177
+#: includes/class-aisrm-panels.php:179
 msgid "Latest alerts"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:184
+#: includes/class-aisrm-panels.php:186
 msgid "Posts"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:184
+#: includes/class-aisrm-panels.php:186
 msgid "Pages"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:184 includes/class-aisrm-panels.php:821 includes/class-aisrm-panels.php:838
+#: includes/class-aisrm-panels.php:186 includes/class-aisrm-panels.php:823 includes/class-aisrm-panels.php:840
 msgid "Products"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:197
+#: includes/class-aisrm-panels.php:199
 msgid "Metadata set"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:197
+#: includes/class-aisrm-panels.php:199
 msgid "Needs review"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:197
+#: includes/class-aisrm-panels.php:199
 msgid "Review →"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:199
+#: includes/class-aisrm-panels.php:201
 msgid "Rank Math metadata coverage"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:199
+#: includes/class-aisrm-panels.php:201
 msgid "Counted per published item. \"Needs attention\" = items missing an SEO title or meta description."
 msgstr ""
 
-#: includes/class-aisrm-panels.php:200 includes/class-aisrm-panels.php:202 includes/class-aisrm-panels.php:568 includes/class-aisrm-panels.php:693
+#: includes/class-aisrm-panels.php:202 includes/class-aisrm-panels.php:204 includes/class-aisrm-panels.php:570 includes/class-aisrm-panels.php:695
 msgid "Type"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:200
+#: includes/class-aisrm-panels.php:202
 msgid "Needs attention"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:201
+#: includes/class-aisrm-panels.php:203
 msgid "Recently updated content"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:202
+#: includes/class-aisrm-panels.php:204
 msgid "Updated"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:202
+#: includes/class-aisrm-panels.php:204
 msgid "No published content found."
 msgstr ""
 
-#: includes/class-aisrm-panels.php:209 includes/class-aisrm-panels.php:215 includes/class-aisrm-panels.php:223
+#: includes/class-aisrm-panels.php:211 includes/class-aisrm-panels.php:217 includes/class-aisrm-panels.php:225
 msgid "Organic search trend"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:223
+#: includes/class-aisrm-panels.php:225
 #, php-format
 msgid "Daily clicks, %1$s – %2$s (Search Console)"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:243
+#: includes/class-aisrm-panels.php:245
 msgid "CLICKS"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:244
+#: includes/class-aisrm-panels.php:246
 msgid "IMPRESSIONS"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:245 includes/class-aisrm-reports.php:149
+#: includes/class-aisrm-panels.php:247 includes/class-aisrm-reports.php:148
 msgid "CTR"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:247
+#: includes/class-aisrm-panels.php:249
 #, php-format
 msgid "%1$s – %2$s compared with %3$s – %4$s. Search Console data is 2–3 days behind."
 msgstr ""
 
-#: includes/class-aisrm-panels.php:261
+#: includes/class-aisrm-panels.php:263
 msgid "Clicks: current vs previous period"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:261
+#: includes/class-aisrm-panels.php:263
 msgid "Current"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:261
+#: includes/class-aisrm-panels.php:263
 msgid "Previous"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:268 includes/class-aisrm-reports.php:152
+#: includes/class-aisrm-panels.php:270 includes/class-aisrm-reports.php:151
 msgid "Top pages"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:268 includes/class-aisrm-reports.php:152
+#: includes/class-aisrm-panels.php:270 includes/class-aisrm-reports.php:151
 msgid "Top queries"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:283
+#: includes/class-aisrm-panels.php:285
 #, php-format
 msgid "%d rows · sorted by clicks"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:283 includes/class-aisrm-panels.php:307 includes/class-aisrm-panels.php:352 includes/class-aisrm-panels.php:693
+#: includes/class-aisrm-panels.php:285 includes/class-aisrm-panels.php:309 includes/class-aisrm-panels.php:354 includes/class-aisrm-panels.php:695
 msgid "Page"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:283 includes/class-aisrm-panels.php:307 includes/class-aisrm-panels.php:352 includes/class-aisrm-panels.php:498 includes/class-aisrm-reports.php:156
+#: includes/class-aisrm-panels.php:285 includes/class-aisrm-panels.php:309 includes/class-aisrm-panels.php:354 includes/class-aisrm-panels.php:500 includes/class-aisrm-reports.php:155
 msgid "Position"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:283
+#: includes/class-aisrm-panels.php:285
 msgid "Search Console returned no rows for this period."
 msgstr ""
 
-#: includes/class-aisrm-panels.php:287
+#: includes/class-aisrm-panels.php:289
 msgid "Content decay – pages losing clicks"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:303 includes/class-aisrm-panels.php:349
+#: includes/class-aisrm-panels.php:305 includes/class-aisrm-panels.php:351
 msgid "Optimise →"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:306
+#: includes/class-aisrm-panels.php:308
 #, php-format
 msgid "Drop ≥ 25%% vs previous period, pages with ≥ 10 clicks before. %1$s – %2$s."
 msgstr ""
 
-#: includes/class-aisrm-panels.php:307 includes/class-aisrm-reports.php:148
+#: includes/class-aisrm-panels.php:309 includes/class-aisrm-reports.php:147
 msgid "Impressions"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:307
+#: includes/class-aisrm-panels.php:309
 msgid "Last updated"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:307
+#: includes/class-aisrm-panels.php:309
 msgid "No significant drops found. 🎉"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:311
+#: includes/class-aisrm-panels.php:313
 msgid "Pages losing traffic"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:320
+#: includes/class-aisrm-panels.php:322
 msgid "No significant click drops in the last 28 days."
 msgstr ""
 
-#: includes/class-aisrm-panels.php:323
+#: includes/class-aisrm-panels.php:325
 #, php-format
 msgid "%1$d → %2$d clicks"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:323
+#: includes/class-aisrm-panels.php:325
 msgid "optimise"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:329
+#: includes/class-aisrm-panels.php:331
 msgid "Striking-distance opportunities"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:351
+#: includes/class-aisrm-panels.php:353
 msgid "Queries ranking 4–20 with ≥ 50 impressions: small improvements here bring the fastest gains."
 msgstr ""
 
-#: includes/class-aisrm-panels.php:352
+#: includes/class-aisrm-panels.php:354
 msgid "No striking-distance queries in this period."
 msgstr ""
 
-#: includes/class-aisrm-panels.php:356
+#: includes/class-aisrm-panels.php:358
 msgid "Sitemaps in Search Console"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:374
+#: includes/class-aisrm-panels.php:376
 msgid "PENDING"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:376
+#: includes/class-aisrm-panels.php:378
 msgid "Sitemap"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:376
+#: includes/class-aisrm-panels.php:378
 msgid "Last read"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:376
+#: includes/class-aisrm-panels.php:378
 msgid "Submitted URLs"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:376
+#: includes/class-aisrm-panels.php:378
 msgid "Errors"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:376
+#: includes/class-aisrm-panels.php:378
 msgid "Warnings"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:376
+#: includes/class-aisrm-panels.php:378
 msgid "No sitemaps submitted in Search Console."
 msgstr ""
 
-#: includes/class-aisrm-panels.php:389
+#: includes/class-aisrm-panels.php:391
 msgid "Automatic index monitoring"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:389
+#: includes/class-aisrm-panels.php:391
 msgid "Your top Search Console pages are inspected in rotation (5 per day) when alerts are enabled."
 msgstr ""
 
-#: includes/class-aisrm-panels.php:390 includes/class-aisrm-panels.php:498
+#: includes/class-aisrm-panels.php:392 includes/class-aisrm-panels.php:500
 msgid "Checked"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:390
+#: includes/class-aisrm-panels.php:392
 msgid "No checks yet."
 msgstr ""
 
-#: includes/class-aisrm-panels.php:401
+#: includes/class-aisrm-panels.php:403
 msgid "Check that the Google Analytics Data API is enabled and the account has access to the property."
 msgstr ""
 
-#: includes/class-aisrm-panels.php:414
+#: includes/class-aisrm-panels.php:416
 msgid "Traffic by channel"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:414
+#: includes/class-aisrm-panels.php:416
 #, php-format
 msgid "%1$s – %2$s vs previous period (GA4)"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:415 includes/class-aisrm-panels.php:926
+#: includes/class-aisrm-panels.php:417 includes/class-aisrm-panels.php:928
 msgid "Channel"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:415 includes/class-aisrm-panels.php:428 includes/class-aisrm-panels.php:436
+#: includes/class-aisrm-panels.php:417 includes/class-aisrm-panels.php:430 includes/class-aisrm-panels.php:438
 msgid "Sessions"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:415
+#: includes/class-aisrm-panels.php:417
 msgid "Users"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:415
+#: includes/class-aisrm-panels.php:417
 msgid "Engagement rate"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:415 includes/class-aisrm-panels.php:428 includes/class-aisrm-panels.php:436 includes/class-aisrm-reports.php:173
+#: includes/class-aisrm-panels.php:417 includes/class-aisrm-panels.php:430 includes/class-aisrm-panels.php:438 includes/class-aisrm-reports.php:172
 msgid "Key events"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:415
+#: includes/class-aisrm-panels.php:417
 msgid "No sessions recorded."
 msgstr ""
 
-#: includes/class-aisrm-panels.php:421
+#: includes/class-aisrm-panels.php:423
 msgid "Organic sessions per day"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:421 includes/class-aisrm-reports.php:171
+#: includes/class-aisrm-panels.php:423 includes/class-aisrm-reports.php:170
 msgid "Organic sessions"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:428
+#: includes/class-aisrm-panels.php:430
 msgid "Organic landing pages"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:428
+#: includes/class-aisrm-panels.php:430
 msgid "Landing page"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:428
+#: includes/class-aisrm-panels.php:430
 msgid "Engaged"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:436
+#: includes/class-aisrm-panels.php:438
 msgid "Sources / medium"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:436
+#: includes/class-aisrm-panels.php:438
 msgid "Source / medium"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:445
+#: includes/class-aisrm-panels.php:447
 msgid "Key events (conversions)"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:445
+#: includes/class-aisrm-panels.php:447
 msgid "Event"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:445
+#: includes/class-aisrm-panels.php:447
 msgid "Count"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:445
+#: includes/class-aisrm-panels.php:447
 msgid "No key events are marked in GA4 (Admin → Events → Mark as key event)."
 msgstr ""
 
-#: includes/class-aisrm-panels.php:453
+#: includes/class-aisrm-panels.php:455
 msgid "Daily snapshots stored by this plugin (kept beyond Search Console's 16-month limit)."
 msgstr ""
 
-#: includes/class-aisrm-panels.php:455
+#: includes/class-aisrm-panels.php:457
 msgid "No snapshots yet"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:455
+#: includes/class-aisrm-panels.php:457
 msgid "Snapshots are recorded once a day after Google is connected."
 msgstr ""
 
-#: includes/class-aisrm-panels.php:459
+#: includes/class-aisrm-panels.php:461
 msgid "GSC clicks"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:462
+#: includes/class-aisrm-panels.php:464
 msgid "GA4 organic sessions"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:472
+#: includes/class-aisrm-panels.php:474
 msgid "Update volume & difficulty"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:472
+#: includes/class-aisrm-panels.php:474
 msgid "This makes a paid DataForSEO request. Continue?"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:472
+#: includes/class-aisrm-panels.php:474
 msgid "Check positions now"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:472
+#: includes/class-aisrm-panels.php:474
 msgid "This makes one paid SERP request per keyword. Continue?"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:473
+#: includes/class-aisrm-panels.php:475
 msgid "Tracked keywords"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:473
+#: includes/class-aisrm-panels.php:475
 #, php-format
 msgid "%d keywords"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:475
+#: includes/class-aisrm-panels.php:477
 msgid "Last rank check stopped: "
 msgstr ""
 
-#: includes/class-aisrm-panels.php:478
+#: includes/class-aisrm-panels.php:480
 msgid "Rank check is running in the background…"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:484 includes/class-aisrm-panels.php:724
+#: includes/class-aisrm-panels.php:486 includes/class-aisrm-panels.php:726
 msgid "not checked"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:495
+#: includes/class-aisrm-panels.php:497
 msgid "Stop tracking this keyword? History is kept."
 msgstr ""
 
-#: includes/class-aisrm-panels.php:498
+#: includes/class-aisrm-panels.php:500
 msgid "History"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:498
+#: includes/class-aisrm-panels.php:500
 msgid "No keywords tracked yet. Add one above."
 msgstr ""
 
-#: includes/class-aisrm-panels.php:510
+#: includes/class-aisrm-panels.php:512
 msgid "Track"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:520
+#: includes/class-aisrm-panels.php:522
 #, php-format
 msgid "Keywords %s ranks for"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:528
+#: includes/class-aisrm-panels.php:530
 #, php-format
 msgid "%1$d keywords in DataForSEO index · estimated traffic %2$s · top 3: %3$d · top 10: %4$d (weekly-updated estimate, not GSC data)"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:529
+#: includes/class-aisrm-panels.php:531
 msgid "Position / URL"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:529
+#: includes/class-aisrm-panels.php:531
 msgid "DataForSEO has no ranking data for this domain yet."
 msgstr ""
 
-#: includes/class-aisrm-panels.php:533
+#: includes/class-aisrm-panels.php:535
 msgid "Organic competitors"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:545
+#: includes/class-aisrm-panels.php:547
 msgid "Domains competing for the same keywords (DataForSEO Labs)."
 msgstr ""
 
-#: includes/class-aisrm-panels.php:545
+#: includes/class-aisrm-panels.php:547
 msgid "Domain"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:545
+#: includes/class-aisrm-panels.php:547
 msgid "Shared keywords"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:545 includes/class-aisrm-reports.php:150
+#: includes/class-aisrm-panels.php:547 includes/class-aisrm-reports.php:149
 msgid "Avg. position"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:545
+#: includes/class-aisrm-panels.php:547
 msgid "Total keywords"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:545
+#: includes/class-aisrm-panels.php:547
 msgid "Est. traffic"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:545
+#: includes/class-aisrm-panels.php:547
 msgid "No competitors found – the domain may be too new or small for the index."
 msgstr ""
 
-#: includes/class-aisrm-panels.php:550
+#: includes/class-aisrm-panels.php:552
 #, php-format
 msgid "Backlinks – %s"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:553
+#: includes/class-aisrm-panels.php:555
 msgid "The Backlinks API requires a separate DataForSEO subscription."
 msgstr ""
 
-#: includes/class-aisrm-panels.php:558
+#: includes/class-aisrm-panels.php:560
 msgid "Live backlink index (DataForSEO). Rank on a 0–100 scale."
 msgstr ""
 
-#: includes/class-aisrm-panels.php:559
+#: includes/class-aisrm-panels.php:561
 msgid "DOMAIN RANK"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:559
+#: includes/class-aisrm-panels.php:561
 msgid "BACKLINKS"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:559
+#: includes/class-aisrm-panels.php:561
 msgid "REFERRING DOMAINS"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:559
+#: includes/class-aisrm-panels.php:561
 msgid "BROKEN BACKLINKS"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:566
+#: includes/class-aisrm-panels.php:568
 msgid "BROKEN TARGET"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:568
+#: includes/class-aisrm-panels.php:570
 msgid "Top referring domains (one link per domain)"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:568
+#: includes/class-aisrm-panels.php:570
 msgid "From"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:568
+#: includes/class-aisrm-panels.php:570
 msgid "To"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:568
+#: includes/class-aisrm-panels.php:570
 msgid "Rank"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:568
+#: includes/class-aisrm-panels.php:570
 msgid "First seen"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:568
+#: includes/class-aisrm-panels.php:570
 msgid "No backlinks found."
 msgstr ""
 
-#: includes/class-aisrm-panels.php:576
+#: includes/class-aisrm-panels.php:578
 #, php-format
 msgid "Crawls up to %d URLs of your site plus outgoing links. Runs in the background."
 msgstr ""
 
-#: includes/class-aisrm-panels.php:576
+#: includes/class-aisrm-panels.php:578
 msgid "Start new crawl"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:576
+#: includes/class-aisrm-panels.php:578
 msgid "Start a new crawl now?"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:578
+#: includes/class-aisrm-panels.php:580
 msgid "Start the first crawl to find broken links, redirect chains, canonical and indexability problems."
 msgstr ""
 
-#: includes/class-aisrm-panels.php:584
+#: includes/class-aisrm-panels.php:586
 #, php-format
 msgid "Crawling… %1$d of %2$d URLs checked. You can leave this page – the crawl continues in the background."
 msgstr ""
 
-#: includes/class-aisrm-panels.php:588
+#: includes/class-aisrm-panels.php:590
 msgid "Crawl summary missing."
 msgstr ""
 
-#: includes/class-aisrm-panels.php:593
+#: includes/class-aisrm-panels.php:595
 #, php-format
 msgid "Last crawl finished %s."
 msgstr ""
 
-#: includes/class-aisrm-panels.php:594
+#: includes/class-aisrm-panels.php:596
 msgid "CRAWL HEALTH"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:594
+#: includes/class-aisrm-panels.php:596
 msgid "PAGES"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:594
+#: includes/class-aisrm-panels.php:596
 msgid "ERRORS"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:594
+#: includes/class-aisrm-panels.php:596
 msgid "WARNINGS"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:596
+#: includes/class-aisrm-panels.php:598
 msgid "404 / 410 pages"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:596
+#: includes/class-aisrm-panels.php:598
 msgid "5xx server errors"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:596
+#: includes/class-aisrm-panels.php:598
 msgid "Pages linking to broken URLs"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:597
+#: includes/class-aisrm-panels.php:599
 msgid "Broken external links"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:597
+#: includes/class-aisrm-panels.php:599
 msgid "Redirect chains"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:597
+#: includes/class-aisrm-panels.php:599
 msgid "Redirect loops"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:597
+#: includes/class-aisrm-panels.php:599
 msgid "Internal URLs that redirect"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:598
+#: includes/class-aisrm-panels.php:600
 msgid "Missing title"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:598
+#: includes/class-aisrm-panels.php:600
 msgid "Duplicate titles"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:598
+#: includes/class-aisrm-panels.php:600
 msgid "Missing meta description"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:598
+#: includes/class-aisrm-panels.php:600
 msgid "Duplicate descriptions"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:599
+#: includes/class-aisrm-panels.php:601
 msgid "Missing H1"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:599
+#: includes/class-aisrm-panels.php:601
 msgid "Multiple H1"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:599
+#: includes/class-aisrm-panels.php:601
 msgid "Canonical to another URL"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:599
+#: includes/class-aisrm-panels.php:601
 msgid "Missing canonical"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:600
+#: includes/class-aisrm-panels.php:602
 msgid "noindex pages"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:600 includes/class-aisrm-panels.php:692
+#: includes/class-aisrm-panels.php:602 includes/class-aisrm-panels.php:694
 msgid "Orphan pages"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:600
+#: includes/class-aisrm-panels.php:602
 msgid "Indexable but not in sitemap"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:600
+#: includes/class-aisrm-panels.php:602
 msgid "Non-indexable URLs in sitemap"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:601
+#: includes/class-aisrm-panels.php:603
 msgid "Thin content"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:601
+#: includes/class-aisrm-panels.php:603
 msgid "Slow responses"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:601
+#: includes/class-aisrm-panels.php:603
 msgid "Images without ALT"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:601
+#: includes/class-aisrm-panels.php:603
 msgid "Mixed content"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:601
+#: includes/class-aisrm-panels.php:603
 msgid "Unreachable"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:601
+#: includes/class-aisrm-panels.php:603
 msgid "Unreachable external links"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:601
+#: includes/class-aisrm-panels.php:603
 msgid "Long titles"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:601
+#: includes/class-aisrm-panels.php:603
 msgid "Short titles"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:601
+#: includes/class-aisrm-panels.php:603
 msgid "Long descriptions"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:601
+#: includes/class-aisrm-panels.php:603
 msgid "Other 4xx"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:608
+#: includes/class-aisrm-panels.php:610
 msgid "Issue"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:608
+#: includes/class-aisrm-panels.php:610
 msgid "URLs"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:608
+#: includes/class-aisrm-panels.php:610
 msgid "No issues found."
 msgstr ""
 
-#: includes/class-aisrm-panels.php:625
+#: includes/class-aisrm-panels.php:627
 msgid "external link"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:627
+#: includes/class-aisrm-panels.php:629
 #, php-format
 msgid "Issues: %s"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:627
+#: includes/class-aisrm-panels.php:629
 msgid "Latest crawl"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:627
+#: includes/class-aisrm-panels.php:629
 msgid "Show all"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:628 includes/class-aisrm-panels.php:819 includes/class-aisrm-panels.php:821
+#: includes/class-aisrm-panels.php:630 includes/class-aisrm-panels.php:821 includes/class-aisrm-panels.php:823
 msgid "Issues"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:628
+#: includes/class-aisrm-panels.php:630
 msgid "No issues (or no crawl yet)."
 msgstr ""
 
-#: includes/class-aisrm-panels.php:638
+#: includes/class-aisrm-panels.php:640
 #, php-format
 msgid "robots.txt returned HTTP %d"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:643
+#: includes/class-aisrm-panels.php:645
 msgid "XML sitemap"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:644
+#: includes/class-aisrm-panels.php:646
 #, php-format
 msgid "%d URLs found in the sitemap index."
 msgstr ""
 
-#: includes/class-aisrm-panels.php:644
+#: includes/class-aisrm-panels.php:646
 msgid "No XML sitemap found at /sitemap_index.xml, /wp-sitemap.xml or /sitemap.xml."
 msgstr ""
 
-#: includes/class-aisrm-panels.php:660
+#: includes/class-aisrm-panels.php:662
 msgid "No field data for this URL"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:660
+#: includes/class-aisrm-panels.php:662
 msgid "origin:"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:674
+#: includes/class-aisrm-panels.php:676
 #, php-format
 msgid "%d URL(s) waiting to be tested in the background."
 msgstr ""
 
-#: includes/class-aisrm-panels.php:675
+#: includes/class-aisrm-panels.php:677
 msgid "Field LCP · INP · CLS (p75, mobile)"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:675
+#: includes/class-aisrm-panels.php:677
 msgid "Top opportunities"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:675
+#: includes/class-aisrm-panels.php:677
 msgid "No tests yet."
 msgstr ""
 
-#: includes/class-aisrm-panels.php:688
+#: includes/class-aisrm-panels.php:690
 #, php-format
 msgid "From \"%1$s\" with anchor \"%2$s\""
 msgstr ""
 
-#: includes/class-aisrm-panels.php:690
+#: includes/class-aisrm-panels.php:692
 msgid "No natural anchor found in other posts. Set a focus keyword or link it manually."
 msgstr ""
 
-#: includes/class-aisrm-panels.php:692
+#: includes/class-aisrm-panels.php:694
 #, php-format
 msgid "%1$d of %2$d published items have no internal links from other content. Graph built %3$s."
 msgstr ""
 
-#: includes/class-aisrm-panels.php:692
+#: includes/class-aisrm-panels.php:694
 msgid "ago"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:693
+#: includes/class-aisrm-panels.php:695
 msgid "Suggested inbound links"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:693
+#: includes/class-aisrm-panels.php:695
 msgid "No orphan pages. 🎉"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:698
+#: includes/class-aisrm-panels.php:700
 msgid "Rebuild with AI"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:698
+#: includes/class-aisrm-panels.php:700
 msgid "Build clusters with AI"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:698
+#: includes/class-aisrm-panels.php:700
 msgid "This sends your post titles (and GSC queries) to OpenAI. Continue?"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:699
+#: includes/class-aisrm-panels.php:701
 msgid "Topic clusters, content gaps & publishing plan"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:699
+#: includes/class-aisrm-panels.php:701
 msgid "AI groups your content using real Search Console queries; planned keywords are verified with DataForSEO."
 msgstr ""
 
-#: includes/class-aisrm-panels.php:701
+#: includes/class-aisrm-panels.php:703
 msgid "No clusters yet"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:701
+#: includes/class-aisrm-panels.php:703
 msgid "Build clusters to see topical authority, gaps and a publication plan."
 msgstr ""
 
-#: includes/class-aisrm-panels.php:703
+#: includes/class-aisrm-panels.php:705
 #, php-format
 msgid "Built %1$s. %2$s %3$s"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:703
+#: includes/class-aisrm-panels.php:705
 msgid "Search Console queries were used."
 msgstr ""
 
-#: includes/class-aisrm-panels.php:703
+#: includes/class-aisrm-panels.php:705
 msgid "Search Console data was NOT available."
 msgstr ""
 
-#: includes/class-aisrm-panels.php:707
+#: includes/class-aisrm-panels.php:709
 msgid "Pillar:"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:717
+#: includes/class-aisrm-panels.php:719
 msgid "Gaps:"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:721
+#: includes/class-aisrm-panels.php:723
 msgid "Publishing plan"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:724
+#: includes/class-aisrm-panels.php:726
 msgid "Brief"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:726
+#: includes/class-aisrm-panels.php:728
 msgid "Article"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:726
+#: includes/class-aisrm-panels.php:728
 msgid "Cluster"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:731
+#: includes/class-aisrm-panels.php:733
 msgid "Multilingual SEO"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:731
+#: includes/class-aisrm-panels.php:733
 #, php-format
 msgid "Detected: %s"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:733
+#: includes/class-aisrm-panels.php:735
 msgid "No multilingual plugin detected"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:733
+#: includes/class-aisrm-panels.php:735
 msgid "WPML or Polylang is required for language coverage and AI translation of SEO metadata."
 msgstr ""
 
-#: includes/class-aisrm-panels.php:739
+#: includes/class-aisrm-panels.php:741
 msgid "Language"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:739
+#: includes/class-aisrm-panels.php:741
 msgid "Items"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:739
+#: includes/class-aisrm-panels.php:741
 msgid "Description"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:740
+#: includes/class-aisrm-panels.php:742
 msgid "Translate SEO metadata to linked translations"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:740
+#: includes/class-aisrm-panels.php:742
 msgid "Creates pending changes for translations that are missing metadata. Nothing is applied until you approve."
 msgstr ""
 
-#: includes/class-aisrm-panels.php:741
+#: includes/class-aisrm-panels.php:743
 msgid "Source post ID"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:741
+#: includes/class-aisrm-panels.php:743
 msgid "Overwrite existing"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:741
+#: includes/class-aisrm-panels.php:743
 msgid "Translate"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:752
+#: includes/class-aisrm-panels.php:754
 msgid "Missing ALT"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:752
+#: includes/class-aisrm-panels.php:754
 msgid "Heavy (>300 KB)"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:752
+#: includes/class-aisrm-panels.php:754
 msgid "Oversized (>2560px)"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:752 includes/class-aisrm-panels.php:759
+#: includes/class-aisrm-panels.php:754 includes/class-aisrm-panels.php:761
 msgid "Weak file name"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:752
+#: includes/class-aisrm-panels.php:754
 msgid "JPEG/PNG → WebP candidate"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:753
+#: includes/class-aisrm-panels.php:755
 msgid "Image audit"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:753
+#: includes/class-aisrm-panels.php:755
 #, php-format
 msgid "%1$d images · %2$d without ALT text"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:759
+#: includes/class-aisrm-panels.php:761
 msgid "No ALT"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:759
+#: includes/class-aisrm-panels.php:761
 msgid "Heavy"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:759
+#: includes/class-aisrm-panels.php:761
 msgid "Oversized"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:759
+#: includes/class-aisrm-panels.php:761
 msgid "Consider WebP/AVIF"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:766
+#: includes/class-aisrm-panels.php:768
 msgid "ALT text"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:767
+#: includes/class-aisrm-panels.php:769
 msgid "✦ AI ALT"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:767
+#: includes/class-aisrm-panels.php:769
 msgid "Save ALT"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:769
+#: includes/class-aisrm-panels.php:771
 msgid "Compress"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:769
+#: includes/class-aisrm-panels.php:771
 msgid "Re-compress this image (quality 82, max 2560px)? The original is backed up and can be restored."
 msgstr ""
 
-#: includes/class-aisrm-panels.php:772
+#: includes/class-aisrm-panels.php:774
 msgid "Restore original"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:778
+#: includes/class-aisrm-panels.php:780
 msgid "Nothing to show"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:778
+#: includes/class-aisrm-panels.php:780
 msgid "No images match this filter on this page."
 msgstr ""
 
-#: includes/class-aisrm-panels.php:788
+#: includes/class-aisrm-panels.php:790
 msgid "File names are only recommended – renaming files changes their URLs, so it is never done automatically."
 msgstr ""
 
-#: includes/class-aisrm-panels.php:795 includes/class-aisrm-panels.php:826
+#: includes/class-aisrm-panels.php:797 includes/class-aisrm-panels.php:828
 msgid "WooCommerce is not active."
 msgstr ""
 
-#: includes/class-aisrm-panels.php:798
+#: includes/class-aisrm-panels.php:800
 msgid "No description"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:798
+#: includes/class-aisrm-panels.php:800
 msgid "Thin description"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:798
+#: includes/class-aisrm-panels.php:800
 msgid "No short description"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:798
+#: includes/class-aisrm-panels.php:800
 msgid "No image"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:798
+#: includes/class-aisrm-panels.php:800
 msgid "Image without ALT"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:798
+#: includes/class-aisrm-panels.php:800
 msgid "No meta description"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:798
+#: includes/class-aisrm-panels.php:800
 msgid "No price"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:798
+#: includes/class-aisrm-panels.php:800
 msgid "Out of stock"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:798
+#: includes/class-aisrm-panels.php:800
 msgid "Duplicate name"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:798
+#: includes/class-aisrm-panels.php:800
 msgid "Duplicate description"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:798
+#: includes/class-aisrm-panels.php:800
 msgid "< 3 products"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:808
+#: includes/class-aisrm-panels.php:810
 msgid "✦ AI SEO + short description"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:816
+#: includes/class-aisrm-panels.php:818
 msgid "✦ AI category SEO"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:818
+#: includes/class-aisrm-panels.php:820
 #, php-format
 msgid "%d products checked. AI results become pending changes for approval."
 msgstr ""
 
-#: includes/class-aisrm-panels.php:819 includes/class-aisrm-panels.php:861
+#: includes/class-aisrm-panels.php:821 includes/class-aisrm-panels.php:863
 msgid "Product"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:819
+#: includes/class-aisrm-panels.php:821
 msgid "No product issues found."
 msgstr ""
 
-#: includes/class-aisrm-panels.php:820
+#: includes/class-aisrm-panels.php:822
 msgid "Categories"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:821
+#: includes/class-aisrm-panels.php:823
 msgid "Category"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:821
+#: includes/class-aisrm-panels.php:823
 msgid "No category issues found."
 msgstr ""
 
-#: includes/class-aisrm-panels.php:831
+#: includes/class-aisrm-panels.php:833
 msgid "Google Merchant Center feed readiness"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:831
+#: includes/class-aisrm-panels.php:833
 msgid "Local check of product attributes Google requires or strongly recommends. This does not read your Merchant Center account."
 msgstr ""
 
-#: includes/class-aisrm-panels.php:832
+#: includes/class-aisrm-panels.php:834
 msgid "COMPLETE PRODUCTS"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:838
+#: includes/class-aisrm-panels.php:840
 msgid "Missing attribute"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:838
+#: includes/class-aisrm-panels.php:840
 msgid "All checked products have the core attributes."
 msgstr ""
 
-#: includes/class-aisrm-panels.php:839
+#: includes/class-aisrm-panels.php:841
 msgid "GTIN is read from WooCommerce's GTIN/EAN field (9.2+) or common GTIN plugin fields; brand from a brand taxonomy. Found values are also added to WooCommerce's Product structured data."
 msgstr ""
 
-#: includes/class-aisrm-panels.php:848
+#: includes/class-aisrm-panels.php:850
 msgid "E-commerce events (view_item, purchase with items) must be sent to GA4."
 msgstr ""
 
-#: includes/class-aisrm-panels.php:850
+#: includes/class-aisrm-panels.php:852
 msgid "E-commerce performance (GA4)"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:855
+#: includes/class-aisrm-panels.php:857
 #, php-format
 msgid "Organic search: <b>%1$s</b> revenue from <b>%2$s</b> purchases in <b>%3$s</b> sessions."
 msgstr ""
 
-#: includes/class-aisrm-panels.php:861
+#: includes/class-aisrm-panels.php:863
 msgid "Revenue"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:861
+#: includes/class-aisrm-panels.php:863
 msgid "Purchased"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:861
+#: includes/class-aisrm-panels.php:863
 msgid "Viewed"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:861
+#: includes/class-aisrm-panels.php:863
 msgid "No e-commerce item data in GA4."
 msgstr ""
 
-#: includes/class-aisrm-panels.php:862
+#: includes/class-aisrm-panels.php:864
 msgid "GA4 cannot split item-level revenue by session channel, so per-product revenue covers all channels; organic revenue is shown as a total above."
 msgstr ""
 
-#: includes/class-aisrm-panels.php:879
+#: includes/class-aisrm-panels.php:881
 msgid "Approve & apply"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:879
+#: includes/class-aisrm-panels.php:881
 msgid "Reject"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:881
+#: includes/class-aisrm-panels.php:883
 msgid "Roll back"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:881
+#: includes/class-aisrm-panels.php:883
 msgid "Restore the previous value?"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:888
+#: includes/class-aisrm-panels.php:890
 msgid "system"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:892
+#: includes/class-aisrm-panels.php:894
 msgid "Approve all pending"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:892
+#: includes/class-aisrm-panels.php:894
 msgid "Apply all pending changes? Each one can still be rolled back."
 msgstr ""
 
-#: includes/class-aisrm-panels.php:893
+#: includes/class-aisrm-panels.php:895
 msgid "Changes"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:893
+#: includes/class-aisrm-panels.php:895
 msgid "Before (red) and after (green). Conflicts are detected if a field was edited elsewhere in the meantime."
 msgstr ""
 
-#: includes/class-aisrm-panels.php:894
+#: includes/class-aisrm-panels.php:896
 msgid "Item"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:894
+#: includes/class-aisrm-panels.php:896
 msgid "Before → after"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:894
+#: includes/class-aisrm-panels.php:896
 msgid "Status"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:894
+#: includes/class-aisrm-panels.php:896
 msgid "Created"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:894
+#: includes/class-aisrm-panels.php:896
 msgid "Nothing here."
 msgstr ""
 
-#: includes/class-aisrm-panels.php:925
+#: includes/class-aisrm-panels.php:927
 msgid "Activity & API log"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:925
+#: includes/class-aisrm-panels.php:927
 #, php-format
 msgid "This month: OpenAI $%1$s%2$s · DataForSEO $%3$s"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:925
+#: includes/class-aisrm-panels.php:927
 #, php-format
 msgid " (+%d calls with unknown price)"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:926
+#: includes/class-aisrm-panels.php:928
 msgid "Time"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:926
+#: includes/class-aisrm-panels.php:928
 msgid "Action"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:926
+#: includes/class-aisrm-panels.php:928
 msgid "Details"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:926
+#: includes/class-aisrm-panels.php:928
 msgid "Cost"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:926
+#: includes/class-aisrm-panels.php:928
 msgid "User"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:935
+#: includes/class-aisrm-panels.php:937
 msgid "KEY SAVED"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:935 includes/class-aisrm-panels.php:937
+#: includes/class-aisrm-panels.php:937 includes/class-aisrm-panels.php:939
 msgid "MISSING"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:935 includes/class-aisrm-panels.php:936 includes/class-aisrm-panels.php:937
+#: includes/class-aisrm-panels.php:937 includes/class-aisrm-panels.php:938 includes/class-aisrm-panels.php:939
 msgid "Test"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:936
+#: includes/class-aisrm-panels.php:938
 msgid "NOT CONNECTED"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:937
+#: includes/class-aisrm-panels.php:939
 msgid "CONFIGURED"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:938 includes/class-aisrm-panels.php:939
+#: includes/class-aisrm-panels.php:940 includes/class-aisrm-panels.php:941
 msgid "NOT ACTIVE"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:939
+#: includes/class-aisrm-panels.php:941
 msgid "ACTIVE"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:940
+#: includes/class-aisrm-panels.php:942
 msgid "Background jobs"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:941
+#: includes/class-aisrm-panels.php:943
 msgid "Connections"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:941
+#: includes/class-aisrm-panels.php:943
 msgid "Service"
 msgstr ""
 
-#: includes/class-aisrm-panels.php:941
+#: includes/class-aisrm-panels.php:943
 msgid "State"
 msgstr ""
 
-#: includes/class-aisrm-reports.php:134
+#: includes/class-aisrm-reports.php:133
 msgid "Data not available:"
 msgstr ""
 
-#: includes/class-aisrm-reports.php:137
+#: includes/class-aisrm-reports.php:136
 #, php-format
 msgid "SEO report – %s"
 msgstr ""
 
-#: includes/class-aisrm-reports.php:138
+#: includes/class-aisrm-reports.php:137
 #, php-format
 msgid "Last %1$d days compared with the previous %1$d days · generated %2$s"
 msgstr ""
 
-#: includes/class-aisrm-reports.php:140
+#: includes/class-aisrm-reports.php:139
 msgid "Google Search Console"
 msgstr ""
 
-#: includes/class-aisrm-reports.php:156
+#: includes/class-aisrm-reports.php:155
 msgid "Change"
 msgstr ""
 
-#: includes/class-aisrm-reports.php:164
+#: includes/class-aisrm-reports.php:163
 msgid "Google Analytics 4 – organic search"
 msgstr ""
 
-#: includes/class-aisrm-reports.php:172
+#: includes/class-aisrm-reports.php:171
 msgid "Engaged sessions"
 msgstr ""
 
-#: includes/class-aisrm-reports.php:177
+#: includes/class-aisrm-reports.php:176
 msgid "Keyword rankings (DataForSEO)"
 msgstr ""
 
-#: includes/class-aisrm-reports.php:183
+#: includes/class-aisrm-reports.php:182
 msgid "Tracked"
 msgstr ""
 
-#: includes/class-aisrm-reports.php:183
+#: includes/class-aisrm-reports.php:182
 #, php-format
 msgid "%d in top 100"
 msgstr ""
 
-#: includes/class-aisrm-reports.php:184
+#: includes/class-aisrm-reports.php:183
 msgid "Top 3"
 msgstr ""
 
-#: includes/class-aisrm-reports.php:185
+#: includes/class-aisrm-reports.php:184
 msgid "Top 10"
 msgstr ""
 
-#: includes/class-aisrm-reports.php:186
+#: includes/class-aisrm-reports.php:185
 msgid "Moved up / down"
 msgstr ""
 
-#: includes/class-aisrm-reports.php:189
+#: includes/class-aisrm-reports.php:188
 msgid "Significant drops:"
 msgstr ""
 
-#: includes/class-aisrm-reports.php:198
+#: includes/class-aisrm-reports.php:197
 msgid "Technical health & changes"
 msgstr ""
 
-#: includes/class-aisrm-reports.php:204
+#: includes/class-aisrm-reports.php:203
 msgid "Crawl health"
 msgstr ""
 
-#: includes/class-aisrm-reports.php:205
+#: includes/class-aisrm-reports.php:204
 msgid "Pages crawled"
 msgstr ""
 
-#: includes/class-aisrm-reports.php:206
+#: includes/class-aisrm-reports.php:205
 msgid "Errors / warnings"
 msgstr ""
 
-#: includes/class-aisrm-reports.php:207
+#: includes/class-aisrm-reports.php:206
 msgid "4xx / 5xx"
 msgstr ""
 
-#: includes/class-aisrm-reports.php:211
+#: includes/class-aisrm-reports.php:210
 #, php-format
 msgid "SEO changes applied in this period: %1$d (rolled back: %2$d). Pending approval: %3$d."
 msgstr ""
 
-#: includes/class-aisrm-reports.php:212
+#: includes/class-aisrm-reports.php:211
 msgid "Sources: Google Search Console API, Google Analytics Data API, DataForSEO, on-site crawler. Search Console data lags 2–3 days. Missing sections were not available and are not estimated."
 msgstr ""
 
-#: includes/class-aisrm-reports.php:224
+#: includes/class-aisrm-reports.php:223
 #, php-format
 msgid "[%1$s] SEO report – last %2$d days"
 msgstr ""

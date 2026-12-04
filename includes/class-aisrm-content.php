@@ -3,7 +3,6 @@ if (!defined('ABSPATH')) {
     exit;
 }
 // phpcs:disable WordPress.DB.DirectDatabaseQuery -- reads/writes the plugin's own custom tables; results are cached where reused.
-// phpcs:disable WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- IN() placeholders are built dynamically.
 
 /**
  * Content intelligence: internal link graph, orphan pages, anchor suggestions, content decay (GSC),
@@ -45,9 +44,18 @@ final class AISRM_Content {
         }
         global $wpdb;
         $types = AISRM_Crawler::post_types();
-        $in    = implode(', ', array_fill(0, count($types), '%s'));
-        // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- $in holds only %s placeholders.
-        $ids   = array_map('intval', $wpdb->get_col($wpdb->prepare("SELECT ID FROM {$wpdb->posts} WHERE post_status = 'publish' AND post_type IN ($in) ORDER BY ID LIMIT 5000", $types)));
+        $ids   = array_map('intval', get_posts([
+            'post_type'              => $types,
+            'post_status'            => 'publish',
+            'fields'                 => 'ids',
+            'posts_per_page'         => 5000,
+            'orderby'                => 'ID',
+            'order'                  => 'ASC',
+            'no_found_rows'          => true,
+            'suppress_filters'       => true,
+            'update_post_meta_cache' => false,
+            'update_post_term_cache' => false,
+        ]));
         $path_to_id = [];
         foreach ($ids as $id) {
             $path = untrailingslashit((string) wp_parse_url(get_permalink($id), PHP_URL_PATH));
@@ -56,9 +64,17 @@ final class AISRM_Content {
         $inbound  = array_fill_keys($ids, 0);
         $outbound = [];
         foreach (array_chunk($ids, 200) as $chunk) {
-            $ph   = implode(', ', array_fill(0, count($chunk), '%d'));
-            // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- $ph holds only %d placeholders.
-            $rows = $wpdb->get_results($wpdb->prepare("SELECT ID, post_content FROM {$wpdb->posts} WHERE ID IN ($ph)", $chunk));
+            $rows = get_posts([
+                'post__in'               => $chunk,
+                'post_type'              => $types,
+                'post_status'            => 'publish',
+                'posts_per_page'         => count($chunk),
+                'orderby'                => 'post__in',
+                'no_found_rows'          => true,
+                'suppress_filters'       => true,
+                'update_post_meta_cache' => false,
+                'update_post_term_cache' => false,
+            ]);
             foreach ($rows as $r) {
                 $targets = [];
                 if (preg_match_all('#<a\s[^>]*href=["\']([^"\']+)["\']#i', $r->post_content, $m)) {

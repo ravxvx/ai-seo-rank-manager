@@ -454,7 +454,7 @@ final class AISRM_Admin {
                 $f('alerts_enabled', __('Alerts', 'ai-seo-rank-manager'), $check('alerts_enabled', $s['alerts_enabled'], __('Daily alerts for ranking drops, new 404s, traffic drops and indexing problems', 'ai-seo-rank-manager')) . $check('alerts_email', $s['alerts_email'], __('Send alerts by e-mail', 'ai-seo-rank-manager')));
                 $f('alert_rank_drop', __('Ranking drop threshold (positions)', 'ai-seo-rank-manager'), $text('alert_rank_drop', $s['alert_rank_drop'], 'number'));
                 $f('alert_traffic_drop', __('Traffic drop threshold (% week over week)', 'ai-seo-rank-manager'), $text('alert_traffic_drop', $s['alert_traffic_drop'], 'number'));
-                $f('slack_webhook', __('Slack incoming webhook URL (optional)', 'ai-seo-rank-manager'), $secret('slack_webhook', 'https://hooks.slack.com/services/…'));
+                $f('slack_webhook', __('Slack incoming webhook URL (optional)', 'ai-seo-rank-manager'), $secret('slack_webhook', __('Paste the Slack incoming webhook URL', 'ai-seo-rank-manager')));
                 echo '<p class="aisrm-muted">' . esc_html(AISRM_Jobs::uses_action_scheduler() ? __('Background jobs run via Action Scheduler.', 'ai-seo-rank-manager') : __('Background jobs run via WP-Cron. For reliable timing on low-traffic sites, trigger wp-cron.php from a real server cron.', 'ai-seo-rank-manager')) . '</p>';
                 break;
             case 'woo':

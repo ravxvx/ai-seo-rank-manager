@@ -3,7 +3,6 @@ if (!defined('ABSPATH')) {
     exit;
 }
 // phpcs:disable WordPress.DB.DirectDatabaseQuery -- reads/writes the plugin's own custom tables; results are cached where reused.
-// phpcs:disable WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- IN() placeholders are built dynamically.
 
 /**
  * Asynchronously loaded admin panels. Each method returns escaped HTML.
@@ -69,24 +68,27 @@ final class AISRM_Panels {
         if (AISRM_Woo::active()) {
             $types[] = 'product';
         }
-        $in   = implode(', ', array_fill(0, count($types), '%s'));
-        // phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- $in holds only %s placeholders.
-        $rows = $wpdb->get_results($wpdb->prepare(
-            "SELECT p.post_type,
-                COUNT(*) AS total,
-                SUM(CASE WHEN COALESCE(t.meta_value,'') <> '' THEN 1 ELSE 0 END) AS has_title,
-                SUM(CASE WHEN COALESCE(d.meta_value,'') <> '' THEN 1 ELSE 0 END) AS has_desc,
-                SUM(CASE WHEN COALESCE(k.meta_value,'') <> '' THEN 1 ELSE 0 END) AS has_kw,
-                SUM(CASE WHEN COALESCE(t.meta_value,'') <> '' AND COALESCE(d.meta_value,'') <> '' THEN 1 ELSE 0 END) AS complete
-             FROM {$wpdb->posts} p
-             LEFT JOIN {$wpdb->postmeta} t ON t.post_id = p.ID AND t.meta_key = 'rank_math_title'
-             LEFT JOIN {$wpdb->postmeta} d ON d.post_id = p.ID AND d.meta_key = 'rank_math_description'
-             LEFT JOIN {$wpdb->postmeta} k ON k.post_id = p.ID AND k.meta_key = 'rank_math_focus_keyword'
-             WHERE p.post_status = 'publish' AND p.post_type IN ($in)
-             GROUP BY p.post_type",
-            $types
-        ));
-        // phpcs:enable WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+        $rows = [];
+        foreach ($types as $type) {
+            $row = $wpdb->get_row($wpdb->prepare(
+                "SELECT p.post_type,
+                    COUNT(*) AS total,
+                    SUM(CASE WHEN COALESCE(t.meta_value,'') <> '' THEN 1 ELSE 0 END) AS has_title,
+                    SUM(CASE WHEN COALESCE(d.meta_value,'') <> '' THEN 1 ELSE 0 END) AS has_desc,
+                    SUM(CASE WHEN COALESCE(k.meta_value,'') <> '' THEN 1 ELSE 0 END) AS has_kw,
+                    SUM(CASE WHEN COALESCE(t.meta_value,'') <> '' AND COALESCE(d.meta_value,'') <> '' THEN 1 ELSE 0 END) AS complete
+                 FROM {$wpdb->posts} p
+                 LEFT JOIN {$wpdb->postmeta} t ON t.post_id = p.ID AND t.meta_key = 'rank_math_title'
+                 LEFT JOIN {$wpdb->postmeta} d ON d.post_id = p.ID AND d.meta_key = 'rank_math_description'
+                 LEFT JOIN {$wpdb->postmeta} k ON k.post_id = p.ID AND k.meta_key = 'rank_math_focus_keyword'
+                 WHERE p.post_status = 'publish' AND p.post_type = %s
+                 GROUP BY p.post_type",
+                $type
+            ));
+            if ($row) {
+                $rows[] = $row;
+            }
+        }
         $out = ['types' => [], 'total' => 0, 'complete' => 0, 'has_title' => 0, 'has_desc' => 0, 'has_kw' => 0];
         foreach ($rows as $r) {
             $out['types'][$r->post_type] = ['total' => (int) $r->total, 'complete' => (int) $r->complete, 'has_title' => (int) $r->has_title, 'has_desc' => (int) $r->has_desc, 'has_kw' => (int) $r->has_kw];
@@ -378,7 +380,7 @@ final class AISRM_Panels {
 
     public static function p_index_checks($a) {
         global $wpdb;
-        $rows = $wpdb->get_col("SELECT option_value FROM {$wpdb->options} WHERE option_name LIKE 'aisrm\\_index\\_%' LIMIT 100");
+        $rows = $wpdb->get_col($wpdb->prepare("SELECT option_value FROM {$wpdb->options} WHERE option_name LIKE %s LIMIT 100", $wpdb->esc_like('aisrm_index_') . '%'));
         $out  = [];
         foreach ($rows as $r) {
             $v = maybe_unserialize($r);
