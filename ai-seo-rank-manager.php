@@ -1,8 +1,8 @@
 <?php
 /**
- * Plugin Name: AI SEO Rank Manager – AI SEO Optimizer & WooCommerce SEO
+ * Plugin Name: AI SEO Rank Manager – AI SEO Optimizer & eCommerce SEO
  * Description: AI SEO workspace compatible with Rank Math: Google Search Console + GA4, keyword research and rank tracking (DataForSEO), technical crawler, Core Web Vitals, content intelligence, WooCommerce SEO, approval workflow with rollback and reports.
- * Version: 5.0.2
+ * Version: 5.0.3
  * Author: SmartSite.ie
  * Author URI: https://smartsite.ie/
  * License: GPL-2.0-or-later
@@ -25,7 +25,7 @@ if (defined('AISRM_VERSION') || in_array('ai-seo-rank-math-manager/ai-seo-rank-m
     return;
 }
 
-define('AISRM_VERSION', '5.0.2');
+define('AISRM_VERSION', '5.0.3');
 define('AISRM_DB_VERSION', '5.0.0');
 define('AISRM_FILE', __FILE__);
 define('AISRM_DIR', plugin_dir_path(__FILE__));

@@ -1,8 +1,8 @@
-# AI SEO Rank Manager – AI SEO Optimizer & WooCommerce SEO
+# AI SEO Rank Manager – AI SEO Optimizer & eCommerce SEO
 
 WordPress plugin by [SmartSite](https://smartsite.ie) that works alongside Rank Math. It connects Google Search Console, GA4, DataForSEO, PageSpeed Insights and OpenAI. Every change it makes goes through an approval queue with history and rollback.
 
-**Version:** 5.0.2 · **Requires:** WordPress 6.2+, PHP 7.4+ · **Text domain:** `ai-seo-rank-manager`
+**Version:** 5.0.3 · **Requires:** WordPress 6.2+, PHP 7.4+ · **Text domain:** `ai-seo-rank-manager`
 
 ## Features
 

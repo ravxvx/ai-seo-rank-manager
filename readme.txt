@@ -1,10 +1,10 @@
-=== AI SEO Rank Manager – AI SEO Optimizer & WooCommerce SEO ===
+=== AI SEO Rank Manager – AI SEO Optimizer & eCommerce SEO ===
 Contributors: ravxvx
 Tags: seo, ai seo, search console, keyword research, woocommerce seo
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 5.0.2
+Stable tag: 5.0.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -123,6 +123,9 @@ Reports → "Open printable / PDF", then use your browser's Print → Save as PD
 
 == Changelog ==
 
+= 5.0.3 =
+* Changed: plugin name is now "AI SEO Rank Manager – AI SEO Optimizer & eCommerce SEO" (WordPress.org naming rules).
+
 = 5.0.2 =
 * Security: no variables left inside SQL strings; table names only through %i placeholders, LIKE patterns through esc_like().
 * Changed: internal link graph reads posts through WP_Query.
@@ -148,6 +151,9 @@ Reports → "Open printable / PDF", then use your browser's Print → Save as PD
 * Initial release.
 
 == Upgrade Notice ==
+
+= 5.0.3 =
+Plugin name change only.
 
 = 5.0.2 =
 Database query hardening. Recommended for all users.
