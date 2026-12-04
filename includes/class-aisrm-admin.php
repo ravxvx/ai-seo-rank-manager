@@ -155,7 +155,7 @@ final class AISRM_Admin {
         if (in_array($tab, ['gsc', 'ga4', 'opportunities'], true)) {
             echo '<div class="aisrm-period-switch">';
             foreach ([7, 28, 90] as $d) {
-                echo '<a class="' . ($d === $days ? 'active' : '') . '" href="' . esc_url(admin_url('admin.php?page=aisrm-performance&tab=' . $tab . '&days=' . $d)) . '">' . esc_html(sprintf(__('%d days', 'ai-seo-rank-manager'), $d)) . '</a>';
+                echo '<a class="' . ($d === $days ? 'active' : '') . '" href="' . esc_url(admin_url('admin.php?page=aisrm-performance&tab=' . $tab . '&days=' . $d)) . '">' . esc_html(sprintf(/* translators: %d: number of days. */ __('%d days', 'ai-seo-rank-manager'), $d)) . '</a>';
             }
             echo AISRM_UI::button(__('Refresh data', 'ai-seo-rank-manager'), 'cache_flush', [], 'aisrm-reload'); // phpcs:ignore
             echo '</div>';
@@ -215,7 +215,7 @@ final class AISRM_Admin {
                 echo '<section class="aisrm-card">' . AISRM_UI::panel('backlinks', ['target' => AISRM_Settings::site_domain()]) . '</section>'; // phpcs:ignore
                 break;
             default:
-                echo '<section class="aisrm-card"><div class="aisrm-card-head"><div><h2>' . esc_html__('Track a keyword', 'ai-seo-rank-manager') . '</h2><p>' . esc_html(sprintf(__('Positions are checked in the live Google top 100 (location %1$d, language %2$s). Frequency: %3$s.', 'ai-seo-rank-manager'), AISRM_Settings::get('dfs_location_code'), AISRM_Settings::get('dfs_language_code'), AISRM_Settings::get('rank_frequency'))) . '</p></div></div>';
+                echo '<section class="aisrm-card"><div class="aisrm-card-head"><div><h2>' . esc_html__('Track a keyword', 'ai-seo-rank-manager') . '</h2><p>' . esc_html(sprintf(/* translators: 1: DataForSEO location code, 2: language code, 3: check frequency. */ __('Positions are checked in the live Google top 100 (location %1$d, language %2$s). Frequency: %3$s.', 'ai-seo-rank-manager'), AISRM_Settings::get('dfs_location_code'), AISRM_Settings::get('dfs_language_code'), AISRM_Settings::get('rank_frequency'))) . '</p></div></div>';
                 echo '<form class="aisrm-ajax-form aisrm-inline-form" data-action="kw_add" data-reload="1"><input type="text" name="keyword" class="regular-text" placeholder="' . esc_attr__('keyword', 'ai-seo-rank-manager') . '" required> <input type="url" name="target_url" class="regular-text" placeholder="' . esc_attr__('Target URL (optional)', 'ai-seo-rank-manager') . '"> <button class="button button-primary aisrm-primary-btn">' . esc_html__('Add keyword', 'ai-seo-rank-manager') . '</button></form></section>';
                 echo '<section class="aisrm-card">' . AISRM_UI::panel('kw_tracked') . '</section>'; // phpcs:ignore
         }
@@ -312,7 +312,7 @@ final class AISRM_Admin {
         self::header('aisrm-woo', __('SEO for products and categories.', 'ai-seo-rank-manager'), $tabs);
         $tab = self::tab() ?: 'audit';
         if ($tab === 'rules') {
-            echo '<section class="aisrm-card"><p>' . esc_html(sprintf(__('Out-of-stock products: %1$s. Deleted products: %2$s.', 'ai-seo-rank-manager'), AISRM_Settings::get('woo_oos_rule') === 'noindex' ? __('noindex while out of stock', 'ai-seo-rank-manager') : __('no change', 'ai-seo-rank-manager'), AISRM_Settings::get('woo_deleted_rule') === 'redirect_category' ? __('301 redirect to the main category', 'ai-seo-rank-manager') : __('no change (404)', 'ai-seo-rank-manager'))) . '</p><a class="button" href="' . esc_url(admin_url('admin.php?page=aisrm-settings&tab=woo')) . '">' . esc_html__('Change rules', 'ai-seo-rank-manager') . '</a></section>';
+            echo '<section class="aisrm-card"><p>' . esc_html(sprintf(/* translators: 1: setting for out-of-stock products, 2: setting for deleted products. */ __('Out-of-stock products: %1$s. Deleted products: %2$s.', 'ai-seo-rank-manager'), AISRM_Settings::get('woo_oos_rule') === 'noindex' ? __('noindex while out of stock', 'ai-seo-rank-manager') : __('no change', 'ai-seo-rank-manager'), AISRM_Settings::get('woo_deleted_rule') === 'redirect_category' ? __('301 redirect to the main category', 'ai-seo-rank-manager') : __('no change (404)', 'ai-seo-rank-manager'))) . '</p><a class="button" href="' . esc_url(admin_url('admin.php?page=aisrm-settings&tab=woo')) . '">' . esc_html__('Change rules', 'ai-seo-rank-manager') . '</a></section>';
         } else {
             echo '<section class="aisrm-card">' . AISRM_UI::panel('woo_' . $tab) . '</section>'; // phpcs:ignore
         }
@@ -342,7 +342,7 @@ final class AISRM_Admin {
         self::header('aisrm-reports', __('Period comparison, PDF export and scheduled e-mail reports.', 'ai-seo-rank-manager'));
         echo '<div class="aisrm-period-switch">';
         foreach ([7, 28, 90] as $d) {
-            echo '<a class="' . ($d === $days ? 'active' : '') . '" href="' . esc_url(admin_url('admin.php?page=aisrm-reports&days=' . $d)) . '">' . esc_html(sprintf(__('%d days', 'ai-seo-rank-manager'), $d)) . '</a>';
+            echo '<a class="' . ($d === $days ? 'active' : '') . '" href="' . esc_url(admin_url('admin.php?page=aisrm-reports&days=' . $d)) . '">' . esc_html(sprintf(/* translators: %d: number of days. */ __('%d days', 'ai-seo-rank-manager'), $d)) . '</a>';
         }
         echo '<a class="button" target="_blank" href="' . esc_url(admin_url('admin.php?page=aisrm-reports&print=1&days=' . $days)) . '">' . esc_html__('Open printable / PDF', 'ai-seo-rank-manager') . '</a> ';
         if (AISRM_Roles::can_manage()) {
@@ -441,7 +441,7 @@ final class AISRM_Admin {
                 $f('dfs_location_code', __('Location code', 'ai-seo-rank-manager'), $text('dfs_location_code', $s['dfs_location_code'], 'number'), __('e.g. 2372 Ireland, 2616 Poland, 2826 United Kingdom, 2840 United States.', 'ai-seo-rank-manager'));
                 $f('dfs_language_code', __('Language code', 'ai-seo-rank-manager'), $text('dfs_language_code', $s['dfs_language_code']), __('e.g. en, pl, de.', 'ai-seo-rank-manager'));
                 $f('competitors', __('Competitor domains', 'ai-seo-rank-manager'), '<textarea id="aisrm-competitors" name="s[competitors]" rows="4">' . esc_textarea($s['competitors']) . '</textarea>', __('One per line, max 10.', 'ai-seo-rank-manager'));
-                $f('dfs_budget', __('Monthly DataForSEO budget (USD, 0 = no limit)', 'ai-seo-rank-manager'), $text('dfs_budget', $s['dfs_budget'], 'number'), sprintf(__('Spent this month: $%s (real cost reported by DataForSEO).', 'ai-seo-rank-manager'), number_format_i18n(AISRM_Log::month_cost('dataforseo'), 4)));
+                $f('dfs_budget', __('Monthly DataForSEO budget (USD, 0 = no limit)', 'ai-seo-rank-manager'), $text('dfs_budget', $s['dfs_budget'], 'number'), sprintf(/* translators: %s: amount in US dollars. */ __('Spent this month: $%s (real cost reported by DataForSEO).', 'ai-seo-rank-manager'), number_format_i18n(AISRM_Log::month_cost('dataforseo'), 4)));
                 $f('max_tracked', __('Max tracked keywords', 'ai-seo-rank-manager'), $text('max_tracked', $s['max_tracked'], 'number'));
                 break;
             case 'automation':

@@ -5,6 +5,7 @@
 if (!defined('WP_UNINSTALL_PLUGIN')) {
     exit;
 }
+// phpcs:disable WordPress.DB.DirectDatabaseQuery -- removes the plugin's own tables and options on uninstall.
 
 $aisrm_settings = get_option('aisrm_settings', []);
 

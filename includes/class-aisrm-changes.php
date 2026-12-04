@@ -2,6 +2,8 @@
 if (!defined('ABSPATH')) {
     exit;
 }
+// phpcs:disable WordPress.DB.DirectDatabaseQuery -- reads/writes the plugin's own custom tables; results are cached where reused.
+// phpcs:disable WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- IN() placeholders are built dynamically.
 
 /**
  * Change queue: every SEO change goes through propose → (approve) → apply, keeps the before/after
@@ -131,7 +133,7 @@ final class AISRM_Changes {
         }
         // Replace an older pending proposal for the same field instead of piling up duplicates.
         $wpdb->query($wpdb->prepare(
-            'UPDATE ' . AISRM_Install::table('changes') . " SET status = 'superseded' WHERE status = 'pending' AND object_type = %s AND object_id = %d AND field = %s",
+            'UPDATE %i' . " SET status = 'superseded' WHERE status = 'pending' AND object_type = %s AND object_id = %d AND field = %s", AISRM_Install::table('changes'),
             $object_type, $object_id, $field
         ));
         $wpdb->insert(AISRM_Install::table('changes'), [
@@ -152,7 +154,7 @@ final class AISRM_Changes {
 
     public static function get($id) {
         global $wpdb;
-        return $wpdb->get_row($wpdb->prepare('SELECT * FROM ' . AISRM_Install::table('changes') . ' WHERE id = %d', $id));
+        return $wpdb->get_row($wpdb->prepare('SELECT * FROM %i WHERE id = %d', AISRM_Install::table('changes'), $id));
     }
 
     public static function apply($id, $force = false) {
@@ -234,14 +236,14 @@ final class AISRM_Changes {
         global $wpdb;
         $t = AISRM_Install::table('changes');
         if ($status === 'all') {
-            return $wpdb->get_results($wpdb->prepare("SELECT * FROM $t ORDER BY id DESC LIMIT %d OFFSET %d", $limit, $offset));
+            return $wpdb->get_results($wpdb->prepare("SELECT * FROM %i ORDER BY id DESC LIMIT %d OFFSET %d", $t, $limit, $offset));
         }
-        return $wpdb->get_results($wpdb->prepare("SELECT * FROM $t WHERE status = %s ORDER BY id DESC LIMIT %d OFFSET %d", $status, $limit, $offset));
+        return $wpdb->get_results($wpdb->prepare("SELECT * FROM %i WHERE status = %s ORDER BY id DESC LIMIT %d OFFSET %d", $t, $status, $limit, $offset));
     }
 
     public static function counts() {
         global $wpdb;
-        $rows = $wpdb->get_results('SELECT status, COUNT(*) n FROM ' . AISRM_Install::table('changes') . ' GROUP BY status', OBJECT_K);
+        $rows = $wpdb->get_results($wpdb->prepare('SELECT status, COUNT(*) n FROM %i GROUP BY status', AISRM_Install::table('changes')), OBJECT_K);
         $out  = [];
         foreach ($rows as $k => $r) {
             $out[$k] = (int) $r->n;

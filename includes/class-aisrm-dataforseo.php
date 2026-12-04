@@ -34,6 +34,7 @@ final class AISRM_DataForSEO {
         if ($budget > 0 && AISRM_Log::month_cost('dataforseo') >= $budget) {
             return new WP_Error('aisrm_dfs_budget', sprintf('Monthly DataForSEO budget of $%.2f has been reached. Raise it in Settings or wait until next month.', $budget));
         }
+        // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode -- HTTP Basic auth header required by the DataForSEO API.
         $auth = base64_encode(AISRM_Settings::get_secret('dfs_login') . ':' . AISRM_Settings::get_secret('dfs_password'));
         $res  = AISRM_Http::json('POST', self::BASE . $endpoint, [
             'headers' => ['Authorization' => 'Basic ' . $auth],

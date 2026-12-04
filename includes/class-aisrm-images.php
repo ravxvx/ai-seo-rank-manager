@@ -2,6 +2,8 @@
 if (!defined('ABSPATH')) {
     exit;
 }
+// phpcs:disable WordPress.DB.DirectDatabaseQuery -- reads/writes the plugin's own custom tables; results are cached where reused.
+// phpcs:disable WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- IN() placeholders are built dynamically.
 
 /**
  * Image intelligence: full media audit (missing ALT, heavy files, oversized dimensions, weak file names,
@@ -41,11 +43,11 @@ final class AISRM_Images {
              LEFT JOIN {$wpdb->postmeta} alt ON alt.post_id = p.ID AND alt.meta_key = '_wp_attachment_image_alt'
              LEFT JOIN {$wpdb->postmeta} meta ON meta.post_id = p.ID AND meta.meta_key = '_wp_attachment_metadata'
              LEFT JOIN {$wpdb->postmeta} file ON file.post_id = p.ID AND file.meta_key = '_wp_attached_file'
-             WHERE p.post_type = 'attachment' AND p.post_mime_type LIKE 'image/%%'
+             WHERE p.post_type = 'attachment' AND p.post_mime_type LIKE %s
              ORDER BY p.ID DESC LIMIT %d OFFSET %d",
-            $per_page, $offset
+            'image/%', $per_page, $offset
         ));
-        $total  = (int) $wpdb->get_var("SELECT COUNT(*) FROM {$wpdb->posts} WHERE post_type = 'attachment' AND post_mime_type LIKE 'image/%'");
+        $total  = (int) $wpdb->get_var($wpdb->prepare("SELECT COUNT(*) FROM {$wpdb->posts} WHERE post_type = 'attachment' AND post_mime_type LIKE %s", 'image/%'));
         $upload = wp_get_upload_dir();
         $items  = [];
         foreach ($rows as $r) {
@@ -97,7 +99,7 @@ final class AISRM_Images {
             return $c;
         }
         global $wpdb;
-        $total  = (int) $wpdb->get_var("SELECT COUNT(*) FROM {$wpdb->posts} WHERE post_type = 'attachment' AND post_mime_type LIKE 'image/%'");
+        $total  = (int) $wpdb->get_var($wpdb->prepare("SELECT COUNT(*) FROM {$wpdb->posts} WHERE post_type = 'attachment' AND post_mime_type LIKE %s", 'image/%'));
         $no_alt = (int) $wpdb->get_var("SELECT COUNT(*) FROM {$wpdb->posts} p LEFT JOIN {$wpdb->postmeta} m ON m.post_id = p.ID AND m.meta_key = '_wp_attachment_image_alt' WHERE p.post_type = 'attachment' AND p.post_mime_type LIKE 'image/%' AND (m.meta_value IS NULL OR m.meta_value = '')");
         $s = ['total' => $total, 'missing_alt' => $no_alt];
         set_transient('aisrm_img_summary', $s, HOUR_IN_SECONDS);

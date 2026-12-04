@@ -58,6 +58,7 @@ final class AISRM_Google {
     }
 
     public static function handle_callback() {
+        // phpcs:disable WordPress.Security.NonceVerification.Recommended -- OAuth redirect from Google; protected by the one-time `state` value checked below with hash_equals().
         if (!current_user_can(AISRM_CAP)) {
             wp_die('Permission denied.', 403);
         }
@@ -76,6 +77,7 @@ final class AISRM_Google {
             exit;
         }
         $code = isset($_GET['code']) ? sanitize_text_field(wp_unslash($_GET['code'])) : '';
+        // phpcs:enable WordPress.Security.NonceVerification.Recommended
         $res  = AISRM_Http::json('POST', self::TOKEN_URL, [
             'form' => true,
             'body' => [

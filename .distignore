@@ -1,0 +1,11 @@
+/.git
+/.github
+/.wordpress-org
+/tests
+/node_modules
+/vendor
+.gitignore
+.distignore
+.DS_Store
+phpunit.xml.dist
+README.md

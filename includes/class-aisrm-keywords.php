@@ -2,6 +2,8 @@
 if (!defined('ABSPATH')) {
     exit;
 }
+// phpcs:disable WordPress.DB.DirectDatabaseQuery -- reads/writes the plugin's own custom tables; results are cached where reused.
+// phpcs:disable WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- IN() placeholders are built dynamically.
 
 /**
  * Tracked keywords: metrics (volume, difficulty, intent) and position history from live Google SERPs.
@@ -19,14 +21,14 @@ final class AISRM_Keywords {
             return new WP_Error('aisrm_kw', 'Keyword is empty or too long (max 80 characters).');
         }
         $max = (int) AISRM_Settings::get('max_tracked', 50);
-        if ((int) $wpdb->get_var('SELECT COUNT(*) FROM ' . self::t() . ' WHERE tracked = 1') >= $max) {
+        if ((int) $wpdb->get_var($wpdb->prepare('SELECT COUNT(*) FROM %i WHERE tracked = 1', self::t())) >= $max) {
             return new WP_Error('aisrm_kw_limit', sprintf('You are tracking the maximum of %d keywords. Raise the limit in Settings.', $max));
         }
         $loc  = (int) AISRM_Settings::get('dfs_location_code');
         $lang = (string) AISRM_Settings::get('dfs_language_code');
         $wpdb->query($wpdb->prepare(
-            'INSERT INTO ' . self::t() . ' (keyword, target_url, location_code, language_code, tracked, created_at) VALUES (%s, %s, %d, %s, 1, %s)
-             ON DUPLICATE KEY UPDATE tracked = 1, target_url = VALUES(target_url)',
+            'INSERT INTO %i (keyword, target_url, location_code, language_code, tracked, created_at) VALUES (%s, %s, %d, %s, 1, %s)
+             ON DUPLICATE KEY UPDATE tracked = 1, target_url = VALUES(target_url)', self::t(),
             $keyword, esc_url_raw($target_url), $loc, $lang, current_time('mysql', true)
         ));
         AISRM_Log::add('admin', 'keyword_added', $keyword);
@@ -43,18 +45,18 @@ final class AISRM_Keywords {
     public static function all() {
         global $wpdb;
         $h = AISRM_Install::table('rank_history');
-        return $wpdb->get_results(
-            'SELECT k.*, (SELECT position FROM ' . $h . ' p WHERE p.keyword_id = k.id ORDER BY p.checked_at DESC LIMIT 1,1) AS prev_position,
-                    (SELECT url FROM ' . $h . ' p2 WHERE p2.keyword_id = k.id ORDER BY p2.checked_at DESC LIMIT 1) AS ranking_url,
-                    (SELECT COUNT(*) FROM ' . $h . ' p3 WHERE p3.keyword_id = k.id) AS checks
-             FROM ' . self::t() . ' k WHERE k.tracked = 1 ORDER BY k.keyword ASC'
-        );
+        return $wpdb->get_results($wpdb->prepare(
+            'SELECT k.*, (SELECT position FROM %i p WHERE p.keyword_id = k.id ORDER BY p.checked_at DESC LIMIT 1,1) AS prev_position,
+                    (SELECT url FROM %i p2 WHERE p2.keyword_id = k.id ORDER BY p2.checked_at DESC LIMIT 1) AS ranking_url,
+                    (SELECT COUNT(*) FROM %i p3 WHERE p3.keyword_id = k.id) AS checks
+             FROM %i k WHERE k.tracked = 1 ORDER BY k.keyword ASC'
+        , $h, $h, $h, self::t()));
     }
 
     public static function history($id, $limit = 90) {
         global $wpdb;
         return array_reverse($wpdb->get_results($wpdb->prepare(
-            'SELECT checked_at, position, url FROM ' . AISRM_Install::table('rank_history') . ' WHERE keyword_id = %d ORDER BY checked_at DESC LIMIT %d',
+            'SELECT checked_at, position, url FROM %i WHERE keyword_id = %d ORDER BY checked_at DESC LIMIT %d', AISRM_Install::table('rank_history'),
             $id, $limit
         )));
     }
@@ -62,7 +64,7 @@ final class AISRM_Keywords {
     /** Pull volume/difficulty/intent for all tracked keywords (one DataForSEO call per 700 keywords). */
     public static function refresh_metrics() {
         global $wpdb;
-        $rows = $wpdb->get_results('SELECT id, keyword FROM ' . self::t() . ' WHERE tracked = 1');
+        $rows = $wpdb->get_results($wpdb->prepare('SELECT id, keyword FROM %i WHERE tracked = 1', self::t()));
         if (!$rows) {
             return new WP_Error('aisrm_kw_none', 'No tracked keywords yet.');
         }
@@ -104,7 +106,7 @@ final class AISRM_Keywords {
         global $wpdb;
         $cycle = get_option('aisrm_rank_cycle', '1970-01-01 00:00:00');
         $rows  = $wpdb->get_results($wpdb->prepare(
-            'SELECT * FROM ' . self::t() . ' WHERE tracked = 1 AND (last_checked IS NULL OR last_checked < %s) ORDER BY last_checked ASC LIMIT %d',
+            'SELECT * FROM %i WHERE tracked = 1 AND (last_checked IS NULL OR last_checked < %s) ORDER BY last_checked ASC LIMIT %d', self::t(),
             $cycle, $n
         ));
         foreach ($rows as $r) {
@@ -124,7 +126,7 @@ final class AISRM_Keywords {
             $wpdb->update(self::t(), ['last_checked' => $now, 'last_position' => $res['position']], ['id' => $r->id]);
         }
         delete_option('aisrm_rank_last_error');
-        $remaining = (int) $wpdb->get_var($wpdb->prepare('SELECT COUNT(*) FROM ' . self::t() . ' WHERE tracked = 1 AND (last_checked IS NULL OR last_checked < %s)', $cycle));
+        $remaining = (int) $wpdb->get_var($wpdb->prepare('SELECT COUNT(*) FROM %i WHERE tracked = 1 AND (last_checked IS NULL OR last_checked < %s)', self::t(), $cycle));
         return $remaining > 0;
     }
 

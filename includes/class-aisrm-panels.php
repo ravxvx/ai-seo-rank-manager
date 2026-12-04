@@ -2,6 +2,8 @@
 if (!defined('ABSPATH')) {
     exit;
 }
+// phpcs:disable WordPress.DB.DirectDatabaseQuery -- reads/writes the plugin's own custom tables; results are cached where reused.
+// phpcs:disable WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- IN() placeholders are built dynamically.
 
 /**
  * Asynchronously loaded admin panels. Each method returns escaped HTML.
@@ -67,8 +69,9 @@ final class AISRM_Panels {
         if (AISRM_Woo::active()) {
             $types[] = 'product';
         }
-        $in   = "'" . implode("','", array_map('esc_sql', $types)) . "'";
-        $rows = $wpdb->get_results(
+        $in   = implode(', ', array_fill(0, count($types), '%s'));
+        // phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- $in holds only %s placeholders.
+        $rows = $wpdb->get_results($wpdb->prepare(
             "SELECT p.post_type,
                 COUNT(*) AS total,
                 SUM(CASE WHEN COALESCE(t.meta_value,'') <> '' THEN 1 ELSE 0 END) AS has_title,
@@ -80,8 +83,10 @@ final class AISRM_Panels {
              LEFT JOIN {$wpdb->postmeta} d ON d.post_id = p.ID AND d.meta_key = 'rank_math_description'
              LEFT JOIN {$wpdb->postmeta} k ON k.post_id = p.ID AND k.meta_key = 'rank_math_focus_keyword'
              WHERE p.post_status = 'publish' AND p.post_type IN ($in)
-             GROUP BY p.post_type"
-        );
+             GROUP BY p.post_type",
+            $types
+        ));
+        // phpcs:enable WordPress.DB.PreparedSQL.InterpolatedNotPrepared
         $out = ['types' => [], 'total' => 0, 'complete' => 0, 'has_title' => 0, 'has_desc' => 0, 'has_kw' => 0];
         foreach ($rows as $r) {
             $out['types'][$r->post_type] = ['total' => (int) $r->total, 'complete' => (int) $r->complete, 'has_title' => (int) $r->has_title, 'has_desc' => (int) $r->has_desc, 'has_kw' => (int) $r->has_kw];
@@ -112,7 +117,7 @@ final class AISRM_Panels {
                 $h .= $card(__('ORGANIC CLICKS (28 DAYS)', 'ai-seo-rank-manager'), '–', '<span class="aisrm-error">' . esc_html((is_wp_error($c) ? $c : $p)->get_error_message()) . '</span>');
             } else {
                 $h .= $card(__('ORGANIC CLICKS (28 DAYS)', 'ai-seo-rank-manager'), AISRM_UI::num($c['clicks']), AISRM_UI::delta($c['clicks'], $p['clicks']) . '<span class="aisrm-muted">' . esc_html__('vs previous 28 days · Search Console', 'ai-seo-rank-manager') . '</span>');
-                $h .= $card(__('AVG. POSITION', 'ai-seo-rank-manager'), $c['position'] === null ? '–' : AISRM_UI::num($c['position'], 1), ($c['position'] === null ? '' : AISRM_UI::delta($c['position'], $p['position'], true, false)) . '<span class="aisrm-muted">' . esc_html(sprintf(__('%s impressions', 'ai-seo-rank-manager'), number_format_i18n($c['impressions']))) . '</span>');
+                $h .= $card(__('AVG. POSITION', 'ai-seo-rank-manager'), $c['position'] === null ? '–' : AISRM_UI::num($c['position'], 1), ($c['position'] === null ? '' : AISRM_UI::delta($c['position'], $p['position'], true, false)) . '<span class="aisrm-muted">' . esc_html(sprintf(/* translators: %s: number of impressions. */ __('%s impressions', 'ai-seo-rank-manager'), number_format_i18n($c['impressions']))) . '</span>');
             }
         } else {
             $h .= $card(__('ORGANIC CLICKS', 'ai-seo-rank-manager'), '–', '<span class="aisrm-pill pill-amber">' . esc_html__('Search Console not connected', 'ai-seo-rank-manager') . '</span>');
@@ -130,7 +135,7 @@ final class AISRM_Panels {
                 $cs = (int) ($c['rows'][0][0] ?? 0);
                 $ps = (int) ($p['rows'][0][0] ?? 0);
                 $ck = (int) ($c['rows'][0][1] ?? 0);
-                $h .= $card(__('ORGANIC SESSIONS (GA4)', 'ai-seo-rank-manager'), AISRM_UI::num($cs), AISRM_UI::delta($cs, $ps) . '<span class="aisrm-muted">' . esc_html(sprintf(__('%s key events', 'ai-seo-rank-manager'), number_format_i18n($ck))) . '</span>');
+                $h .= $card(__('ORGANIC SESSIONS (GA4)', 'ai-seo-rank-manager'), AISRM_UI::num($cs), AISRM_UI::delta($cs, $ps) . '<span class="aisrm-muted">' . esc_html(sprintf(/* translators: %s: number of key events. */ __('%s key events', 'ai-seo-rank-manager'), number_format_i18n($ck))) . '</span>');
             }
         } else {
             $h .= $card(__('ORGANIC SESSIONS', 'ai-seo-rank-manager'), '–', '<span class="aisrm-pill pill-amber">' . esc_html__('GA4 not connected', 'ai-seo-rank-manager') . '</span>');
@@ -159,14 +164,14 @@ final class AISRM_Panels {
         $set = current_user_can(AISRM_CAP);
         $h  .= $row(AISRM_Google::is_connected() && AISRM_Settings::get('gsc_site'), 'Google Search Console', AISRM_Settings::get('gsc_site') ?: __('Not connected', 'ai-seo-rank-manager'), $set ? admin_url('admin.php?page=aisrm-settings&tab=google') : '');
         $h  .= $row(AISRM_Google::is_connected() && AISRM_Settings::get('ga4_property'), 'Google Analytics 4', AISRM_Settings::get('ga4_property') ?: __('Not connected', 'ai-seo-rank-manager'), $set ? admin_url('admin.php?page=aisrm-settings&tab=google') : '');
-        $h  .= $row(AISRM_DataForSEO::is_configured(), 'DataForSEO', AISRM_DataForSEO::is_configured() ? sprintf(__('$%s spent this month', 'ai-seo-rank-manager'), number_format_i18n(AISRM_Log::month_cost('dataforseo'), 2)) : __('Not configured', 'ai-seo-rank-manager'), $set ? admin_url('admin.php?page=aisrm-settings&tab=dataforseo') : '');
-        $h  .= $row(AISRM_AI::is_configured(), 'OpenAI', AISRM_AI::is_configured() ? sprintf(__('$%s spent this month', 'ai-seo-rank-manager'), number_format_i18n(AISRM_Log::month_cost('ai'), 2)) : __('API key missing', 'ai-seo-rank-manager'), $set ? admin_url('admin.php?page=aisrm-settings&tab=ai') : '');
+        $h  .= $row(AISRM_DataForSEO::is_configured(), 'DataForSEO', AISRM_DataForSEO::is_configured() ? sprintf(/* translators: %s: amount in US dollars. */ __('$%s spent this month', 'ai-seo-rank-manager'), number_format_i18n(AISRM_Log::month_cost('dataforseo'), 2)) : __('Not configured', 'ai-seo-rank-manager'), $set ? admin_url('admin.php?page=aisrm-settings&tab=dataforseo') : '');
+        $h  .= $row(AISRM_AI::is_configured(), 'OpenAI', AISRM_AI::is_configured() ? sprintf(/* translators: %s: amount in US dollars. */ __('$%s spent this month', 'ai-seo-rank-manager'), number_format_i18n(AISRM_Log::month_cost('ai'), 2)) : __('API key missing', 'ai-seo-rank-manager'), $set ? admin_url('admin.php?page=aisrm-settings&tab=ai') : '');
         if (AISRM_Roles::can_manage()) {
-            $h .= $row(empty($counts['pending']), __('Approval queue', 'ai-seo-rank-manager'), sprintf(__('%d change(s) waiting', 'ai-seo-rank-manager'), $counts['pending'] ?? 0), admin_url('admin.php?page=aisrm-changes'));
+            $h .= $row(empty($counts['pending']), __('Approval queue', 'ai-seo-rank-manager'), sprintf(/* translators: %d: number of changes. */ __('%d change(s) waiting', 'ai-seo-rank-manager'), $counts['pending'] ?? 0), admin_url('admin.php?page=aisrm-changes'));
         }
         $st = AISRM_Crawler::state();
         $sum = !empty($st['run']) ? get_option('aisrm_crawl_summary_' . $st['run']) : null;
-        $h  .= $row(is_array($sum) && $sum['by_level']['error'] === 0, __('Technical health', 'ai-seo-rank-manager'), is_array($sum) ? sprintf(__('Crawl health %1$d/100 · %2$d errors', 'ai-seo-rank-manager'), $sum['health'], $sum['by_level']['error']) : __('No crawl yet', 'ai-seo-rank-manager'), AISRM_Roles::can_manage() ? admin_url('admin.php?page=aisrm-technical') : '');
+        $h  .= $row(is_array($sum) && $sum['by_level']['error'] === 0, __('Technical health', 'ai-seo-rank-manager'), is_array($sum) ? sprintf(/* translators: 1: health score, 2: number of errors. */ __('Crawl health %1$d/100 · %2$d errors', 'ai-seo-rank-manager'), $sum['health'], $sum['by_level']['error']) : __('No crawl yet', 'ai-seo-rank-manager'), AISRM_Roles::can_manage() ? admin_url('admin.php?page=aisrm-technical') : '');
         $last = get_option('aisrm_alerts_last');
         if (is_array($last) && $last['items']) {
             $h .= '<div class="aisrm-insight"><span class="aisrm-insight-icon">!</span><div><strong>' . esc_html__('Latest alerts', 'ai-seo-rank-manager') . '</strong><p>' . esc_html(implode(' · ', array_slice($last['items'], 0, 3))) . '</p></div></div>';
@@ -215,7 +220,7 @@ final class AISRM_Panels {
             $clicks[$r['keys'][0]] = (int) $r['clicks'];
             $impr[$r['keys'][0]]   = (int) $r['impressions'];
         }
-        return self::head(__('Organic search trend', 'ai-seo-rank-manager'), sprintf(__('Daily clicks, %1$s – %2$s (Search Console)', 'ai-seo-rank-manager'), $s, $e))
+        return self::head(__('Organic search trend', 'ai-seo-rank-manager'), sprintf(/* translators: 1: start date, 2: end date. */ __('Daily clicks, %1$s – %2$s (Search Console)', 'ai-seo-rank-manager'), $s, $e))
             . AISRM_UI::line_chart([__('Clicks', 'ai-seo-rank-manager') => $clicks]);
     }
 
@@ -239,7 +244,7 @@ final class AISRM_Panels {
         $h .= $card(__('IMPRESSIONS', 'ai-seo-rank-manager'), AISRM_UI::num($c['impressions']), AISRM_UI::delta($c['impressions'], $p['impressions']));
         $h .= $card(__('CTR', 'ai-seo-rank-manager'), AISRM_UI::num($c['ctr'] * 100, 2) . '%', AISRM_UI::delta($c['ctr'], $p['ctr']));
         $h .= $card(__('AVG. POSITION', 'ai-seo-rank-manager'), $c['position'] === null ? '–' : AISRM_UI::num($c['position'], 1), $c['position'] === null ? '' : AISRM_UI::delta($c['position'], $p['position'], true, false));
-        $h .= '</div><p class="aisrm-muted">' . esc_html(sprintf(__('%1$s – %2$s compared with %3$s – %4$s. Search Console data is 2–3 days behind.', 'ai-seo-rank-manager'), $s1, $e1, $s0, $e0)) . '</p>';
+        $h .= '</div><p class="aisrm-muted">' . esc_html(sprintf(/* translators: 1: start date, 2: end date, 3: previous start date, 4: previous end date. */ __('%1$s – %2$s compared with %3$s – %4$s. Search Console data is 2–3 days behind.', 'ai-seo-rank-manager'), $s1, $e1, $s0, $e0)) . '</p>';
         $rows = AISRM_Google::gsc_query(['date'], $s0, $e1, 2 * $days + 5);
         if (!is_wp_error($rows) && $rows) {
             $cur  = [];
@@ -275,7 +280,7 @@ final class AISRM_Panels {
             $label = $dim === 'page' ? AISRM_UI::ext_link($r['key'], (string) wp_parse_url($r['key'], PHP_URL_PATH)) : esc_html($r['key']);
             $out[] = [$label, AISRM_UI::num($r['clicks']) . ' ' . AISRM_UI::delta($r['clicks'], $r['clicks_prev']), AISRM_UI::num($r['impr']), $r['ctr'] === null ? '–' : esc_html($r['ctr']) . '%', $r['position'] === null ? '–' : esc_html($r['position']) . ' ' . AISRM_UI::delta($r['position'], $r['position_prev'], true, false)];
         }
-        return self::head($title, sprintf(__('%d rows · sorted by clicks', 'ai-seo-rank-manager'), count($rows))) . AISRM_UI::table([$dim === 'page' ? __('Page', 'ai-seo-rank-manager') : __('Query', 'ai-seo-rank-manager'), __('Clicks', 'ai-seo-rank-manager'), __('Impr.', 'ai-seo-rank-manager'), 'CTR', __('Position', 'ai-seo-rank-manager')], $out, __('Search Console returned no rows for this period.', 'ai-seo-rank-manager'));
+        return self::head($title, sprintf(/* translators: %d: number of rows. */ __('%d rows · sorted by clicks', 'ai-seo-rank-manager'), count($rows))) . AISRM_UI::table([$dim === 'page' ? __('Page', 'ai-seo-rank-manager') : __('Query', 'ai-seo-rank-manager'), __('Clicks', 'ai-seo-rank-manager'), __('Impr.', 'ai-seo-rank-manager'), 'CTR', __('Position', 'ai-seo-rank-manager')], $out, __('Search Console returned no rows for this period.', 'ai-seo-rank-manager'));
     }
 
     public static function p_gsc_decay($a) {
@@ -298,7 +303,7 @@ final class AISRM_Panels {
                 $r['post_id'] && AISRM_Roles::can_manage() ? '<a href="' . esc_url(admin_url('admin.php?page=aisrm-content&post_id=' . $r['post_id'])) . '">' . esc_html__('Optimise →', 'ai-seo-rank-manager') . '</a>' : '',
             ];
         }
-        return self::head($title, sprintf(__('Drop ≥ 25%% vs previous period, pages with ≥ 10 clicks before. %1$s – %2$s.', 'ai-seo-rank-manager'), $d['period'][0], $d['period'][1]))
+        return self::head($title, sprintf(/* translators: 1: start date, 2: end date. */ __('Drop ≥ 25%% vs previous period, pages with ≥ 10 clicks before. %1$s – %2$s.', 'ai-seo-rank-manager'), $d['period'][0], $d['period'][1]))
             . AISRM_UI::table([__('Page', 'ai-seo-rank-manager'), __('Clicks', 'ai-seo-rank-manager'), __('Impressions', 'ai-seo-rank-manager'), __('Position', 'ai-seo-rank-manager'), __('Last updated', 'ai-seo-rank-manager'), ''], $rows, __('No significant drops found. 🎉', 'ai-seo-rank-manager'));
     }
 
@@ -315,7 +320,7 @@ final class AISRM_Panels {
             return $h . '<p class="aisrm-muted">' . esc_html__('No significant click drops in the last 28 days.', 'ai-seo-rank-manager') . '</p>';
         }
         foreach (array_slice($d['rows'], 0, 8) as $r) {
-            $h .= '<div class="aisrm-check"><span>' . AISRM_UI::delta($r['clicks'], $r['clicks_prev']) . '</span><div><b>' . esc_html((string) wp_parse_url($r['key'], PHP_URL_PATH)) . '</b><small>' . esc_html(sprintf(__('%1$d → %2$d clicks', 'ai-seo-rank-manager'), $r['clicks_prev'], $r['clicks'])) . ($r['post_id'] ? ' · <a href="' . esc_url(admin_url('admin.php?page=aisrm-content&post_id=' . $r['post_id'])) . '">' . esc_html__('optimise', 'ai-seo-rank-manager') . '</a>' : '') . '</small></div></div>';
+            $h .= '<div class="aisrm-check"><span>' . AISRM_UI::delta($r['clicks'], $r['clicks_prev']) . '</span><div><b>' . esc_html((string) wp_parse_url($r['key'], PHP_URL_PATH)) . '</b><small>' . esc_html(sprintf(/* translators: 1: previous clicks, 2: current clicks. */ __('%1$d → %2$d clicks', 'ai-seo-rank-manager'), $r['clicks_prev'], $r['clicks'])) . ($r['post_id'] ? ' · <a href="' . esc_url(admin_url('admin.php?page=aisrm-content&post_id=' . $r['post_id'])) . '">' . esc_html__('optimise', 'ai-seo-rank-manager') . '</a>' : '') . '</small></div></div>';
         }
         return $h;
     }
@@ -406,7 +411,7 @@ final class AISRM_Panels {
             $p      = $prev[$r[0]] ?? null;
             $rows[] = ['<strong>' . esc_html($r[0]) . '</strong>', AISRM_UI::num($r[1]) . ' ' . AISRM_UI::delta($r[1], $p ? $p[1] : null), AISRM_UI::num($r[2]), $r[1] ? AISRM_UI::num($r[3] / $r[1] * 100, 1) . '%' : '–', AISRM_UI::num($r[4]) . ' ' . AISRM_UI::delta($r[4], $p ? $p[4] : null)];
         }
-        $h  = self::head(__('Traffic by channel', 'ai-seo-rank-manager'), sprintf(__('%1$s – %2$s vs previous period (GA4)', 'ai-seo-rank-manager'), $o['period'][0], $o['period'][1]));
+        $h  = self::head(__('Traffic by channel', 'ai-seo-rank-manager'), sprintf(/* translators: 1: start date, 2: end date. */ __('%1$s – %2$s vs previous period (GA4)', 'ai-seo-rank-manager'), $o['period'][0], $o['period'][1]));
         $h .= AISRM_UI::table([__('Channel', 'ai-seo-rank-manager'), __('Sessions', 'ai-seo-rank-manager'), __('Users', 'ai-seo-rank-manager'), __('Engagement rate', 'ai-seo-rank-manager'), __('Key events', 'ai-seo-rank-manager')], $rows, __('No sessions recorded.', 'ai-seo-rank-manager'));
         if (!is_wp_error($o['trend'])) {
             $t = [];
@@ -465,7 +470,7 @@ final class AISRM_Panels {
         $kws = AISRM_Keywords::all();
         $err = get_option('aisrm_rank_last_error');
         $right = '<div class="aisrm-btn-group">' . AISRM_UI::button(__('Update volume & difficulty', 'ai-seo-rank-manager'), 'kw_metrics', [], '', __('This makes a paid DataForSEO request. Continue?', 'ai-seo-rank-manager')) . ' ' . AISRM_UI::button(__('Check positions now', 'ai-seo-rank-manager'), 'kw_check', [], 'aisrm-primary-btn', __('This makes one paid SERP request per keyword. Continue?', 'ai-seo-rank-manager')) . '</div>';
-        $h = self::head(__('Tracked keywords', 'ai-seo-rank-manager'), sprintf(__('%d keywords', 'ai-seo-rank-manager'), count($kws)), $right);
+        $h = self::head(__('Tracked keywords', 'ai-seo-rank-manager'), sprintf(/* translators: %d: number of keywords. */ __('%d keywords', 'ai-seo-rank-manager'), count($kws)), $right);
         if ($err) {
             $h .= AISRM_UI::notice(__('Last rank check stopped: ', 'ai-seo-rank-manager') . $err, 'error');
         }
@@ -512,7 +517,7 @@ final class AISRM_Panels {
     public static function p_kw_ranked($a) {
         $target = AISRM_Settings::clean_domain($a['target'] ?? '') ?: AISRM_Settings::site_domain();
         $r      = AISRM_DataForSEO::ranked_keywords($target, 200);
-        $title  = sprintf(__('Keywords %s ranks for', 'ai-seo-rank-manager'), $target);
+        $title  = sprintf(/* translators: %s: domain name. */ __('Keywords %s ranks for', 'ai-seo-rank-manager'), $target);
         if (is_wp_error($r)) {
             return self::head($title) . AISRM_UI::error_state($r->get_error_message());
         }
@@ -520,7 +525,7 @@ final class AISRM_Panels {
             return '<strong>' . esc_html($k['position'] ?? '–') . '</strong><small>' . esc_html((string) wp_parse_url($k['url'], PHP_URL_PATH)) . '</small>';
         });
         $m = $r['metrics'];
-        $sub = sprintf(__('%1$d keywords in DataForSEO index · estimated traffic %2$s · top 3: %3$d · top 10: %4$d (weekly-updated estimate, not GSC data)', 'ai-seo-rank-manager'), $r['total'], number_format_i18n((float) ($m['etv'] ?? 0)), (int) ($m['pos_1'] ?? 0) + (int) ($m['pos_2_3'] ?? 0), (int) ($m['pos_1'] ?? 0) + (int) ($m['pos_2_3'] ?? 0) + (int) ($m['pos_4_10'] ?? 0));
+        $sub = sprintf(/* translators: 1: number of keywords, 2: estimated traffic, 3: keywords in top 3, 4: keywords in top 10. */ __('%1$d keywords in DataForSEO index · estimated traffic %2$s · top 3: %3$d · top 10: %4$d (weekly-updated estimate, not GSC data)', 'ai-seo-rank-manager'), $r['total'], number_format_i18n((float) ($m['etv'] ?? 0)), (int) ($m['pos_1'] ?? 0) + (int) ($m['pos_2_3'] ?? 0), (int) ($m['pos_1'] ?? 0) + (int) ($m['pos_2_3'] ?? 0) + (int) ($m['pos_4_10'] ?? 0));
         return self::head($title, $sub) . AISRM_UI::table([__('Keyword', 'ai-seo-rank-manager'), __('Volume', 'ai-seo-rank-manager'), 'KD', __('Intent', 'ai-seo-rank-manager'), 'CPC', __('Trend', 'ai-seo-rank-manager'), __('Position / URL', 'ai-seo-rank-manager'), ''], $rows, __('DataForSEO has no ranking data for this domain yet.', 'ai-seo-rank-manager'));
     }
 
@@ -542,7 +547,7 @@ final class AISRM_Panels {
 
     public static function p_backlinks($a) {
         $target = AISRM_Settings::clean_domain($a['target'] ?? '') ?: AISRM_Settings::site_domain();
-        $title  = sprintf(__('Backlinks – %s', 'ai-seo-rank-manager'), $target);
+        $title  = sprintf(/* translators: %s: domain name. */ __('Backlinks – %s', 'ai-seo-rank-manager'), $target);
         $s      = AISRM_DataForSEO::backlinks_summary($target);
         if (is_wp_error($s)) {
             return self::head($title) . AISRM_UI::error_state($s->get_error_message(), __('The Backlinks API requires a separate DataForSEO subscription.', 'ai-seo-rank-manager'));
@@ -568,7 +573,7 @@ final class AISRM_Panels {
     public static function p_tech_crawl($a) {
         $st  = AISRM_Crawler::state();
         $run = $st['run'] ?? '';
-        $h   = self::head(__('Site crawl', 'ai-seo-rank-manager'), sprintf(__('Crawls up to %d URLs of your site plus outgoing links. Runs in the background.', 'ai-seo-rank-manager'), AISRM_Settings::get('crawl_limit')), AISRM_UI::button(__('Start new crawl', 'ai-seo-rank-manager'), 'crawl_start', [], 'aisrm-primary-btn', __('Start a new crawl now?', 'ai-seo-rank-manager')));
+        $h   = self::head(__('Site crawl', 'ai-seo-rank-manager'), sprintf(/* translators: %d: maximum number of URLs. */ __('Crawls up to %d URLs of your site plus outgoing links. Runs in the background.', 'ai-seo-rank-manager'), AISRM_Settings::get('crawl_limit')), AISRM_UI::button(__('Start new crawl', 'ai-seo-rank-manager'), 'crawl_start', [], 'aisrm-primary-btn', __('Start a new crawl now?', 'ai-seo-rank-manager')));
         if (!$run) {
             return $h . AISRM_UI::empty_state(__('No crawl yet', 'ai-seo-rank-manager'), __('Start the first crawl to find broken links, redirect chains, canonical and indexability problems.', 'ai-seo-rank-manager'));
         }
@@ -576,7 +581,7 @@ final class AISRM_Panels {
             $done  = (int) ($st['done'] ?? 0);
             $total = $done + (int) ($st['queued'] ?? 0) + (int) ($st['working'] ?? 0);
             $pct   = $total ? round($done / $total * 100) : 0;
-            return $h . '<div class="aisrm-crawl-progress" data-running="1"><div class="aisrm-progress"><span style="width:' . esc_attr($pct) . '%"></span></div><p>' . esc_html(sprintf(__('Crawling… %1$d of %2$d URLs checked. You can leave this page – the crawl continues in the background.', 'ai-seo-rank-manager'), $done, $total)) . '</p></div>';
+            return $h . '<div class="aisrm-crawl-progress" data-running="1"><div class="aisrm-progress"><span style="width:' . esc_attr($pct) . '%"></span></div><p>' . esc_html(sprintf(/* translators: 1: URLs checked, 2: total URLs. */ __('Crawling… %1$d of %2$d URLs checked. You can leave this page – the crawl continues in the background.', 'ai-seo-rank-manager'), $done, $total)) . '</p></div>';
         }
         $s = get_option('aisrm_crawl_summary_' . $run);
         if (!is_array($s)) {
@@ -585,7 +590,7 @@ final class AISRM_Panels {
         $card = static function ($label, $v, $cls = '') {
             return '<div class="aisrm-card aisrm-stat-card ' . esc_attr($cls) . '"><div class="aisrm-stat-label">' . esc_html($label) . '</div><div class="aisrm-stat-number">' . $v . '</div></div>';
         };
-        $h .= '<p class="aisrm-muted">' . esc_html(sprintf(__('Last crawl finished %s.', 'ai-seo-rank-manager'), wp_date(get_option('date_format') . ' ' . get_option('time_format'), (int) $st['finished']))) . '</p>';
+        $h .= '<p class="aisrm-muted">' . esc_html(sprintf(/* translators: %s: date and time. */ __('Last crawl finished %s.', 'ai-seo-rank-manager'), wp_date(get_option('date_format') . ' ' . get_option('time_format'), (int) $st['finished']))) . '</p>';
         $h .= '<div class="aisrm-grid aisrm-stats">' . $card(__('CRAWL HEALTH', 'ai-seo-rank-manager'), esc_html($s['health']) . '<small>/100</small>') . $card(__('PAGES', 'ai-seo-rank-manager'), esc_html($s['pages'])) . $card(__('ERRORS', 'ai-seo-rank-manager'), esc_html($s['by_level']['error'])) . $card(__('WARNINGS', 'ai-seo-rank-manager'), esc_html($s['by_level']['warning'])) . '</div>';
         $labels = [
             'not_found' => __('404 / 410 pages', 'ai-seo-rank-manager'), 'server_error' => __('5xx server errors', 'ai-seo-rank-manager'), 'broken_internal_links' => __('Pages linking to broken URLs', 'ai-seo-rank-manager'),
@@ -619,7 +624,7 @@ final class AISRM_Panels {
             }
             $rows[] = [AISRM_UI::ext_link($r->url, (string) wp_parse_url($r->url, PHP_URL_PATH) ?: $r->url) . $chain_html . ((int) $r->depth === 255 ? '<small>' . esc_html__('external link', 'ai-seo-rank-manager') . '</small>' : ''), esc_html($r->status_code ?: '–'), $msgs];
         }
-        return self::head($code ? sprintf(__('Issues: %s', 'ai-seo-rank-manager'), $code) : __('All issues', 'ai-seo-rank-manager'), $code ? '' : __('Latest crawl', 'ai-seo-rank-manager'), $code ? '<a class="button" href="' . esc_url(admin_url('admin.php?page=aisrm-technical&tab=issues')) . '">' . esc_html__('Show all', 'ai-seo-rank-manager') . '</a>' : '')
+        return self::head($code ? sprintf(/* translators: %s: issue name. */ __('Issues: %s', 'ai-seo-rank-manager'), $code) : __('All issues', 'ai-seo-rank-manager'), $code ? '' : __('Latest crawl', 'ai-seo-rank-manager'), $code ? '<a class="button" href="' . esc_url(admin_url('admin.php?page=aisrm-technical&tab=issues')) . '">' . esc_html__('Show all', 'ai-seo-rank-manager') . '</a>' : '')
             . AISRM_UI::table(['URL', 'HTTP', __('Issues', 'ai-seo-rank-manager')], $rows, __('No issues (or no crawl yet).', 'ai-seo-rank-manager'));
     }
 
@@ -630,13 +635,13 @@ final class AISRM_Panels {
             $h .= AISRM_UI::notice($w, 'error');
         }
         if (!$r['ok']) {
-            $h .= AISRM_UI::error_state($r['msg'] ?? sprintf(__('robots.txt returned HTTP %d', 'ai-seo-rank-manager'), $r['code'] ?? 0));
+            $h .= AISRM_UI::error_state($r['msg'] ?? sprintf(/* translators: %d: HTTP status code. */ __('robots.txt returned HTTP %d', 'ai-seo-rank-manager'), $r['code'] ?? 0));
         } else {
             $h .= '<pre class="aisrm-pre">' . esc_html($r['body']) . '</pre>';
         }
         $maps = AISRM_Crawler::sitemap_urls(5000);
         $h   .= '<h3 class="aisrm-h3">' . esc_html__('XML sitemap', 'ai-seo-rank-manager') . '</h3>';
-        $h   .= $maps ? '<p>' . esc_html(sprintf(__('%d URLs found in the sitemap index.', 'ai-seo-rank-manager'), count($maps))) . '</p>' : AISRM_UI::error_state(__('No XML sitemap found at /sitemap_index.xml, /wp-sitemap.xml or /sitemap.xml.', 'ai-seo-rank-manager'));
+        $h   .= $maps ? '<p>' . esc_html(sprintf(/* translators: %d: number of URLs. */ __('%d URLs found in the sitemap index.', 'ai-seo-rank-manager'), count($maps))) . '</p>' : AISRM_UI::error_state(__('No XML sitemap found at /sitemap_index.xml, /wp-sitemap.xml or /sitemap.xml.', 'ai-seo-rank-manager'));
         return $h;
     }
 
@@ -666,7 +671,7 @@ final class AISRM_Panels {
             $rows[] = self::cwv_html($r);
         }
         $q = (array) get_option('aisrm_cwv_queue', []);
-        return ($q ? AISRM_UI::notice(sprintf(__('%d URL(s) waiting to be tested in the background.', 'ai-seo-rank-manager'), count($q))) : '')
+        return ($q ? AISRM_UI::notice(sprintf(/* translators: %d: number of URLs. */ __('%d URL(s) waiting to be tested in the background.', 'ai-seo-rank-manager'), count($q))) : '')
             . AISRM_UI::table(['URL', __('Field LCP · INP · CLS (p75, mobile)', 'ai-seo-rank-manager'), __('Lab score', 'ai-seo-rank-manager'), __('Top opportunities', 'ai-seo-rank-manager'), __('Tested', 'ai-seo-rank-manager')], $rows, __('No tests yet.', 'ai-seo-rank-manager'));
     }
 
@@ -680,11 +685,11 @@ final class AISRM_Panels {
             $sugs = AISRM_Content::inbound_suggestions($id, 3);
             $btns = '';
             foreach ($sugs as $s) {
-                $btns .= '<div class="aisrm-sug">' . esc_html(sprintf(__('From "%1$s" with anchor "%2$s"', 'ai-seo-rank-manager'), get_the_title($s['source']), $s['anchor'])) . ' ' . AISRM_UI::button(__('Propose link', 'ai-seo-rank-manager'), 'link_propose', ['source' => $s['source'], 'target' => $s['target'], 'anchor' => $s['anchor']], 'button-small') . '</div>';
+                $btns .= '<div class="aisrm-sug">' . esc_html(sprintf(/* translators: 1: source page title, 2: link anchor text. */ __('From "%1$s" with anchor "%2$s"', 'ai-seo-rank-manager'), get_the_title($s['source']), $s['anchor'])) . ' ' . AISRM_UI::button(__('Propose link', 'ai-seo-rank-manager'), 'link_propose', ['source' => $s['source'], 'target' => $s['target'], 'anchor' => $s['anchor']], 'button-small') . '</div>';
             }
             $rows[] = [AISRM_UI::link_post($id), esc_html(get_post_type($id)), $btns ?: '<span class="aisrm-muted">' . esc_html__('No natural anchor found in other posts. Set a focus keyword or link it manually.', 'ai-seo-rank-manager') . '</span>'];
         }
-        return self::head(__('Orphan pages', 'ai-seo-rank-manager'), sprintf(__('%1$d of %2$d published items have no internal links from other content. Graph built %3$s.', 'ai-seo-rank-manager'), count($orphans), count($g['ids']), human_time_diff($g['built']) . ' ' . __('ago', 'ai-seo-rank-manager')))
+        return self::head(__('Orphan pages', 'ai-seo-rank-manager'), sprintf(/* translators: 1: orphan pages, 2: published items, 3: date and time. */ __('%1$d of %2$d published items have no internal links from other content. Graph built %3$s.', 'ai-seo-rank-manager'), count($orphans), count($g['ids']), human_time_diff($g['built']) . ' ' . __('ago', 'ai-seo-rank-manager')))
             . AISRM_UI::table([__('Page', 'ai-seo-rank-manager'), __('Type', 'ai-seo-rank-manager'), __('Suggested inbound links', 'ai-seo-rank-manager')], $rows, __('No orphan pages. 🎉', 'ai-seo-rank-manager'));
     }
 
@@ -695,7 +700,7 @@ final class AISRM_Panels {
         if (!is_array($c)) {
             return $h . AISRM_UI::empty_state(__('No clusters yet', 'ai-seo-rank-manager'), __('Build clusters to see topical authority, gaps and a publication plan.', 'ai-seo-rank-manager'));
         }
-        $h .= '<p class="aisrm-muted">' . esc_html(sprintf(__('Built %1$s. %2$s %3$s', 'ai-seo-rank-manager'), wp_date(get_option('date_format'), $c['built']), $c['used_gsc'] ? __('Search Console queries were used.', 'ai-seo-rank-manager') : __('Search Console data was NOT available.', 'ai-seo-rank-manager'), $c['metrics_note'])) . '</p><div class="aisrm-clusters">';
+        $h .= '<p class="aisrm-muted">' . esc_html(sprintf(/* translators: 1: date and time, 2 and 3: notes about the data sources used. */ __('Built %1$s. %2$s %3$s', 'ai-seo-rank-manager'), wp_date(get_option('date_format'), $c['built']), $c['used_gsc'] ? __('Search Console queries were used.', 'ai-seo-rank-manager') : __('Search Console data was NOT available.', 'ai-seo-rank-manager'), $c['metrics_note'])) . '</p><div class="aisrm-clusters">';
         foreach ($c['clusters'] as $cl) {
             $h .= '<div class="aisrm-cluster"><h3>' . esc_html($cl['name'] ?? '') . '</h3><p>' . esc_html($cl['summary'] ?? '') . '</p>';
             if (!empty($cl['pillar_post_id']) && get_post((int) $cl['pillar_post_id'])) {
@@ -723,7 +728,7 @@ final class AISRM_Panels {
 
     public static function p_languages($a) {
         $prov = AISRM_Multilang::provider();
-        $h    = self::head(__('Multilingual SEO', 'ai-seo-rank-manager'), $prov ? sprintf(__('Detected: %s', 'ai-seo-rank-manager'), strtoupper($prov)) : '');
+        $h    = self::head(__('Multilingual SEO', 'ai-seo-rank-manager'), $prov ? sprintf(/* translators: %s: multilingual plugin name. */ __('Detected: %s', 'ai-seo-rank-manager'), strtoupper($prov)) : '');
         if (!$prov) {
             return $h . AISRM_UI::empty_state(__('No multilingual plugin detected', 'ai-seo-rank-manager'), __('WPML or Polylang is required for language coverage and AI translation of SEO metadata.', 'ai-seo-rank-manager'));
         }
@@ -745,7 +750,7 @@ final class AISRM_Panels {
         $summary = AISRM_Images::summary();
         $audit   = AISRM_Images::audit($page, 60, $filter);
         $filters = ['' => __('All', 'ai-seo-rank-manager'), 'missing_alt' => __('Missing ALT', 'ai-seo-rank-manager'), 'heavy' => __('Heavy (>300 KB)', 'ai-seo-rank-manager'), 'oversized' => __('Oversized (>2560px)', 'ai-seo-rank-manager'), 'weak_filename' => __('Weak file name', 'ai-seo-rank-manager'), 'legacy_format' => __('JPEG/PNG → WebP candidate', 'ai-seo-rank-manager')];
-        $h       = self::head(__('Image audit', 'ai-seo-rank-manager'), sprintf(__('%1$d images · %2$d without ALT text', 'ai-seo-rank-manager'), $summary['total'], $summary['missing_alt']));
+        $h       = self::head(__('Image audit', 'ai-seo-rank-manager'), sprintf(/* translators: 1: number of images, 2: images without ALT text. */ __('%1$d images · %2$d without ALT text', 'ai-seo-rank-manager'), $summary['total'], $summary['missing_alt']));
         $h      .= '<div class="aisrm-subtabs">';
         foreach ($filters as $k => $l) {
             $h .= '<a class="' . ($k === $filter ? 'active' : '') . '" href="' . esc_url(admin_url('admin.php?page=aisrm-images' . ($k ? '&filter=' . $k : ''))) . '">' . esc_html($l) . '</a>';
@@ -810,7 +815,7 @@ final class AISRM_Panels {
             }
             $crow[] = ['<a href="' . esc_url(get_edit_term_link($c['id'], 'product_cat')) . '">' . esc_html($c['name']) . '</a>', esc_html($c['count']), $b, AISRM_UI::button(__('✦ AI category SEO', 'ai-seo-rank-manager'), 'woo_ai_category', ['term_id' => $c['id']], 'button-small')];
         }
-        return self::head(__('Store audit', 'ai-seo-rank-manager'), sprintf(__('%d products checked. AI results become pending changes for approval.', 'ai-seo-rank-manager'), $r['checked']))
+        return self::head(__('Store audit', 'ai-seo-rank-manager'), sprintf(/* translators: %d: number of products. */ __('%d products checked. AI results become pending changes for approval.', 'ai-seo-rank-manager'), $r['checked']))
             . AISRM_UI::table([__('Product', 'ai-seo-rank-manager'), __('Issues', 'ai-seo-rank-manager'), ''], $rows, __('No product issues found.', 'ai-seo-rank-manager'))
             . '<h3 class="aisrm-h3">' . esc_html__('Categories', 'ai-seo-rank-manager') . '</h3>'
             . AISRM_UI::table([__('Category', 'ai-seo-rank-manager'), __('Products', 'ai-seo-rank-manager'), __('Issues', 'ai-seo-rank-manager'), ''], $crow, __('No category issues found.', 'ai-seo-rank-manager'));
@@ -847,7 +852,7 @@ final class AISRM_Panels {
             $h .= AISRM_UI::error_state($r['organic']['error']);
         } else {
             $row = $r['organic']['rows'][0] ?? [0, 0, 0];
-            $h  .= '<p>' . wp_kses_post(sprintf(__('Organic search: <b>%1$s</b> revenue from <b>%2$s</b> purchases in <b>%3$s</b> sessions.', 'ai-seo-rank-manager'), esc_html(number_format_i18n((float) $row[0], 2)), esc_html(number_format_i18n((float) $row[1])), esc_html(number_format_i18n((float) $row[2])))) . '</p>';
+            $h  .= '<p>' . wp_kses_post(sprintf(/* translators: 1: revenue, 2: number of purchases, 3: number of sessions. */ __('Organic search: <b>%1$s</b> revenue from <b>%2$s</b> purchases in <b>%3$s</b> sessions.', 'ai-seo-rank-manager'), esc_html(number_format_i18n((float) $row[0], 2)), esc_html(number_format_i18n((float) $row[1])), esc_html(number_format_i18n((float) $row[2])))) . '</p>';
         }
         $rows = [];
         foreach ($r['items']['rows'] as $it) {
@@ -917,7 +922,7 @@ final class AISRM_Panels {
         $ai  = AISRM_Log::month_cost('ai');
         $dfs = AISRM_Log::month_cost('dataforseo');
         $unp = AISRM_Log::month_unpriced('ai');
-        return self::head(__('Activity & API log', 'ai-seo-rank-manager'), sprintf(__('This month: OpenAI $%1$s%2$s · DataForSEO $%3$s', 'ai-seo-rank-manager'), number_format_i18n($ai, 4), $unp ? sprintf(__(' (+%d calls with unknown price)', 'ai-seo-rank-manager'), $unp) : '', number_format_i18n($dfs, 4)))
+        return self::head(__('Activity & API log', 'ai-seo-rank-manager'), sprintf(/* translators: 1: OpenAI cost in USD, 2: note about unpriced calls, 3: DataForSEO cost in USD. */ __('This month: OpenAI $%1$s%2$s · DataForSEO $%3$s', 'ai-seo-rank-manager'), number_format_i18n($ai, 4), $unp ? sprintf(__(' (+%d calls with unknown price)', 'ai-seo-rank-manager'), $unp) : '', number_format_i18n($dfs, 4)))
             . AISRM_UI::table([__('Time', 'ai-seo-rank-manager'), __('Channel', 'ai-seo-rank-manager'), __('Action', 'ai-seo-rank-manager'), '', __('Details', 'ai-seo-rank-manager'), __('Cost', 'ai-seo-rank-manager'), __('User', 'ai-seo-rank-manager')], $rows);
     }
 

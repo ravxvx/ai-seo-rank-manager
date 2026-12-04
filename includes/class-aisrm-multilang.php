@@ -29,6 +29,7 @@ final class AISRM_Multilang {
         }
         if ($p === 'wpml') {
             $out = [];
+            // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WPML public API filter.
             foreach ((array) apply_filters('wpml_active_languages', null, ['skip_missing' => 0]) as $code => $l) {
                 $out[$code] = $l['translated_name'] ?? $l['native_name'] ?? $code;
             }
@@ -43,6 +44,7 @@ final class AISRM_Multilang {
             return (string) pll_get_post_language($post_id, 'slug');
         }
         if ($p === 'wpml') {
+            // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WPML public API filter.
             $d = apply_filters('wpml_post_language_details', null, $post_id);
             return is_array($d) ? (string) ($d['language_code'] ?? '') : '';
         }
@@ -57,8 +59,10 @@ final class AISRM_Multilang {
         }
         if ($p === 'wpml') {
             $type = 'post_' . get_post_type($post_id);
+            // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WPML public API filter.
             $trid = apply_filters('wpml_element_trid', null, $post_id, $type);
             $out  = [];
+            // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WPML public API filter.
             foreach ((array) apply_filters('wpml_get_element_translations', null, $trid, $type) as $code => $t) {
                 $out[$code] = (int) $t->element_id;
             }

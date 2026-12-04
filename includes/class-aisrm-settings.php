@@ -200,12 +200,14 @@ final class AISRM_Settings {
     private static function encrypt($plain) {
         if (function_exists('sodium_crypto_secretbox')) {
             $nonce = random_bytes(SODIUM_CRYPTO_SECRETBOX_NONCEBYTES);
+            // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode -- encoding encrypted binary data for storage.
             return 's1:' . base64_encode($nonce . sodium_crypto_secretbox($plain, $nonce, self::crypto_key()));
         }
         if (function_exists('openssl_encrypt')) {
             $iv  = random_bytes(16);
             $enc = openssl_encrypt($plain, 'aes-256-cbc', self::crypto_key(), OPENSSL_RAW_DATA, $iv);
             $mac = hash_hmac('sha256', $iv . $enc, self::crypto_key(), true);
+            // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode -- encoding encrypted binary data for storage.
             return 'o1:' . base64_encode($iv . $mac . $enc);
         }
         return new WP_Error('aisrm_no_crypto', 'Neither libsodium nor OpenSSL is available; secrets cannot be stored securely.');
@@ -215,6 +217,7 @@ final class AISRM_Settings {
         if (!is_string($stored) || strlen($stored) < 4) {
             return null;
         }
+        // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_decode -- decoding our own encrypted value.
         $raw = base64_decode(substr($stored, 3), true);
         if ($raw === false) {
             return null;

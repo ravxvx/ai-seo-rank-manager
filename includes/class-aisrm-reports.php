@@ -2,6 +2,8 @@
 if (!defined('ABSPATH')) {
     exit;
 }
+// phpcs:disable WordPress.DB.DirectDatabaseQuery -- reads/writes the plugin's own custom tables; results are cached where reused.
+// phpcs:disable WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- IN() placeholders are built dynamically.
 
 /**
  * Reports: period comparison (GSC, GA4, rankings, changes, technical health), printable/PDF view,
@@ -85,9 +87,9 @@ final class AISRM_Reports {
         global $wpdb;
         $since = gmdate('Y-m-d H:i:s', time() - $days * DAY_IN_SECONDS);
         $out['changes'] = [
-            'applied'     => (int) $wpdb->get_var($wpdb->prepare('SELECT COUNT(*) FROM ' . AISRM_Install::table('changes') . " WHERE status IN ('applied','rolled_back') AND applied_at >= %s", $since)),
-            'rolled_back' => (int) $wpdb->get_var($wpdb->prepare('SELECT COUNT(*) FROM ' . AISRM_Install::table('changes') . " WHERE status = 'rolled_back' AND rolled_back_at >= %s", $since)),
-            'pending'     => (int) $wpdb->get_var('SELECT COUNT(*) FROM ' . AISRM_Install::table('changes') . " WHERE status = 'pending'"),
+            'applied'     => (int) $wpdb->get_var($wpdb->prepare('SELECT COUNT(*) FROM %i' . " WHERE status IN ('applied','rolled_back') AND applied_at >= %s", AISRM_Install::table('changes'), $since)),
+            'rolled_back' => (int) $wpdb->get_var($wpdb->prepare('SELECT COUNT(*) FROM %i' . " WHERE status = 'rolled_back' AND rolled_back_at >= %s", AISRM_Install::table('changes'), $since)),
+            'pending'     => (int) $wpdb->get_var($wpdb->prepare('SELECT COUNT(*) FROM %i' . " WHERE status = 'pending'", AISRM_Install::table('changes'))),
         ];
 
         // Technical.
@@ -132,8 +134,8 @@ final class AISRM_Reports {
             return '<p style="color:#92400e;background:#fffbeb;border:1px solid #fde68a;padding:10px;border-radius:6px;font-size:13px">' . esc_html__('Data not available:', 'ai-seo-rank-manager') . ' ' . esc_html($msg) . '</p>';
         };
         $h = '<div style="font-family:-apple-system,Segoe UI,Arial,sans-serif;max-width:860px;margin:0 auto;color:#111827">';
-        $h .= '<h1 style="font-size:22px;margin:0 0 4px">' . esc_html(sprintf(__('SEO report – %s', 'ai-seo-rank-manager'), $d['brand'])) . '</h1>';
-        $h .= '<p style="color:#6b7280;margin:0 0 18px;font-size:13px">' . esc_html(sprintf(__('Last %1$d days compared with the previous %1$d days · generated %2$s', 'ai-seo-rank-manager'), $d['days'], wp_date(get_option('date_format') . ' ' . get_option('time_format'), $d['generated']))) . '</p>';
+        $h .= '<h1 style="font-size:22px;margin:0 0 4px">' . esc_html(sprintf(/* translators: %s: site name. */ __('SEO report – %s', 'ai-seo-rank-manager'), $d['brand'])) . '</h1>';
+        $h .= '<p style="color:#6b7280;margin:0 0 18px;font-size:13px">' . esc_html(sprintf(/* translators: 1: number of days, 2: date and time. */ __('Last %1$d days compared with the previous %1$d days · generated %2$s', 'ai-seo-rank-manager'), $d['days'], wp_date(get_option('date_format') . ' ' . get_option('time_format'), $d['generated']))) . '</p>';
 
         $h .= '<h2 style="font-size:16px;margin:22px 0 8px">' . esc_html__('Google Search Console', 'ai-seo-rank-manager') . '</h2>';
         if (!empty($d['gsc']['error'])) {
@@ -178,7 +180,7 @@ final class AISRM_Reports {
         } else {
             $r  = $d['ranks'];
             $h .= '<table style="width:100%;border-spacing:8px"><tr>'
-                . $kpi(__('Tracked', 'ai-seo-rank-manager'), esc_html($r['tracked']), esc_html(sprintf(__('%d in top 100', 'ai-seo-rank-manager'), $r['ranking'])))
+                . $kpi(__('Tracked', 'ai-seo-rank-manager'), esc_html($r['tracked']), esc_html(sprintf(/* translators: %d: number of keywords. */ __('%d in top 100', 'ai-seo-rank-manager'), $r['ranking'])))
                 . $kpi(__('Top 3', 'ai-seo-rank-manager'), esc_html($r['top3']))
                 . $kpi(__('Top 10', 'ai-seo-rank-manager'), esc_html($r['top10']))
                 . $kpi(__('Moved up / down', 'ai-seo-rank-manager'), esc_html($r['up'] . ' / ' . $r['down']))
@@ -206,7 +208,7 @@ final class AISRM_Reports {
                 . '</tr></table>';
         }
         $c  = $d['changes'];
-        $h .= '<p style="font-size:13px">' . esc_html(sprintf(__('SEO changes applied in this period: %1$d (rolled back: %2$d). Pending approval: %3$d.', 'ai-seo-rank-manager'), $c['applied'], $c['rolled_back'], $c['pending'])) . '</p>';
+        $h .= '<p style="font-size:13px">' . esc_html(sprintf(/* translators: 1: applied changes, 2: rolled back changes, 3: pending changes. */ __('SEO changes applied in this period: %1$d (rolled back: %2$d). Pending approval: %3$d.', 'ai-seo-rank-manager'), $c['applied'], $c['rolled_back'], $c['pending'])) . '</p>';
         $h .= '<p style="font-size:11px;color:#9ca3af;margin-top:24px">' . esc_html__('Sources: Google Search Console API, Google Analytics Data API, DataForSEO, on-site crawler. Search Console data lags 2–3 days. Missing sections were not available and are not estimated.', 'ai-seo-rank-manager') . '</p></div>';
         return $h;
     }
@@ -219,7 +221,7 @@ final class AISRM_Reports {
         $html = self::render_html(self::data($days));
         $ok   = wp_mail(
             array_map('trim', explode(',', $to)),
-            sprintf(__('[%1$s] SEO report – last %2$d days', 'ai-seo-rank-manager'), wp_specialchars_decode(get_bloginfo('name'), ENT_QUOTES), $days),
+            sprintf(/* translators: 1: site name, 2: number of days. */ __('[%1$s] SEO report – last %2$d days', 'ai-seo-rank-manager'), wp_specialchars_decode(get_bloginfo('name'), ENT_QUOTES), $days),
             '<html><body style="background:#f9fafb;padding:20px">' . $html . '</body></html>',
             ['Content-Type: text/html; charset=UTF-8']
         );
@@ -249,7 +251,7 @@ final class AISRM_Reports {
 
     public static function snapshots($source, $days = 400) {
         global $wpdb;
-        $rows = $wpdb->get_results($wpdb->prepare('SELECT snap_date, data FROM ' . AISRM_Install::table('snapshots') . ' WHERE source = %s AND snap_date >= %s ORDER BY snap_date ASC', $source, gmdate('Y-m-d', time() - $days * DAY_IN_SECONDS)));
+        $rows = $wpdb->get_results($wpdb->prepare('SELECT snap_date, data FROM %i WHERE source = %s AND snap_date >= %s ORDER BY snap_date ASC', AISRM_Install::table('snapshots'), $source, gmdate('Y-m-d', time() - $days * DAY_IN_SECONDS)));
         $out  = [];
         foreach ($rows as $r) {
             $out[$r->snap_date] = json_decode($r->data, true);

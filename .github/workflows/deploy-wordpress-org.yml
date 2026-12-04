@@ -1,0 +1,38 @@
+name: Deploy to WordPress.org
+
+# Runs when you publish a GitHub release (tag like v5.0.1).
+# Needs repository secrets SVN_USERNAME and SVN_PASSWORD (your wordpress.org login).
+on:
+  release:
+    types: [published]
+
+jobs:
+  deploy:
+    if: vars.WPORG_LIVE == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Version from tag (v5.0.1 -> 5.0.1)
+        run: echo "VERSION=${GITHUB_REF_NAME#v}" >> "$GITHUB_ENV"
+
+      - name: Check that the tag matches the plugin version
+        run: |
+          grep -q "Version: ${VERSION}$" ai-seo-rank-manager.php || { echo "Plugin header Version is not ${VERSION}"; exit 1; }
+          grep -q "Stable tag: ${VERSION}$" readme.txt || { echo "readme.txt Stable tag is not ${VERSION}"; exit 1; }
+
+      - name: Deploy to WordPress.org SVN
+        id: deploy
+        uses: 10up/action-wordpress-plugin-deploy@stable
+        with:
+          generate-zip: true
+        env:
+          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+          SLUG: ai-seo-rank-manager
+          VERSION: ${{ env.VERSION }}
+
+      - name: Attach the ZIP to the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "$GITHUB_REF_NAME" "${{ steps.deploy.outputs.zip-path }}" --clobber

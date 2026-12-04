@@ -2,6 +2,8 @@
 if (!defined('ABSPATH')) {
     exit;
 }
+// phpcs:disable WordPress.DB.DirectDatabaseQuery -- reads/writes the plugin's own custom tables; results are cached where reused.
+// phpcs:disable WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- IN() placeholders are built dynamically.
 
 /**
  * Site crawler: status codes, redirect chains, canonicals, robots/noindex, titles, descriptions,
@@ -50,7 +52,7 @@ final class AISRM_Crawler {
             }
         }
         // Keep only the last 3 runs.
-        $runs = $wpdb->get_col('SELECT DISTINCT run_id FROM ' . self::t() . ' ORDER BY run_id DESC');
+        $runs = $wpdb->get_col($wpdb->prepare('SELECT DISTINCT run_id FROM %i ORDER BY run_id DESC', self::t()));
         foreach (array_slice($runs, 3) as $old) {
             $wpdb->delete(self::t(), ['run_id' => $old]);
             delete_option('aisrm_crawl_sitemap_' . $old);
@@ -84,7 +86,7 @@ final class AISRM_Crawler {
             return false;
         }
         return (bool) $wpdb->query($wpdb->prepare(
-            'INSERT IGNORE INTO ' . self::t() . ' (run_id, url, url_hash, state, depth) VALUES (%s, %s, %s, %s, %d)',
+            'INSERT IGNORE INTO %i (run_id, url, url_hash, state, depth) VALUES (%s, %s, %s, %s, %d)', self::t(),
             $run, $url, md5($url), 'queued', $depth
         ));
     }
@@ -261,16 +263,16 @@ final class AISRM_Crawler {
         }
         set_transient('aisrm_crawl_lock', 1, 60);
         $limit = (int) AISRM_Settings::get('crawl_limit', 500);
-        $rows  = $wpdb->get_results($wpdb->prepare('SELECT * FROM ' . self::t() . " WHERE run_id = %s AND state = 'queued' ORDER BY depth ASC, id ASC LIMIT %d", $run, $n));
+        $rows  = $wpdb->get_results($wpdb->prepare('SELECT * FROM %i' . " WHERE run_id = %s AND state = 'queued' ORDER BY depth ASC, id ASC LIMIT %d", self::t(), $run, $n));
         if (!$rows) {
             // Rows left in "working" belong to a batch that died (timeout); retry them once more.
-            $stale = (int) $wpdb->query($wpdb->prepare('UPDATE ' . self::t() . " SET state = 'queued' WHERE run_id = %s AND state = 'working'", $run));
+            $stale = (int) $wpdb->query($wpdb->prepare('UPDATE %i' . " SET state = 'queued' WHERE run_id = %s AND state = 'working'", self::t(), $run));
             delete_transient('aisrm_crawl_lock');
             if ($stale > 0 && !get_option('aisrm_crawl_retry_' . $run)) {
                 update_option('aisrm_crawl_retry_' . $run, 1, false);
                 return true;
             }
-            $wpdb->query($wpdb->prepare('UPDATE ' . self::t() . " SET state = 'done', status_code = 0, issues = %s WHERE run_id = %s AND state = 'queued'", wp_json_encode([['code' => 'unreachable', 'level' => 'error', 'msg' => 'Timed out twice while crawling']]), $run));
+            $wpdb->query($wpdb->prepare('UPDATE %i' . " SET state = 'done', status_code = 0, issues = %s WHERE run_id = %s AND state = 'queued'", self::t(), wp_json_encode([['code' => 'unreachable', 'level' => 'error', 'msg' => 'Timed out twice while crawling']]), $run));
             delete_option('aisrm_crawl_retry_' . $run);
             self::finalize($run);
             return false;
@@ -316,7 +318,7 @@ final class AISRM_Crawler {
             ], ['id' => $r->id]);
 
             // Discover new internal URLs (same host, no query-string explosions).
-            $count = (int) $wpdb->get_var($wpdb->prepare('SELECT COUNT(*) FROM ' . self::t() . ' WHERE run_id = %s AND depth < %d', $run, self::EXTERNAL_DEPTH));
+            $count = (int) $wpdb->get_var($wpdb->prepare('SELECT COUNT(*) FROM %i WHERE run_id = %s AND depth < %d', self::t(), $run, self::EXTERNAL_DEPTH));
             foreach (array_keys($p['links']) as $link) {
                 if ($count >= $limit) {
                     break;
@@ -328,7 +330,7 @@ final class AISRM_Crawler {
                     $count++;
                 }
             }
-            $ext = (int) $wpdb->get_var($wpdb->prepare('SELECT COUNT(*) FROM ' . self::t() . ' WHERE run_id = %s AND depth = %d', $run, self::EXTERNAL_DEPTH));
+            $ext = (int) $wpdb->get_var($wpdb->prepare('SELECT COUNT(*) FROM %i WHERE run_id = %s AND depth = %d', self::t(), $run, self::EXTERNAL_DEPTH));
             foreach ($p['external'] as $link) {
                 if ($ext >= self::MAX_EXTERNAL) {
                     break;
@@ -426,7 +428,7 @@ final class AISRM_Crawler {
         if (($state['status'] ?? '') === 'done' && ($state['run'] ?? '') === $run) {
             return;
         }
-        $rows   = $wpdb->get_results($wpdb->prepare('SELECT id, url, status_code, final_url, title, meta_description, robots, internal_links, issues FROM ' . self::t() . ' WHERE run_id = %s AND depth < %d', $run, self::EXTERNAL_DEPTH));
+        $rows   = $wpdb->get_results($wpdb->prepare('SELECT id, url, status_code, final_url, title, meta_description, robots, internal_links, issues FROM %i WHERE run_id = %s AND depth < %d', self::t(), $run, self::EXTERNAL_DEPTH));
         $status = [];
         $inlinks = [];
         $titles = [];
@@ -485,7 +487,7 @@ final class AISRM_Crawler {
 
     public static function summarise($run) {
         global $wpdb;
-        $rows = $wpdb->get_results($wpdb->prepare('SELECT status_code, depth, issues FROM ' . self::t() . " WHERE run_id = %s AND state = 'done'", $run));
+        $rows = $wpdb->get_results($wpdb->prepare('SELECT status_code, depth, issues FROM %i' . " WHERE run_id = %s AND state = 'done'", self::t(), $run));
         $s    = ['pages' => 0, 'external' => 0, 'by_code' => [], 'by_level' => ['error' => 0, 'warning' => 0, 'notice' => 0], 'status' => ['2xx' => 0, '3xx' => 0, '4xx' => 0, '5xx' => 0, 'fail' => 0]];
         foreach ($rows as $r) {
             if ((int) $r->depth === self::EXTERNAL_DEPTH) {
@@ -512,7 +514,7 @@ final class AISRM_Crawler {
         global $wpdb;
         $state = get_option('aisrm_crawl_state', []);
         if (!empty($state['run'])) {
-            $counts = $wpdb->get_results($wpdb->prepare('SELECT state, COUNT(*) n FROM ' . self::t() . ' WHERE run_id = %s GROUP BY state', $state['run']), OBJECT_K);
+            $counts = $wpdb->get_results($wpdb->prepare('SELECT state, COUNT(*) n FROM %i WHERE run_id = %s GROUP BY state', self::t(), $state['run']), OBJECT_K);
             $state['queued'] = isset($counts['queued']) ? (int) $counts['queued']->n : 0;
             $state['done']   = isset($counts['done']) ? (int) $counts['done']->n : 0;
             $state['working'] = isset($counts['working']) ? (int) $counts['working']->n : 0;
@@ -524,7 +526,7 @@ final class AISRM_Crawler {
     public static function issues_list($code = '', $limit = 200) {
         global $wpdb;
         $run  = self::current_run();
-        $rows = $wpdb->get_results($wpdb->prepare('SELECT url, status_code, depth, title, word_count, load_ms, redirect_chain, canonical, issues FROM ' . self::t() . " WHERE run_id = %s AND state = 'done' AND issues IS NOT NULL AND issues <> '[]' ORDER BY status_code DESC, id ASC", $run));
+        $rows = $wpdb->get_results($wpdb->prepare('SELECT url, status_code, depth, title, word_count, load_ms, redirect_chain, canonical, issues FROM %i' . " WHERE run_id = %s AND state = 'done' AND issues IS NOT NULL AND issues <> '[]' ORDER BY status_code DESC, id ASC", self::t(), $run));
         $out  = [];
         foreach ($rows as $r) {
             $iss = (array) json_decode((string) $r->issues, true);

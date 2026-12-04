@@ -2,13 +2,13 @@
 Contributors: smartsite
 Tags: seo, ai seo, search console, keyword research, woocommerce seo
 Requires at least: 6.2
-Tested up to: 6.9
+Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 5.0.0
+Stable tag: 5.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-AI SEO workspace: Search Console + GA4 data, keyword research and rank tracking, technical crawler, content intelligence and WooCommerce SEO, with approval and rollback.
+AI SEO for WordPress and WooCommerce: Search Console + GA4, keyword research, rank tracking, site crawler and AI content with approval and rollback.
 
 == Description ==
 
@@ -113,7 +113,20 @@ Reports → "Open printable / PDF", then use your browser's Print → Save as PD
 = WP-CLI =
 `wp aisrm crawl`, `wp aisrm ranks`, `wp aisrm report --days=28`, `wp aisrm changes list|apply|reject|rollback <id>`, `wp aisrm daily`, `wp aisrm images`.
 
+== Screenshots ==
+
+1. Dashboard: Search Console and GA4 key numbers, workspace status and Rank Math metadata coverage.
+2. AI content optimiser: on-page checks, real Search Console queries and AI metadata suggestions.
+3. Technical SEO: background site crawl with health score and issue list.
+4. Changes & History: every AI suggestion waits for approval and can be rolled back.
+5. Settings: connections to OpenAI, Google and DataForSEO with encrypted keys.
+
 == Changelog ==
+
+= 5.0.1 =
+* Security: all custom-table SQL now uses $wpdb->prepare() with %i identifiers; IN() lists use placeholders.
+* Improved: translator comments for every string with placeholders; ordered placeholders in plural strings.
+* Tested with WordPress 7.1.
 
 = 5.0.0 =
 * New: Google Search Console (full) and GA4 integration with OAuth.
@@ -130,6 +143,9 @@ Reports → "Open printable / PDF", then use your browser's Print → Save as PD
 * Initial release.
 
 == Upgrade Notice ==
+
+= 5.0.1 =
+Security hardening of database queries. Recommended for all users.
 
 = 5.0.0 =
 Major release. Your OpenAI key from 1.x is moved to encrypted storage automatically.

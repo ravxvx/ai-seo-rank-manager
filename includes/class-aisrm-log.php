@@ -2,6 +2,8 @@
 if (!defined('ABSPATH')) {
     exit;
 }
+// phpcs:disable WordPress.DB.DirectDatabaseQuery -- reads/writes the plugin's own custom tables; results are cached where reused.
+// phpcs:disable WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- IN() placeholders are built dynamically.
 
 /**
  * Admin activity and API usage log (with real costs where the provider reports them).
@@ -28,7 +30,7 @@ final class AISRM_Log {
         global $wpdb;
         $start = gmdate('Y-m-01 00:00:00');
         return (float) $wpdb->get_var($wpdb->prepare(
-            'SELECT COALESCE(SUM(cost),0) FROM ' . AISRM_Install::table('log') . ' WHERE channel = %s AND created_at >= %s',
+            'SELECT COALESCE(SUM(cost),0) FROM %i WHERE channel = %s AND created_at >= %s', AISRM_Install::table('log'),
             $channel,
             $start
         ));
@@ -38,7 +40,7 @@ final class AISRM_Log {
     public static function month_unpriced($channel) {
         global $wpdb;
         return (int) $wpdb->get_var($wpdb->prepare(
-            'SELECT COUNT(*) FROM ' . AISRM_Install::table('log') . " WHERE channel = %s AND created_at >= %s AND cost = 0 AND tokens_in > 0 AND status = 'ok'",
+            'SELECT COUNT(*) FROM %i' . " WHERE channel = %s AND created_at >= %s AND cost = 0 AND tokens_in > 0 AND status = 'ok'", AISRM_Install::table('log'),
             $channel,
             gmdate('Y-m-01 00:00:00')
         ));
@@ -48,15 +50,15 @@ final class AISRM_Log {
         global $wpdb;
         $t = AISRM_Install::table('log');
         if ($channel) {
-            return $wpdb->get_results($wpdb->prepare("SELECT * FROM $t WHERE channel = %s ORDER BY id DESC LIMIT %d", $channel, $limit));
+            return $wpdb->get_results($wpdb->prepare("SELECT * FROM %i WHERE channel = %s ORDER BY id DESC LIMIT %d", $t, $channel, $limit));
         }
-        return $wpdb->get_results($wpdb->prepare("SELECT * FROM $t ORDER BY id DESC LIMIT %d", $limit));
+        return $wpdb->get_results($wpdb->prepare("SELECT * FROM %i ORDER BY id DESC LIMIT %d", $t, $limit));
     }
 
     public static function prune() {
         global $wpdb;
         $days = (int) AISRM_Settings::get('log_retention_days', 180);
-        $wpdb->query($wpdb->prepare('DELETE FROM ' . AISRM_Install::table('log') . ' WHERE created_at < %s', gmdate('Y-m-d H:i:s', time() - $days * DAY_IN_SECONDS)));
-        $wpdb->query($wpdb->prepare('DELETE FROM ' . AISRM_Install::table('ai_history') . ' WHERE created_at < %s', gmdate('Y-m-d H:i:s', time() - $days * DAY_IN_SECONDS)));
+        $wpdb->query($wpdb->prepare('DELETE FROM %i WHERE created_at < %s', AISRM_Install::table('log'), gmdate('Y-m-d H:i:s', time() - $days * DAY_IN_SECONDS)));
+        $wpdb->query($wpdb->prepare('DELETE FROM %i WHERE created_at < %s', AISRM_Install::table('ai_history'), gmdate('Y-m-d H:i:s', time() - $days * DAY_IN_SECONDS)));
     }
 }

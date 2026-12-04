@@ -2,7 +2,7 @@
 
 WordPress plugin by [SmartSite](https://smartsite.ie) that works alongside Rank Math. It connects Google Search Console, GA4, DataForSEO, PageSpeed Insights and OpenAI. Every change it makes goes through an approval queue with history and rollback.
 
-**Version:** 5.0.0 · **Requires:** WordPress 6.4+, PHP 7.4+ · **Text domain:** `ai-seo-rank-manager`
+**Version:** 5.0.1 · **Requires:** WordPress 6.2+, PHP 7.4+ · **Text domain:** `ai-seo-rank-manager`
 
 ## Features
 
@@ -34,6 +34,14 @@ WP_LOAD=/path/to/wordpress/wp-load.php phpunit
 ```
 
 Translations template: `languages/ai-seo-rank-manager.pot`.
+
+## Releasing to WordPress.org
+
+- `.wordpress-org/` holds the directory assets (icons, banners, screenshots). They go to SVN `/assets`, not into the plugin zip.
+- `.distignore` lists files left out of the plugin zip (tests, dev config, this README).
+- `.github/workflows/deploy-wordpress-org.yml` deploys to SVN when a GitHub release is published (tag `vX.Y.Z` must match `Version` and `Stable tag`).
+- `.github/workflows/update-wordpress-org-assets.yml` updates readme and assets on WordPress.org after a push to `main`.
+- Both workflows run only after you add the secrets `SVN_USERNAME` and `SVN_PASSWORD` and the variable `WPORG_LIVE=true` (Settings → Secrets and variables → Actions).
 
 ## External services
 

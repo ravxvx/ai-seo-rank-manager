@@ -90,7 +90,7 @@ final class AISRM_Ajax {
             return $id;
         }
         $an = AISRM_Content::analyse($id);
-        $h  = '<div class="aisrm-result-box"><h3>' . esc_html(sprintf(__('On-page score: %d/100', 'ai-seo-rank-manager'), $an['score'])) . '</h3><ul class="aisrm-checks">';
+        $h  = '<div class="aisrm-result-box"><h3>' . esc_html(sprintf(/* translators: %d: score from 0 to 100. */ __('On-page score: %d/100', 'ai-seo-rank-manager'), $an['score'])) . '</h3><ul class="aisrm-checks">';
         foreach ($an['checks'] as $c) {
             $h .= '<li class="is-' . esc_attr($c['level']) . '">' . esc_html($c['label']) . '</li>';
         }
@@ -160,7 +160,7 @@ final class AISRM_Ajax {
             $n++;
         }
         delete_transient('aisrm_metrics');
-        return ['message' => $queue ? sprintf(__('%d change(s) sent to the approval queue.', 'ai-seo-rank-manager'), $n) : __('✓ Saved to Rank Math. You can roll it back in Changes & History.', 'ai-seo-rank-manager')];
+        return ['message' => $queue ? sprintf(/* translators: %d: number of changes. */ __('%d change(s) sent to the approval queue.', 'ai-seo-rank-manager'), $n) : __('✓ Saved to Rank Math. You can roll it back in Changes & History.', 'ai-seo-rank-manager')];
     }
 
     /* ---- images ---- */
@@ -179,7 +179,7 @@ final class AISRM_Ajax {
         if ($alt === '') {
             return new WP_Error('aisrm_img', __('No ALT text was returned.', 'ai-seo-rank-manager'));
         }
-        return ['alt' => $alt, 'message' => $file ? sprintf(__('Suggested file name: %s', 'ai-seo-rank-manager'), $file) : ''];
+        return ['alt' => $alt, 'message' => $file ? sprintf(/* translators: %s: file name. */ __('Suggested file name: %s', 'ai-seo-rank-manager'), $file) : ''];
     }
 
     public static function a_alt_save($args) {
@@ -204,7 +204,7 @@ final class AISRM_Ajax {
         if (is_wp_error($r)) {
             return $r;
         }
-        return ['message' => $r['message'] . ($r['saved'] ? ' ' . sprintf(__('%1$s → %2$s', 'ai-seo-rank-manager'), size_format($r['before'], 1), size_format($r['after'], 1)) : '')];
+        return ['message' => $r['message'] . ($r['saved'] ? ' ' . sprintf(/* translators: 1: old value, 2: new value. */ __('%1$s → %2$s', 'ai-seo-rank-manager'), size_format($r['before'], 1), size_format($r['after'], 1)) : '')];
     }
 
     public static function a_img_restore($args) {
@@ -245,7 +245,7 @@ final class AISRM_Ajax {
             is_wp_error(AISRM_Changes::apply((int) $c->id)) ? $err++ : $ok++;
         }
         delete_transient('aisrm_metrics');
-        return ['reload_panels' => true, 'message' => sprintf(__('%1$d applied, %2$d skipped (conflicts or permissions).', 'ai-seo-rank-manager'), $ok, $err)];
+        return ['reload_panels' => true, 'message' => sprintf(/* translators: 1: applied changes, 2: skipped changes. */ __('%1$d applied, %2$d skipped (conflicts or permissions).', 'ai-seo-rank-manager'), $ok, $err)];
     }
 
     /* ---- keywords ---- */
@@ -262,7 +262,7 @@ final class AISRM_Ajax {
 
     public static function a_kw_metrics() {
         $r = AISRM_Keywords::refresh_metrics();
-        return is_wp_error($r) ? $r : ['reload_panels' => true, 'message' => sprintf(__('Metrics updated for %d keywords.', 'ai-seo-rank-manager'), $r)];
+        return is_wp_error($r) ? $r : ['reload_panels' => true, 'message' => sprintf(/* translators: %d: number of keywords. */ __('Metrics updated for %d keywords.', 'ai-seo-rank-manager'), $r)];
     }
 
     public static function a_kw_check() {
@@ -330,7 +330,7 @@ final class AISRM_Ajax {
 
     public static function a_cwv_queue() {
         $n = AISRM_CWV::queue_top(20);
-        return ['reload_panels' => true, 'message' => sprintf(__('%d URLs queued for testing in the background.', 'ai-seo-rank-manager'), $n)];
+        return ['reload_panels' => true, 'message' => sprintf(/* translators: %d: number of URLs. */ __('%d URLs queued for testing in the background.', 'ai-seo-rank-manager'), $n)];
     }
 
     public static function a_inspect_url($args) {
@@ -400,7 +400,7 @@ final class AISRM_Ajax {
         }
         $h = '<div class="aisrm-result-box"><h3>' . esc_html($b['title'] ?? $kw) . '</h3>';
         if ($b['metrics']) {
-            $h .= '<p>' . esc_html(sprintf(__('Volume %1$s · KD %2$s · intent %3$s (DataForSEO)', 'ai-seo-rank-manager'), $b['metrics']['volume'] ?? '–', $b['metrics']['difficulty'] ?? '–', $b['metrics']['intent'] ?? '–')) . '</p>';
+            $h .= '<p>' . esc_html(sprintf(/* translators: 1: monthly search volume, 2: keyword difficulty, 3: search intent. */ __('Volume %1$s · KD %2$s · intent %3$s (DataForSEO)', 'ai-seo-rank-manager'), $b['metrics']['volume'] ?? '–', $b['metrics']['difficulty'] ?? '–', $b['metrics']['intent'] ?? '–')) . '</p>';
         } else {
             $h .= '<p class="aisrm-muted">' . esc_html__('Keyword metrics not available (DataForSEO not configured or no data).', 'ai-seo-rank-manager') . '</p>';
         }
@@ -496,7 +496,7 @@ final class AISRM_Ajax {
         if (is_wp_error($r)) {
             return $r;
         }
-        return ['message' => sprintf(__('%d translated field(s) sent to the approval queue.', 'ai-seo-rank-manager'), $r['created']) . ($r['errors'] ? ' ' . implode(' ', $r['errors']) : '')];
+        return ['message' => sprintf(/* translators: %d: number of fields. */ __('%d translated field(s) sent to the approval queue.', 'ai-seo-rank-manager'), $r['created']) . ($r['errors'] ? ' ' . implode(' ', $r['errors']) : '')];
     }
 
     /* ---- woo ---- */
@@ -507,7 +507,7 @@ final class AISRM_Ajax {
             return $id;
         }
         $r = AISRM_Woo::ai_product($id);
-        return is_wp_error($r) ? $r : ['message' => sprintf(__('%d suggestion(s) sent to the approval queue.', 'ai-seo-rank-manager'), $r['created'])];
+        return is_wp_error($r) ? $r : ['message' => sprintf(/* translators: %d: number of suggestions. */ __('%d suggestion(s) sent to the approval queue.', 'ai-seo-rank-manager'), $r['created'])];
     }
 
     public static function a_woo_ai_category($args) {
@@ -516,7 +516,7 @@ final class AISRM_Ajax {
             return new WP_Error('aisrm_perm', __('Permission denied.', 'ai-seo-rank-manager'));
         }
         $r = AISRM_Woo::ai_category($id);
-        return is_wp_error($r) ? $r : ['message' => sprintf(__('%d suggestion(s) sent to the approval queue.', 'ai-seo-rank-manager'), $r['created'])];
+        return is_wp_error($r) ? $r : ['message' => sprintf(/* translators: %d: number of suggestions. */ __('%d suggestion(s) sent to the approval queue.', 'ai-seo-rank-manager'), $r['created'])];
     }
 
     /* ---- misc ---- */
