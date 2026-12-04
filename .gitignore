@@ -1,0 +1,23 @@
+# Dependencies and build output
+/vendor/
+/node_modules/
+/build/
+/dist/
+*.zip
+
+# Tests
+.phpunit.result.cache
+.phpunit.cache/
+phpunit.xml
+
+# Environment and secrets
+.env
+.env.*
+*.log
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
