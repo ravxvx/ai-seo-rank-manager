@@ -157,6 +157,8 @@
   $(document).on('input', '.aisrm-count', updateCounter);
 
   /* ---------- Init ---------- */
+  $(document).on('click', '.aisrm-print-btn', function () { window.print(); });
+
   $(function () {
     $('.aisrm-panel').each(function () { loadPanel($(this)); });
     $('.aisrm-post-select').each(function () { if ($(this).val()) { loadSelect($(this)); } });

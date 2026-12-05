@@ -16,7 +16,9 @@ final class AISRM_Images {
     private static function fs() {
         global $wp_filesystem;
         if (!$wp_filesystem) {
-            require_once ABSPATH . 'wp-admin/includes/file.php';
+            if (!function_exists('WP_Filesystem')) {
+                require_once ABSPATH . 'wp-admin/includes/file.php';
+            }
             WP_Filesystem();
         }
         return $wp_filesystem;
@@ -161,7 +163,6 @@ final class AISRM_Images {
             wp_delete_file($saved['path']);
             return new WP_Error('aisrm_img', 'Could not replace the original file.');
         }
-        require_once ABSPATH . 'wp-admin/includes/image.php';
         wp_update_attachment_metadata($id, wp_generate_attachment_metadata($id, $file));
         delete_transient('aisrm_img_summary');
         AISRM_Log::add('admin', 'image_compressed', sprintf('#%d %d → %d bytes', $id, $before, $after));
@@ -180,7 +181,6 @@ final class AISRM_Images {
         if (!self::fs()->copy($backup, $file, true)) {
             return new WP_Error('aisrm_img', 'Could not restore the original file.');
         }
-        require_once ABSPATH . 'wp-admin/includes/image.php';
         wp_update_attachment_metadata($id, wp_generate_attachment_metadata($id, $file));
         wp_delete_file($backup);
         self::fs()->rmdir(dirname($backup));

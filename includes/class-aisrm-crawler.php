@@ -90,9 +90,34 @@ final class AISRM_Crawler {
         ));
     }
 
-    /** URLs from the sitemap index (Rank Math sitemap_index.xml or WordPress wp-sitemap.xml). */
+    /**
+     * Sitemap index URLs, asked from the plugins that generate them (never guessed paths):
+     * Rank Math's sitemap router when Rank Math sitemaps are active, then the WordPress core sitemaps API.
+     */
+    public static function sitemap_index_urls() {
+        $out = [];
+        if (class_exists('\\RankMath\\Sitemap\\Router') && method_exists('\\RankMath\\Sitemap\\Router', 'get_base_url')) {
+            $out[] = \RankMath\Sitemap\Router::get_base_url('sitemap_index.xml');
+        }
+        if (function_exists('wp_sitemaps_get_server')) {
+            $server = wp_sitemaps_get_server();
+            if ($server && method_exists($server, 'sitemaps_enabled') && $server->sitemaps_enabled() && isset($server->index)) {
+                $out[] = $server->index->get_index_url();
+            }
+        }
+        return array_values(array_unique(array_filter(array_map('esc_url_raw', $out))));
+    }
+
+    /** robots.txt always lives at the root of the host, even when WordPress is installed in a sub-directory. */
+    public static function robots_url() {
+        $p    = wp_parse_url(home_url());
+        $port = isset($p['port']) ? ':' . (int) $p['port'] : '';
+        return esc_url_raw(($p['scheme'] ?? 'https') . '://' . ($p['host'] ?? '') . $port . '/robots.txt');
+    }
+
+    /** URLs listed in the sitemap index (see sitemap_index_urls()). */
     public static function sitemap_urls($limit = 1000) {
-        $candidates = [home_url('/sitemap_index.xml'), home_url('/wp-sitemap.xml'), home_url('/sitemap.xml')];
+        $candidates = self::sitemap_index_urls();
         $urls       = [];
         foreach ($candidates as $c) {
             $urls = self::parse_sitemap($c, $limit, 0);
@@ -545,7 +570,7 @@ final class AISRM_Crawler {
 
     /** robots.txt checks. */
     public static function robots_check() {
-        $res = wp_remote_get(home_url('/robots.txt'), ['timeout' => 15]);
+        $res = wp_remote_get(self::robots_url(), ['timeout' => 15]);
         if (is_wp_error($res)) {
             return ['ok' => false, 'msg' => 'robots.txt could not be fetched: ' . $res->get_error_message()];
         }

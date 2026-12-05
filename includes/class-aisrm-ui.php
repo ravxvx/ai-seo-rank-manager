@@ -9,6 +9,36 @@ if (!defined('ABSPATH')) {
  */
 final class AISRM_UI {
 
+    /** Tags and attributes the plugin's admin markup uses (forms, inline SVG charts). */
+    public static function allowed_html() {
+        static $allowed = null;
+        if ($allowed !== null) {
+            return $allowed;
+        }
+        $allowed = wp_kses_allowed_html('post');
+        $common  = ['class' => true, 'id' => true, 'style' => true, 'title' => true, 'role' => true, 'aria-label' => true, 'aria-hidden' => true, 'aria-live' => true];
+        $field   = $common + ['name' => true, 'value' => true, 'type' => true, 'placeholder' => true, 'required' => true, 'disabled' => true, 'readonly' => true, 'checked' => true, 'selected' => true, 'min' => true, 'max' => true, 'step' => true, 'maxlength' => true, 'list' => true, 'autocomplete' => true, 'rows' => true, 'cols' => true, 'multiple' => true, 'form' => true, 'for' => true];
+        $allowed['form']     = $common + ['action' => true, 'method' => true, 'target' => true];
+        $allowed['input']    = $field;
+        $allowed['select']   = $field;
+        $allowed['option']   = $field;
+        $allowed['optgroup'] = $field + ['label' => true];
+        $allowed['textarea'] = $field;
+        $allowed['button']   = $field;
+        $allowed['label']    = $field;
+        $allowed['datalist'] = $common;
+        $svg = $common + ['width' => true, 'height' => true, 'viewbox' => true, 'preserveaspectratio' => true, 'fill' => true, 'stroke' => true, 'stroke-width' => true, 'points' => true, 'x' => true, 'y' => true, 'x1' => true, 'x2' => true, 'y1' => true, 'y2' => true, 'font-size' => true, 'text-anchor' => true, 'd' => true];
+        foreach (['svg', 'polyline', 'line', 'text', 'path', 'g', 'rect', 'circle'] as $t) {
+            $allowed[$t] = $svg;
+        }
+        return $allowed;
+    }
+
+    /** Escape plugin-generated admin HTML for output. */
+    public static function kses($html) {
+        return wp_kses((string) $html, self::allowed_html());
+    }
+
     public static function num($v, $dec = 0) {
         return $v === null || $v === '' ? '–' : esc_html(number_format_i18n((float) $v, $dec));
     }

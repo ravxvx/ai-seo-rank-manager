@@ -39,7 +39,7 @@ Every number comes from a real source. When a source is not connected or a reque
 * robots.txt and XML sitemap checks
 * Core Web Vitals per URL from PageSpeed Insights (CrUX field data + Lighthouse)
 
-**AI content intelligence (OpenAI API key required)**
+**AI content intelligence (WordPress AI Client or an OpenAI API key)**
 
 * SEO title, description and focus keyword suggestions grounded in the page's real Search Console queries
 * Topic clusters, content gaps and a publishing plan, with planned keywords checked for real volume
@@ -70,7 +70,9 @@ Every number comes from a real source. When a source is not connected or a reque
 
 This plugin connects to third-party services only after you configure them. Nothing is sent before that.
 
-**OpenAI API** – used to generate SEO suggestions, ALT text, schema extraction, clusters, briefs and translations. Sent: the selected post's title, URL, text excerpt, existing SEO fields and, if Search Console is connected, its search queries; for ALT text, the image URL, title and caption. Sent only when you click an AI action or use a feature that needs it.
+**WordPress AI Client (WordPress 7.0+)** – when the site owner has configured an AI provider in WordPress, AI features use it by default. The data listed below for OpenAI is then sent to that provider, under the provider's own terms, set up in WordPress.
+
+**OpenAI API** – used only when no WordPress AI provider is configured or when you choose OpenAI in the plugin settings; used to generate SEO suggestions, ALT text, schema extraction, clusters, briefs and translations. Sent: the selected post's title, URL, text excerpt, existing SEO fields and, if Search Console is connected, its search queries; for ALT text, the image URL, title and caption. Sent only when you click an AI action or use a feature that needs it.
 Terms: https://openai.com/policies/terms-of-use/ – Privacy: https://openai.com/policies/privacy-policy/
 
 **Google APIs (Search Console API, Analytics Data API, Analytics Admin API, URL Inspection API, OAuth 2.0)** – used to read your Search Console and GA4 data with read-only access after you connect your Google account. Sent: OAuth tokens, your property identifiers, date ranges and the URLs you inspect.

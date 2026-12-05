@@ -23,6 +23,7 @@ final class AISRM_Settings {
         return [
             'brand'               => get_bloginfo('name'),
             'language'            => 'English',
+            'ai_provider'         => 'auto',
             'dfs_location_code'   => 2372,
             'dfs_language_code'   => 'en',
             'competitors'         => '',
@@ -117,6 +118,7 @@ final class AISRM_Settings {
             }
         }
         $enums = [
+            'ai_provider'      => ['auto', 'wordpress', 'openai'],
             'rank_frequency'   => ['off', 'weekly', 'daily'],
             'crawl_frequency'  => ['off', 'weekly', 'monthly'],
             'report_frequency' => ['off', 'weekly', 'monthly'],

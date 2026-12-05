@@ -179,8 +179,41 @@ final class AISRM_Schema {
     }
 
     /** Nodes that are valid and do not conflict with Rank Math. */
+    /**
+     * Sanitise schema.org JSON (decoded array) value by value.
+     * Keys keep only schema.org-safe characters; URLs go through esc_url_raw(); text through sanitize_text_field()
+     * or sanitize_textarea_field() for long text properties.
+     */
+    public static function sanitize($data, $depth = 0) {
+        if (!is_array($data) || $depth > 8) {
+            return [];
+        }
+        $url_keys  = ['@id', 'url', 'image', 'logo', 'sameAs', 'item', 'contentUrl', 'thumbnailUrl', 'embedUrl', 'mainEntityOfPage', 'hasMap'];
+        $long_keys = ['description', 'text', 'articleBody', 'reviewBody', 'acceptedAnswer'];
+        $out       = [];
+        foreach ($data as $k => $v) {
+            $key = is_int($k) ? $k : preg_replace('/[^A-Za-z0-9@:_-]/', '', (string) $k);
+            if ($key === '') {
+                continue;
+            }
+            if (is_array($v)) {
+                $out[$key] = self::sanitize($v, $depth + 1);
+            } elseif (is_bool($v) || is_int($v) || is_float($v) || $v === null) {
+                $out[$key] = $v;
+            } elseif (is_string($key) && in_array($key, $url_keys, true) && strpos($v, '#') !== 0) {
+                // Only http(s) URLs survive; anything else (javascript:, data:) becomes empty.
+                $out[$key] = esc_url_raw($v, ['http', 'https']);
+            } elseif (is_string($key) && in_array($key, $long_keys, true)) {
+                $out[$key] = sanitize_textarea_field($v);
+            } else {
+                $out[$key] = sanitize_text_field($v);
+            }
+        }
+        return $out;
+    }
+
     private static function printable_nodes($post_id) {
-        $d = self::stored($post_id);
+        $d = self::sanitize(self::stored($post_id));
         if (!$d) {
             return [];
         }
@@ -218,7 +251,11 @@ final class AISRM_Schema {
         }
         $nodes = self::printable_nodes(get_queried_object_id());
         if ($nodes) {
-            echo "\n<script type=\"application/ld+json\" class=\"aisrm-schema\">" . wp_json_encode(['@context' => 'https://schema.org', '@graph' => $nodes], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) . "</script>\n";
+            // wp_json_encode() with default flags escapes "/" so the data cannot close the script tag.
+            wp_print_inline_script_tag(
+                wp_json_encode(['@context' => 'https://schema.org', '@graph' => $nodes]),
+                ['type' => 'application/ld+json', 'class' => 'aisrm-schema']
+            );
         }
     }
 }

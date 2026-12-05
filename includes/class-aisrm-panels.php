@@ -167,7 +167,7 @@ final class AISRM_Panels {
         $h  .= $row(AISRM_Google::is_connected() && AISRM_Settings::get('gsc_site'), 'Google Search Console', AISRM_Settings::get('gsc_site') ?: __('Not connected', 'ai-seo-rank-manager'), $set ? admin_url('admin.php?page=aisrm-settings&tab=google') : '');
         $h  .= $row(AISRM_Google::is_connected() && AISRM_Settings::get('ga4_property'), 'Google Analytics 4', AISRM_Settings::get('ga4_property') ?: __('Not connected', 'ai-seo-rank-manager'), $set ? admin_url('admin.php?page=aisrm-settings&tab=google') : '');
         $h  .= $row(AISRM_DataForSEO::is_configured(), 'DataForSEO', AISRM_DataForSEO::is_configured() ? sprintf(/* translators: %s: amount in US dollars. */ __('$%s spent this month', 'ai-seo-rank-manager'), number_format_i18n(AISRM_Log::month_cost('dataforseo'), 2)) : __('Not configured', 'ai-seo-rank-manager'), $set ? admin_url('admin.php?page=aisrm-settings&tab=dataforseo') : '');
-        $h  .= $row(AISRM_AI::is_configured(), 'OpenAI', AISRM_AI::is_configured() ? sprintf(/* translators: %s: amount in US dollars. */ __('$%s spent this month', 'ai-seo-rank-manager'), number_format_i18n(AISRM_Log::month_cost('ai'), 2)) : __('API key missing', 'ai-seo-rank-manager'), $set ? admin_url('admin.php?page=aisrm-settings&tab=ai') : '');
+        $h  .= $row(AISRM_AI::is_configured(), AISRM_AI::provider_label(), AISRM_AI::provider() === 'wordpress' ? __('Provider configured in WordPress', 'ai-seo-rank-manager') : (AISRM_AI::is_configured() ? sprintf(/* translators: %s: amount in US dollars. */ __('$%s spent this month', 'ai-seo-rank-manager'), number_format_i18n(AISRM_Log::month_cost('ai'), 2)) : __('API key missing', 'ai-seo-rank-manager')), $set ? admin_url('admin.php?page=aisrm-settings&tab=ai') : '');
         if (AISRM_Roles::can_manage()) {
             $h .= $row(empty($counts['pending']), __('Approval queue', 'ai-seo-rank-manager'), sprintf(/* translators: %d: number of changes. */ __('%d change(s) waiting', 'ai-seo-rank-manager'), $counts['pending'] ?? 0), admin_url('admin.php?page=aisrm-changes'));
         }
@@ -632,7 +632,7 @@ final class AISRM_Panels {
 
     public static function p_tech_robots($a) {
         $r = AISRM_Crawler::robots_check();
-        $h = self::head('robots.txt', home_url('/robots.txt'));
+        $h = self::head('robots.txt', AISRM_Crawler::robots_url());
         foreach ($r['warnings'] ?? [] as $w) {
             $h .= AISRM_UI::notice($w, 'error');
         }
@@ -643,7 +643,7 @@ final class AISRM_Panels {
         }
         $maps = AISRM_Crawler::sitemap_urls(5000);
         $h   .= '<h3 class="aisrm-h3">' . esc_html__('XML sitemap', 'ai-seo-rank-manager') . '</h3>';
-        $h   .= $maps ? '<p>' . esc_html(sprintf(/* translators: %d: number of URLs. */ __('%d URLs found in the sitemap index.', 'ai-seo-rank-manager'), count($maps))) . '</p>' : AISRM_UI::error_state(__('No XML sitemap found at /sitemap_index.xml, /wp-sitemap.xml or /sitemap.xml.', 'ai-seo-rank-manager'));
+        $h   .= $maps ? '<p>' . esc_html(sprintf(/* translators: %d: number of URLs. */ __('%d URLs found in the sitemap index.', 'ai-seo-rank-manager'), count($maps))) . '</p>' : AISRM_UI::error_state(__('No XML sitemap found. Neither Rank Math nor WordPress core sitemaps report a sitemap index, or it could not be read.', 'ai-seo-rank-manager'));
         return $h;
     }
 
@@ -868,7 +868,7 @@ final class AISRM_Panels {
 
     public static function p_changes($a) {
         $status = sanitize_key($a['status'] ?? 'pending');
-        $rows   = AISRM_Changes::query($status, 100);
+        $rows   = AISRM_Changes::visible(AISRM_Changes::query($status, 100));
         $fields = AISRM_Changes::fields();
         $out    = [];
         foreach ($rows as $c) {
@@ -934,7 +934,7 @@ final class AISRM_Panels {
 
     public static function p_connection_tests($a) {
         $rows = [];
-        $rows[] = ['OpenAI', AISRM_AI::is_configured() ? AISRM_UI::badge(__('KEY SAVED', 'ai-seo-rank-manager'), 'green') : AISRM_UI::badge(__('MISSING', 'ai-seo-rank-manager'), 'amber'), AISRM_AI::is_configured() ? AISRM_UI::button(__('Test', 'ai-seo-rank-manager'), 'test_connection', ['service' => 'openai'], 'button-small') : ''];
+        $rows[] = [AISRM_AI::provider_label(), AISRM_AI::is_configured() ? AISRM_UI::badge(AISRM_AI::provider() === 'wordpress' ? __('CONFIGURED', 'ai-seo-rank-manager') : __('KEY SAVED', 'ai-seo-rank-manager'), 'green') : AISRM_UI::badge(__('MISSING', 'ai-seo-rank-manager'), 'amber'), AISRM_AI::is_configured() ? AISRM_UI::button(__('Test', 'ai-seo-rank-manager'), 'test_connection', ['service' => 'openai'], 'button-small') : ''];
         $rows[] = ['Google', AISRM_Google::is_connected() ? AISRM_UI::badge(__('CONNECTED', 'ai-seo-rank-manager'), 'green') : AISRM_UI::badge(__('NOT CONNECTED', 'ai-seo-rank-manager'), 'amber'), AISRM_Google::is_connected() ? AISRM_UI::button(__('Test', 'ai-seo-rank-manager'), 'test_connection', ['service' => 'google'], 'button-small') : ''];
         $rows[] = ['DataForSEO', AISRM_DataForSEO::is_configured() ? AISRM_UI::badge(__('CONFIGURED', 'ai-seo-rank-manager'), 'green') : AISRM_UI::badge(__('MISSING', 'ai-seo-rank-manager'), 'amber'), AISRM_DataForSEO::is_configured() ? AISRM_UI::button(__('Test', 'ai-seo-rank-manager'), 'test_connection', ['service' => 'dataforseo'], 'button-small') : ''];
         $rows[] = ['Rank Math', defined('RANK_MATH_VERSION') ? AISRM_UI::badge(RANK_MATH_VERSION, 'green') : AISRM_UI::badge(__('NOT ACTIVE', 'ai-seo-rank-manager'), 'amber'), ''];

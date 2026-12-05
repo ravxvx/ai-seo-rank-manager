@@ -18,14 +18,15 @@ final class AISRM_REST {
     public static function routes() {
         $view   = static function () { return AISRM_Roles::can_view(); };
         $manage = static function () { return AISRM_Roles::can_manage(); };
-        $post   = static function (WP_REST_Request $r) { return current_user_can('edit_post', (int) $r['id']); };
+        // Post endpoints need both the plugin's SEO capability and edit rights on that post.
+        $post   = static function (WP_REST_Request $r) { return AISRM_Roles::can_manage() && current_user_can('edit_post', (int) $r['id']); };
 
         register_rest_route(self::NS, '/report', ['methods' => 'GET', 'permission_callback' => $view, 'callback' => static function (WP_REST_Request $r) {
             return rest_ensure_response(AISRM_Reports::data((int) ($r['days'] ?: 28)));
         }, 'args' => ['days' => ['type' => 'integer', 'enum' => [7, 28, 90], 'default' => 28]]]);
 
         register_rest_route(self::NS, '/keywords', [
-            ['methods' => 'GET', 'permission_callback' => $view, 'callback' => static function () {
+            ['methods' => 'GET', 'permission_callback' => $manage, 'callback' => static function () {
                 return rest_ensure_response(AISRM_Keywords::all());
             }],
             ['methods' => 'POST', 'permission_callback' => $manage, 'callback' => static function (WP_REST_Request $r) {
@@ -34,7 +35,7 @@ final class AISRM_REST {
         ]);
 
         register_rest_route(self::NS, '/crawl', [
-            ['methods' => 'GET', 'permission_callback' => $view, 'callback' => static function () {
+            ['methods' => 'GET', 'permission_callback' => $manage, 'callback' => static function () {
                 $st = AISRM_Crawler::state();
                 $st['summary'] = !empty($st['run']) ? get_option('aisrm_crawl_summary_' . $st['run']) : null;
                 return rest_ensure_response($st);
@@ -45,7 +46,7 @@ final class AISRM_REST {
         ]);
 
         register_rest_route(self::NS, '/changes', ['methods' => 'GET', 'permission_callback' => $manage, 'callback' => static function (WP_REST_Request $r) {
-            return rest_ensure_response(AISRM_Changes::query(sanitize_key($r['status'] ?: 'pending'), 100));
+            return rest_ensure_response(AISRM_Changes::visible(AISRM_Changes::query(sanitize_key($r['status'] ?: 'pending'), 100)));
         }]);
         register_rest_route(self::NS, '/changes/(?P<id>\d+)/(?P<op>apply|reject|rollback)', ['methods' => 'POST', 'permission_callback' => $manage, 'callback' => static function (WP_REST_Request $r) {
             $id    = (int) $r['id'];

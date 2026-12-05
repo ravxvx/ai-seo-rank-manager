@@ -39,21 +39,54 @@ final class AISRM_Ajax {
         if (!isset($caps[$action]) || (!current_user_can($caps[$action]) && !current_user_can(AISRM_CAP))) {
             wp_send_json_error(['message' => __('Permission denied.', 'ai-seo-rank-manager')], 403);
         }
-        $args = isset($_POST['args']) ? json_decode(wp_unslash($_POST['args']), true) : []; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput -- each value is sanitised where used.
-        if (!is_array($args)) {
-            $args = [];
-        }
+        // The JSON string itself is only decoded here; every decoded value is sanitised by sanitize_args().
+        $raw  = isset($_POST['args']) ? sanitize_textarea_field(wp_unslash($_POST['args'])) : '';
+        $args = $raw !== '' ? json_decode($raw, true) : [];
+        $args = is_array($args) ? self::sanitize_args($args) : [];
         // Form fields are merged into args.
-        foreach ($_POST as $k => $v) { // phpcs:ignore WordPress.Security.NonceVerification
-            if (!in_array($k, ['action', 'nonce', 'args'], true) && is_scalar($v)) {
-                $args[sanitize_key($k)] = wp_unslash($v);
+        foreach (array_keys($_POST) as $k) {
+            $key = sanitize_key($k);
+            if (in_array($key, ['action', 'nonce', 'args'], true) || !isset($_POST[$k]) || !is_scalar($_POST[$k])) {
+                continue;
             }
+            $args[$key] = self::sanitize_value($key, sanitize_textarea_field(wp_unslash($_POST[$k])));
         }
         $r = call_user_func([__CLASS__, 'a_' . $action], $args);
         if (is_wp_error($r)) {
             wp_send_json_error(['message' => $r->get_error_message()], 400);
         }
         wp_send_json_success($r);
+    }
+
+    /** Recursively sanitise decoded request data (keys and values). */
+    private static function sanitize_args(array $data, $depth = 0) {
+        $out = [];
+        foreach ($data as $k => $v) {
+            $key = is_int($k) ? $k : sanitize_key($k);
+            if (is_array($v)) {
+                $out[$key] = $depth < 5 ? self::sanitize_args($v, $depth + 1) : [];
+            } elseif (is_bool($v) || is_int($v) || is_float($v) || $v === null) {
+                $out[$key] = $v;
+            } else {
+                $out[$key] = self::sanitize_value((string) $key, (string) $v);
+            }
+        }
+        return $out;
+    }
+
+    /** Most restrictive sanitiser for a value, chosen by its key. */
+    private static function sanitize_value($key, $v) {
+        if ($key === 'schema') {
+            // JSON text: kept as a string here, decoded and sanitised field by field in a_schema_save().
+            return sanitize_textarea_field($v);
+        }
+        if ($key === 'url' || $key === 'target_url' || substr($key, -4) === '_url') {
+            return esc_url_raw($v);
+        }
+        if (in_array($key, ['meta_description', 'description', 'short_description'], true)) {
+            return sanitize_textarea_field($v);
+        }
+        return sanitize_text_field($v);
     }
 
     private static function post_id($args, $key = 'post_id') {
@@ -476,6 +509,7 @@ final class AISRM_Ajax {
             return $id;
         }
         $json = json_decode((string) ($args['schema'] ?? ''), true);
+        $json = is_array($json) ? AISRM_Schema::sanitize($json) : null;
         if (!is_array($json)) {
             return new WP_Error('aisrm_schema', __('Invalid JSON.', 'ai-seo-rank-manager'));
         }

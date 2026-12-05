@@ -91,3 +91,11 @@
 .aisrm-period-switch .button{margin-left:0}
 .aisrm-inline-form input,.aisrm-inline-form select{width:100%}
 }
+
+/* Printable report view (Reports → printable / PDF). */
+.aisrm-print-mode #adminmenumain,.aisrm-print-mode #wpadminbar,.aisrm-print-mode #wpfooter,.aisrm-print-mode .notice{display:none!important}
+.aisrm-print-mode #wpcontent{margin:0!important;padding:0!important}
+html.wp-toolbar:has(body.aisrm-print-mode){padding-top:0!important}
+.aisrm-print-mode{background:#fff!important}
+.aisrm-print-wrap{background:#fff;padding:24px}
+@media print{.aisrm-noprint{display:none}}

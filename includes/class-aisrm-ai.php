@@ -5,14 +5,68 @@ if (!defined('ABSPATH')) {
 // phpcs:disable WordPress.DB.DirectDatabaseQuery -- reads/writes the plugin's own custom tables; results are cached where reused.
 
 /**
- * OpenAI client with per-task models, cost tracking, monthly budget and analysis history.
+ * AI requests. Uses the WordPress AI Client (WordPress 7.0+) when the site owner has configured a provider,
+ * and the site owner's own OpenAI API key as a fallback (or when chosen in Settings → AI).
+ * Logs usage, enforces the monthly budget for OpenAI and keeps an analysis history.
  */
 final class AISRM_AI {
 
     const ENDPOINT = 'https://api.openai.com/v1/chat/completions';
 
     public static function is_configured() {
-        return AISRM_Settings::secret_state('openai_key') === 'set';
+        return self::provider() !== '';
+    }
+
+    /** Whether the WordPress core AI Client can generate text on this site. */
+    public static function core_available() {
+        if (!function_exists('wp_ai_client_prompt') || !function_exists('wp_supports_ai') || !wp_supports_ai()) {
+            return false;
+        }
+        try {
+            return (bool) wp_ai_client_prompt('ping')->is_supported_for_text_generation();
+        } catch (\Throwable $e) {
+            return false;
+        }
+    }
+
+    /** 'wordpress', 'openai' or '' (nothing usable), according to the AI provider setting. */
+    public static function provider() {
+        $pref   = (string) AISRM_Settings::get('ai_provider', 'auto');
+        $openai = AISRM_Settings::secret_state('openai_key') === 'set';
+        if ($pref !== 'openai' && self::core_available()) {
+            return 'wordpress';
+        }
+        return ($pref !== 'wordpress' && $openai) ? 'openai' : '';
+    }
+
+    /** Human-readable provider label for status screens. */
+    public static function provider_label() {
+        $p = self::provider();
+        return $p === 'wordpress' ? 'WordPress AI Client' : ($p === 'openai' ? 'OpenAI' : 'AI');
+    }
+
+    /** Run a JSON task through the WordPress AI Client. */
+    private static function json_core($task, $system, $user, $image_url) {
+        try {
+            $b = wp_ai_client_prompt($user)
+                ->using_system_instruction($system . ' Respond with a single valid JSON object only. Never invent facts, statistics, prices or data that are not in the input.')
+                ->as_json_response();
+            if ($image_url) {
+                $b = $b->with_file($image_url);
+            }
+            $text = $b->generate_text();
+        } catch (\Throwable $e) {
+            $text = new WP_Error('aisrm_ai_core', $e->getMessage());
+        }
+        if (is_wp_error($text) && $image_url) {
+            return self::json_core($task, $system, $user . "\n(Image could not be analysed; use the text context only.)", '');
+        }
+        if (is_wp_error($text)) {
+            AISRM_Log::add('ai', $task . ':wp-ai-client', $text->get_error_message(), 'error');
+            return new WP_Error('aisrm_ai_api', 'WordPress AI Client: ' . $text->get_error_message());
+        }
+        AISRM_Log::add('ai', $task . ':wp-ai-client', 'ok (billed by the provider configured in WordPress)');
+        return (string) $text;
     }
 
     /**
@@ -25,10 +79,18 @@ final class AISRM_AI {
      * @return array|WP_Error Decoded JSON from the model.
      */
     public static function json($task, $system, $user, $object_id = 0, $image_url = '') {
-        $key = AISRM_Settings::get_secret('openai_key');
-        if (!$key) {
-            return new WP_Error('aisrm_ai_key', 'Add your OpenAI API key in Settings → AI first.');
+        $provider = self::provider();
+        if ($provider === '') {
+            return new WP_Error('aisrm_ai_key', 'Set up an AI provider in WordPress (Settings → AI, WordPress 7.0+) or add your OpenAI API key in AI SEO settings first.');
         }
+        if ($provider === 'wordpress') {
+            $content = self::json_core($task, $system, $user, $image_url);
+            if (is_wp_error($content)) {
+                return $content;
+            }
+            return self::finish($task, 'wp-ai-client', $content, $object_id, 0);
+        }
+        $key = AISRM_Settings::get_secret('openai_key');
         $budget = (float) AISRM_Settings::get('ai_budget', 0);
         if ($budget > 0 && AISRM_Log::month_cost('ai') >= $budget) {
             return new WP_Error('aisrm_ai_budget', sprintf('Monthly AI budget of $%.2f has been reached. Raise it in Settings → AI.', $budget));
@@ -63,8 +125,16 @@ final class AISRM_AI {
         $cost = $p ? ($in * $p['in'] + $out * $p['out']) / 1000000 : 0;
         AISRM_Log::add('ai', $task . ':' . $model, $p ? 'ok' : 'ok (no price set for this model – cost unknown)', 'ok', $cost, $in, $out);
 
-        $content = $res['choices'][0]['message']['content'] ?? '';
-        $data    = json_decode((string) $content, true);
+        return self::finish($task, $model, (string) ($res['choices'][0]['message']['content'] ?? ''), $object_id, $cost);
+    }
+
+    /** Decode the model's JSON answer and store it in the analysis history. */
+    private static function finish($task, $model, $content, $object_id, $cost) {
+        $content = trim((string) $content);
+        if (strpos($content, '```') === 0) {
+            $content = trim(preg_replace('/^```[a-z]*\s*|\s*```$/i', '', $content));
+        }
+        $data = json_decode($content, true);
         if (!is_array($data)) {
             return new WP_Error('aisrm_ai_parse', 'The AI response could not be read as JSON. Try again or choose another model.');
         }

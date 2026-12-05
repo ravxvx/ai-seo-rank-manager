@@ -12,6 +12,7 @@ final class AISRM_Admin {
     public static function init() {
         add_action('admin_menu', [__CLASS__, 'menu']);
         add_action('admin_enqueue_scripts', [__CLASS__, 'assets']);
+        add_filter('admin_body_class', [__CLASS__, 'body_class']);
         add_action('admin_post_aisrm_save_settings', [__CLASS__, 'save_settings']);
         add_filter('plugin_action_links_' . plugin_basename(AISRM_FILE), [__CLASS__, 'action_links']);
     }
@@ -48,6 +49,15 @@ final class AISRM_Admin {
             $label = $slug === 'aisrm-changes' ? $p[0] . $bubble : $p[0];
             add_submenu_page('aisrm-dashboard', $p[0], $label, $p[1], $slug, [__CLASS__, $p[2]]);
         }
+    }
+
+    /** Printable report view: hides the admin chrome via admin.css. */
+    public static function body_class($classes) {
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only view switch.
+        if (isset($_GET['page'], $_GET['print']) && sanitize_key(wp_unslash($_GET['page'])) === 'aisrm-reports') {
+            $classes .= ' aisrm-print-mode';
+        }
+        return $classes;
     }
 
     public static function assets($hook) {
@@ -139,9 +149,9 @@ final class AISRM_Admin {
     public static function page_dashboard() {
         self::guard(AISRM_Roles::VIEW);
         self::header('aisrm-dashboard');
-        echo AISRM_UI::panel('dash_kpis'); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped in AISRM_UI.
-        echo '<div class="aisrm-grid aisrm-main-grid"><section class="aisrm-card">' . AISRM_UI::panel('gsc_trend', ['days' => 90]) . '</section><aside class="aisrm-card">' . AISRM_UI::panel('dash_status') . '</aside></div>'; // phpcs:ignore
-        echo '<section class="aisrm-card">' . AISRM_UI::panel('metadata_coverage') . '</section>'; // phpcs:ignore
+        echo wp_kses(AISRM_UI::panel('dash_kpis'), AISRM_UI::allowed_html());
+        echo wp_kses('<div class="aisrm-grid aisrm-main-grid"><section class="aisrm-card">' . AISRM_UI::panel('gsc_trend', ['days' => 90]) . '</section><aside class="aisrm-card">' . AISRM_UI::panel('dash_status') . '</aside></div>', AISRM_UI::allowed_html());
+        echo wp_kses('<section class="aisrm-card">' . AISRM_UI::panel('metadata_coverage') . '</section>', AISRM_UI::allowed_html());
         self::footer();
     }
 
@@ -157,29 +167,29 @@ final class AISRM_Admin {
             foreach ([7, 28, 90] as $d) {
                 echo '<a class="' . ($d === $days ? 'active' : '') . '" href="' . esc_url(admin_url('admin.php?page=aisrm-performance&tab=' . $tab . '&days=' . $d)) . '">' . esc_html(sprintf(/* translators: %d: number of days. */ __('%d days', 'ai-seo-rank-manager'), $d)) . '</a>';
             }
-            echo AISRM_UI::button(__('Refresh data', 'ai-seo-rank-manager'), 'cache_flush', [], 'aisrm-reload'); // phpcs:ignore
+            echo wp_kses(AISRM_UI::button(__('Refresh data', 'ai-seo-rank-manager'), 'cache_flush', [], 'aisrm-reload'), AISRM_UI::allowed_html());
             echo '</div>';
         }
         switch ($tab) {
             case 'ga4':
-                echo '<section class="aisrm-card">' . AISRM_UI::panel('ga4_overview', ['days' => $days]) . '</section>'; // phpcs:ignore
+                echo wp_kses('<section class="aisrm-card">' . AISRM_UI::panel('ga4_overview', ['days' => $days]) . '</section>', AISRM_UI::allowed_html());
                 break;
             case 'opportunities':
-                echo '<section class="aisrm-card">' . AISRM_UI::panel('gsc_opportunities', ['days' => $days]) . '</section>'; // phpcs:ignore
+                echo wp_kses('<section class="aisrm-card">' . AISRM_UI::panel('gsc_opportunities', ['days' => $days]) . '</section>', AISRM_UI::allowed_html());
                 break;
             case 'history':
-                echo '<section class="aisrm-card">' . AISRM_UI::panel('history') . '</section>'; // phpcs:ignore
+                echo wp_kses('<section class="aisrm-card">' . AISRM_UI::panel('history') . '</section>', AISRM_UI::allowed_html());
                 break;
             case 'index':
                 echo '<section class="aisrm-card"><div class="aisrm-card-head"><div><h2>' . esc_html__('URL Inspection', 'ai-seo-rank-manager') . '</h2><p>' . esc_html__('Live index status from Google (URL Inspection API, 2,000 checks/day).', 'ai-seo-rank-manager') . '</p></div></div>';
                 echo '<form class="aisrm-ajax-form aisrm-inline-form" data-action="inspect_url" data-target="#aisrm-inspect-out"><input type="url" name="url" class="regular-text" placeholder="' . esc_attr(home_url('/')) . '" required> <button class="button button-primary aisrm-primary-btn">' . esc_html__('Inspect', 'ai-seo-rank-manager') . '</button></form><div id="aisrm-inspect-out"></div></section>';
-                echo '<section class="aisrm-card">' . AISRM_UI::panel('gsc_sitemaps') . '</section>'; // phpcs:ignore
-                echo '<section class="aisrm-card">' . AISRM_UI::panel('index_checks') . '</section>'; // phpcs:ignore
+                echo wp_kses('<section class="aisrm-card">' . AISRM_UI::panel('gsc_sitemaps') . '</section>', AISRM_UI::allowed_html());
+                echo wp_kses('<section class="aisrm-card">' . AISRM_UI::panel('index_checks') . '</section>', AISRM_UI::allowed_html());
                 break;
             default:
-                echo AISRM_UI::panel('gsc_overview', ['days' => $days]); // phpcs:ignore
-                echo '<div class="aisrm-grid aisrm-two">' . '<section class="aisrm-card">' . AISRM_UI::panel('gsc_table', ['dim' => 'query', 'days' => $days]) . '</section><section class="aisrm-card">' . AISRM_UI::panel('gsc_table', ['dim' => 'page', 'days' => $days]) . '</section></div>'; // phpcs:ignore
-                echo '<section class="aisrm-card">' . AISRM_UI::panel('gsc_decay', ['days' => $days]) . '</section>'; // phpcs:ignore
+                echo wp_kses(AISRM_UI::panel('gsc_overview', ['days' => $days]), AISRM_UI::allowed_html());
+                echo wp_kses('<div class="aisrm-grid aisrm-two">' . '<section class="aisrm-card">' . AISRM_UI::panel('gsc_table', ['dim' => 'query', 'days' => $days]) . '</section><section class="aisrm-card">' . AISRM_UI::panel('gsc_table', ['dim' => 'page', 'days' => $days]) . '</section></div>', AISRM_UI::allowed_html());
+                echo wp_kses('<section class="aisrm-card">' . AISRM_UI::panel('gsc_decay', ['days' => $days]) . '</section>', AISRM_UI::allowed_html());
         }
         self::footer();
     }
@@ -189,7 +199,7 @@ final class AISRM_Admin {
         $tabs = ['tracking' => __('Rank tracking', 'ai-seo-rank-manager'), 'research' => __('Keyword research', 'ai-seo-rank-manager'), 'ranked' => __('Ranked keywords', 'ai-seo-rank-manager'), 'competitors' => __('Competitors & gaps', 'ai-seo-rank-manager'), 'backlinks' => __('Backlinks', 'ai-seo-rank-manager')];
         self::header('aisrm-keywords', __('Keyword data from DataForSEO. API costs are logged and capped by your monthly budget.', 'ai-seo-rank-manager'), $tabs);
         if (!AISRM_DataForSEO::is_configured()) {
-            echo AISRM_UI::empty_state(__('DataForSEO is not configured', 'ai-seo-rank-manager'), __('Keyword volume, difficulty, rankings and backlinks require a DataForSEO account (pay-as-you-go).', 'ai-seo-rank-manager'), admin_url('admin.php?page=aisrm-settings&tab=dataforseo'), __('Configure DataForSEO', 'ai-seo-rank-manager')); // phpcs:ignore
+            echo wp_kses(AISRM_UI::empty_state(__('DataForSEO is not configured', 'ai-seo-rank-manager'), __('Keyword volume, difficulty, rankings and backlinks require a DataForSEO account (pay-as-you-go).', 'ai-seo-rank-manager'), admin_url('admin.php?page=aisrm-settings&tab=dataforseo'), __('Configure DataForSEO', 'ai-seo-rank-manager')), AISRM_UI::allowed_html());
             self::footer();
             return;
         }
@@ -200,10 +210,10 @@ final class AISRM_Admin {
                 echo '<form class="aisrm-ajax-form aisrm-inline-form" data-action="kw_research" data-target="#aisrm-kw-out"><input type="text" name="seed" class="regular-text" placeholder="' . esc_attr__('Seed keyword, e.g. web design dublin', 'ai-seo-rank-manager') . '" required> <select name="mode"><option value="ideas">' . esc_html__('Keyword ideas', 'ai-seo-rank-manager') . '</option><option value="overview">' . esc_html__('Exact keywords (comma-separated)', 'ai-seo-rank-manager') . '</option></select> <button class="button button-primary aisrm-primary-btn">' . esc_html__('Research', 'ai-seo-rank-manager') . '</button></form><div id="aisrm-kw-out"></div></section>';
                 break;
             case 'ranked':
-                echo '<section class="aisrm-card">' . AISRM_UI::panel('kw_ranked', ['target' => AISRM_Settings::site_domain()]) . '</section>'; // phpcs:ignore
+                echo wp_kses('<section class="aisrm-card">' . AISRM_UI::panel('kw_ranked', ['target' => AISRM_Settings::site_domain()]) . '</section>', AISRM_UI::allowed_html());
                 break;
             case 'competitors':
-                echo '<section class="aisrm-card">' . AISRM_UI::panel('kw_competitors') . '</section>'; // phpcs:ignore
+                echo wp_kses('<section class="aisrm-card">' . AISRM_UI::panel('kw_competitors') . '</section>', AISRM_UI::allowed_html());
                 echo '<section class="aisrm-card"><div class="aisrm-card-head"><div><h2>' . esc_html__('Keyword gap', 'ai-seo-rank-manager') . '</h2><p>' . esc_html__('Keywords a competitor ranks for and your site does not.', 'ai-seo-rank-manager') . '</p></div></div>';
                 echo '<form class="aisrm-ajax-form aisrm-inline-form" data-action="kw_gap" data-target="#aisrm-gap-out"><input type="text" name="competitor" class="regular-text" list="aisrm-comp-list" placeholder="competitor.com" required><datalist id="aisrm-comp-list">';
                 foreach (AISRM_Settings::competitors() as $c) {
@@ -212,12 +222,12 @@ final class AISRM_Admin {
                 echo '</datalist> <button class="button button-primary aisrm-primary-btn">' . esc_html__('Find gaps', 'ai-seo-rank-manager') . '</button></form><div id="aisrm-gap-out"></div></section>';
                 break;
             case 'backlinks':
-                echo '<section class="aisrm-card">' . AISRM_UI::panel('backlinks', ['target' => AISRM_Settings::site_domain()]) . '</section>'; // phpcs:ignore
+                echo wp_kses('<section class="aisrm-card">' . AISRM_UI::panel('backlinks', ['target' => AISRM_Settings::site_domain()]) . '</section>', AISRM_UI::allowed_html());
                 break;
             default:
                 echo '<section class="aisrm-card"><div class="aisrm-card-head"><div><h2>' . esc_html__('Track a keyword', 'ai-seo-rank-manager') . '</h2><p>' . esc_html(sprintf(/* translators: 1: DataForSEO location code, 2: language code, 3: check frequency. */ __('Positions are checked in the live Google top 100 (location %1$d, language %2$s). Frequency: %3$s.', 'ai-seo-rank-manager'), AISRM_Settings::get('dfs_location_code'), AISRM_Settings::get('dfs_language_code'), AISRM_Settings::get('rank_frequency'))) . '</p></div></div>';
                 echo '<form class="aisrm-ajax-form aisrm-inline-form" data-action="kw_add" data-reload="1"><input type="text" name="keyword" class="regular-text" placeholder="' . esc_attr__('keyword', 'ai-seo-rank-manager') . '" required> <input type="url" name="target_url" class="regular-text" placeholder="' . esc_attr__('Target URL (optional)', 'ai-seo-rank-manager') . '"> <button class="button button-primary aisrm-primary-btn">' . esc_html__('Add keyword', 'ai-seo-rank-manager') . '</button></form></section>';
-                echo '<section class="aisrm-card">' . AISRM_UI::panel('kw_tracked') . '</section>'; // phpcs:ignore
+                echo wp_kses('<section class="aisrm-card">' . AISRM_UI::panel('kw_tracked') . '</section>', AISRM_UI::allowed_html());
         }
         self::footer();
     }
@@ -230,17 +240,17 @@ final class AISRM_Admin {
         switch ($tab) {
             case 'issues':
                 $code = isset($_GET['code']) ? sanitize_key(wp_unslash($_GET['code'])) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-                echo '<section class="aisrm-card">' . AISRM_UI::panel('tech_issues', ['code' => $code]) . '</section>'; // phpcs:ignore
+                echo wp_kses('<section class="aisrm-card">' . AISRM_UI::panel('tech_issues', ['code' => $code]) . '</section>', AISRM_UI::allowed_html());
                 break;
             case 'cwv':
-                echo '<section class="aisrm-card"><div class="aisrm-card-head"><div><h2>' . esc_html__('Core Web Vitals (PageSpeed Insights / CrUX)', 'ai-seo-rank-manager') . '</h2><p>' . esc_html__('Field data comes from real Chrome users (28 days) and exists only for URLs with enough traffic. Lab score comes from Lighthouse.', 'ai-seo-rank-manager') . '</p></div>' . AISRM_UI::button(__('Test 20 key pages in background', 'ai-seo-rank-manager'), 'cwv_queue', [], 'aisrm-primary-btn') . '</div>'; // phpcs:ignore
-                echo '<form class="aisrm-ajax-form aisrm-inline-form" data-action="cwv_test" data-target="#aisrm-cwv-out"><input type="url" name="url" class="regular-text" placeholder="' . esc_attr(home_url('/')) . '" required> <button class="button">' . esc_html__('Test URL now', 'ai-seo-rank-manager') . '</button></form><div id="aisrm-cwv-out"></div>' . AISRM_UI::panel('cwv_results') . '</section>'; // phpcs:ignore
+                echo wp_kses('<section class="aisrm-card"><div class="aisrm-card-head"><div><h2>' . esc_html__('Core Web Vitals (PageSpeed Insights / CrUX)', 'ai-seo-rank-manager') . '</h2><p>' . esc_html__('Field data comes from real Chrome users (28 days) and exists only for URLs with enough traffic. Lab score comes from Lighthouse.', 'ai-seo-rank-manager') . '</p></div>' . AISRM_UI::button(__('Test 20 key pages in background', 'ai-seo-rank-manager'), 'cwv_queue', [], 'aisrm-primary-btn') . '</div>', AISRM_UI::allowed_html());
+                echo wp_kses('<form class="aisrm-ajax-form aisrm-inline-form" data-action="cwv_test" data-target="#aisrm-cwv-out"><input type="url" name="url" class="regular-text" placeholder="' . esc_attr(home_url('/')) . '" required> <button class="button">' . esc_html__('Test URL now', 'ai-seo-rank-manager') . '</button></form><div id="aisrm-cwv-out"></div>' . AISRM_UI::panel('cwv_results') . '</section>', AISRM_UI::allowed_html());
                 break;
             case 'robots':
-                echo '<section class="aisrm-card">' . AISRM_UI::panel('tech_robots') . '</section>'; // phpcs:ignore
+                echo wp_kses('<section class="aisrm-card">' . AISRM_UI::panel('tech_robots') . '</section>', AISRM_UI::allowed_html());
                 break;
             default:
-                echo '<section class="aisrm-card" id="aisrm-crawl-card">' . AISRM_UI::panel('tech_crawl') . '</section>'; // phpcs:ignore
+                echo wp_kses('<section class="aisrm-card" id="aisrm-crawl-card">' . AISRM_UI::panel('tech_crawl') . '</section>', AISRM_UI::allowed_html());
         }
         self::footer();
     }
@@ -260,30 +270,30 @@ final class AISRM_Admin {
         $selected = isset($_GET['post_id']) ? absint($_GET['post_id']) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
         switch ($tab) {
             case 'links':
-                echo '<section class="aisrm-card">' . AISRM_UI::panel('links_orphans') . '</section>'; // phpcs:ignore
+                echo wp_kses('<section class="aisrm-card">' . AISRM_UI::panel('links_orphans') . '</section>', AISRM_UI::allowed_html());
                 echo '<section class="aisrm-card"><div class="aisrm-card-head"><div><h2>' . esc_html__('Link suggestions for a post', 'ai-seo-rank-manager') . '</h2><p>' . esc_html__('Anchors are phrases that already appear in the text. Each link becomes a pending change you approve.', 'ai-seo-rank-manager') . '</p></div></div>';
                 self::post_select('aisrm-links-post', $selected, 'links_suggest', '#aisrm-links-out');
                 echo '<div id="aisrm-links-out"></div></section>';
                 break;
             case 'clusters':
-                echo '<section class="aisrm-card">' . AISRM_UI::panel('clusters') . '</section>'; // phpcs:ignore
+                echo wp_kses('<section class="aisrm-card">' . AISRM_UI::panel('clusters') . '</section>', AISRM_UI::allowed_html());
                 break;
             case 'brief':
                 echo '<section class="aisrm-card"><div class="aisrm-card-head"><div><h2>' . esc_html__('AI article brief', 'ai-seo-rank-manager') . '</h2><p>' . esc_html__('Outline based on the live Google top 10 (DataForSEO) when available.', 'ai-seo-rank-manager') . '</p></div></div><form class="aisrm-ajax-form aisrm-inline-form" data-action="brief" data-target="#aisrm-brief-out"><input type="text" name="keyword" class="regular-text" required placeholder="' . esc_attr__('Target keyword', 'ai-seo-rank-manager') . '"> <button class="button button-primary aisrm-primary-btn">' . esc_html__('Create brief', 'ai-seo-rank-manager') . '</button></form><div id="aisrm-brief-out"></div></section>';
                 break;
             case 'schema':
-                echo '<section class="aisrm-card"><div class="aisrm-card-head"><div><h2>' . esc_html__('Schema intelligence', 'ai-seo-rank-manager') . '</h2><p>' . esc_html__('Generate, validate and check conflicts with Rank Math. Output is merged into the Rank Math graph and skipped for types Rank Math already outputs.', 'ai-seo-rank-manager') . '</p></div>' . AISRM_UI::badge(AISRM_Settings::get('schema_output') ? __('OUTPUT ON', 'ai-seo-rank-manager') : __('OUTPUT OFF', 'ai-seo-rank-manager'), AISRM_Settings::get('schema_output') ? 'green' : 'amber') . '</div>'; // phpcs:ignore
+                echo wp_kses('<section class="aisrm-card"><div class="aisrm-card-head"><div><h2>' . esc_html__('Schema intelligence', 'ai-seo-rank-manager') . '</h2><p>' . esc_html__('Generate, validate and check conflicts with Rank Math. Output is merged into the Rank Math graph and skipped for types Rank Math already outputs.', 'ai-seo-rank-manager') . '</p></div>' . AISRM_UI::badge(AISRM_Settings::get('schema_output') ? __('OUTPUT ON', 'ai-seo-rank-manager') : __('OUTPUT OFF', 'ai-seo-rank-manager'), AISRM_Settings::get('schema_output') ? 'green' : 'amber') . '</div>', AISRM_UI::allowed_html());
                 self::post_select('aisrm-schema-post', $selected, 'schema_view', '#aisrm-schema-out');
                 echo '<div id="aisrm-schema-out"></div></section>';
                 break;
             case 'languages':
-                echo '<section class="aisrm-card">' . AISRM_UI::panel('languages') . '</section>'; // phpcs:ignore
+                echo wp_kses('<section class="aisrm-card">' . AISRM_UI::panel('languages') . '</section>', AISRM_UI::allowed_html());
                 break;
             default:
                 echo '<div class="aisrm-grid aisrm-optimizer-grid"><section class="aisrm-card aisrm-editor-card"><div class="aisrm-card-head"><div><h2>' . esc_html__('AI content optimiser', 'ai-seo-rank-manager') . '</h2><p>' . esc_html__('On-page checks, real Search Console queries and AI metadata suggestions.', 'ai-seo-rank-manager') . '</p></div><span class="aisrm-pill pill-purple">AI</span></div>';
                 self::post_select('aisrm-post', $selected, 'optimizer_view', '#aisrm-results');
                 echo '<div id="aisrm-results" class="aisrm-results" aria-live="polite"></div></section>';
-                echo '<aside class="aisrm-card aisrm-guidance">' . AISRM_UI::panel('decay_short') . '</aside></div>'; // phpcs:ignore
+                echo wp_kses('<aside class="aisrm-card aisrm-guidance">' . AISRM_UI::panel('decay_short') . '</aside></div>', AISRM_UI::allowed_html());
         }
         self::footer();
     }
@@ -302,7 +312,7 @@ final class AISRM_Admin {
         self::header('aisrm-images', __('Audit every image: ALT text, weight, dimensions, file names and formats.', 'ai-seo-rank-manager'));
         $filter = isset($_GET['filter']) ? sanitize_key(wp_unslash($_GET['filter'])) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
         $paged  = isset($_GET['paged']) ? max(1, absint($_GET['paged'])) : 1; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-        echo '<section class="aisrm-card">' . AISRM_UI::panel('images_audit', ['filter' => $filter, 'page' => $paged]) . '</section>'; // phpcs:ignore
+        echo wp_kses('<section class="aisrm-card">' . AISRM_UI::panel('images_audit', ['filter' => $filter, 'page' => $paged]) . '</section>', AISRM_UI::allowed_html());
         self::footer();
     }
 
@@ -314,7 +324,7 @@ final class AISRM_Admin {
         if ($tab === 'rules') {
             echo '<section class="aisrm-card"><p>' . esc_html(sprintf(/* translators: 1: setting for out-of-stock products, 2: setting for deleted products. */ __('Out-of-stock products: %1$s. Deleted products: %2$s.', 'ai-seo-rank-manager'), AISRM_Settings::get('woo_oos_rule') === 'noindex' ? __('noindex while out of stock', 'ai-seo-rank-manager') : __('no change', 'ai-seo-rank-manager'), AISRM_Settings::get('woo_deleted_rule') === 'redirect_category' ? __('301 redirect to the main category', 'ai-seo-rank-manager') : __('no change (404)', 'ai-seo-rank-manager'))) . '</p><a class="button" href="' . esc_url(admin_url('admin.php?page=aisrm-settings&tab=woo')) . '">' . esc_html__('Change rules', 'ai-seo-rank-manager') . '</a></section>';
         } else {
-            echo '<section class="aisrm-card">' . AISRM_UI::panel('woo_' . $tab) . '</section>'; // phpcs:ignore
+            echo wp_kses('<section class="aisrm-card">' . AISRM_UI::panel('woo_' . $tab) . '</section>', AISRM_UI::allowed_html());
         }
         self::footer();
     }
@@ -323,7 +333,7 @@ final class AISRM_Admin {
         self::guard(AISRM_Roles::MANAGE);
         $tabs = ['pending' => __('Pending approval', 'ai-seo-rank-manager'), 'applied' => __('Applied', 'ai-seo-rank-manager'), 'rolled_back' => __('Rolled back', 'ai-seo-rank-manager'), 'rejected' => __('Rejected', 'ai-seo-rank-manager'), 'all' => __('All', 'ai-seo-rank-manager')];
         self::header('aisrm-changes', __('Every SEO change with before/after preview, approval and one-click rollback.', 'ai-seo-rank-manager'), $tabs);
-        echo '<section class="aisrm-card">' . AISRM_UI::panel('changes', ['status' => self::tab() ?: 'pending']) . '</section>'; // phpcs:ignore
+        echo wp_kses('<section class="aisrm-card">' . AISRM_UI::panel('changes', ['status' => self::tab() ?: 'pending']) . '</section>', AISRM_UI::allowed_html());
         self::footer();
     }
 
@@ -333,9 +343,8 @@ final class AISRM_Admin {
         $days = in_array($days, [7, 28, 90], true) ? $days : 28;
         if (!empty($_GET['print'])) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
             // Clean, printable report: use the browser's "Save as PDF".
-            echo '<style>#adminmenumain,#wpadminbar,#wpfooter,.notice{display:none!important}#wpcontent{margin:0!important;padding:0!important}html.wp-toolbar{padding:0!important}body{background:#fff!important}@media print{.aisrm-noprint{display:none}}</style>';
-            echo '<div style="background:#fff;padding:24px"><p class="aisrm-noprint"><button class="button button-primary" onclick="window.print()">' . esc_html__('Print / Save as PDF', 'ai-seo-rank-manager') . '</button></p>';
-            echo AISRM_Reports::render_html(AISRM_Reports::data($days)); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped in render_html().
+            echo '<div class="aisrm-print-wrap"><p class="aisrm-noprint"><button type="button" class="button button-primary aisrm-print-btn">' . esc_html__('Print / Save as PDF', 'ai-seo-rank-manager') . '</button></p>';
+            echo wp_kses(AISRM_Reports::render_html(AISRM_Reports::data($days)), AISRM_UI::allowed_html());
             echo '</div>';
             return;
         }
@@ -346,16 +355,16 @@ final class AISRM_Admin {
         }
         echo '<a class="button" target="_blank" href="' . esc_url(admin_url('admin.php?page=aisrm-reports&print=1&days=' . $days)) . '">' . esc_html__('Open printable / PDF', 'ai-seo-rank-manager') . '</a> ';
         if (AISRM_Roles::can_manage()) {
-            echo AISRM_UI::button(__('E-mail this report now', 'ai-seo-rank-manager'), 'report_email', ['days' => $days]); // phpcs:ignore
+            echo wp_kses(AISRM_UI::button(__('E-mail this report now', 'ai-seo-rank-manager'), 'report_email', ['days' => $days]), AISRM_UI::allowed_html());
         }
-        echo '</div><section class="aisrm-card aisrm-report-preview">' . AISRM_UI::panel('report', ['days' => $days]) . '</section>'; // phpcs:ignore
+        echo wp_kses('</div><section class="aisrm-card aisrm-report-preview">' . AISRM_UI::panel('report', ['days' => $days]) . '</section>', AISRM_UI::allowed_html());
         self::footer();
     }
 
     public static function page_log() {
         self::guard(AISRM_CAP);
         self::header('aisrm-log', __('Administrator actions, API calls, errors and costs.', 'ai-seo-rank-manager'));
-        echo '<section class="aisrm-card">' . AISRM_UI::panel('log') . '</section>'; // phpcs:ignore
+        echo wp_kses('<section class="aisrm-card">' . AISRM_UI::panel('log') . '</section>', AISRM_UI::allowed_html());
         self::footer();
     }
 
@@ -376,7 +385,7 @@ final class AISRM_Admin {
         echo '<input type="hidden" name="action" value="aisrm_save_settings"><input type="hidden" name="tab" value="' . esc_attr($tab) . '">';
         $checkboxes = [];
         $f = static function ($name, $label, $html, $help = '') {
-            echo '<div class="aisrm-form-row"><label for="aisrm-' . esc_attr($name) . '">' . esc_html($label) . '</label>' . $html . ($help ? '<small>' . esc_html($help) . '</small>' : '') . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput -- $html built with esc_* below.
+            echo wp_kses('<div class="aisrm-form-row"><label for="aisrm-' . esc_attr($name) . '">' . esc_html($label) . '</label>' . $html . ($help ? '<small>' . esc_html($help) . '</small>' : '') . '</div>', AISRM_UI::allowed_html());
         };
         $text = static function ($name, $value, $type = 'text', $ph = '') {
             return '<input id="aisrm-' . esc_attr($name) . '" type="' . esc_attr($type) . '" name="s[' . esc_attr($name) . ']" value="' . esc_attr($value) . '" placeholder="' . esc_attr($ph) . '"' . ($type === 'number' ? ' step="any" min="0"' : '') . '>';
@@ -400,6 +409,11 @@ final class AISRM_Admin {
 
         switch ($tab) {
             case 'ai':
+                $f('ai_provider', __('AI provider', 'ai-seo-rank-manager'), $select('ai_provider', $s['ai_provider'], [
+                    'auto'      => __('Automatic: WordPress AI Client if a provider is set up, otherwise OpenAI', 'ai-seo-rank-manager'),
+                    'wordpress' => __('WordPress AI Client only (Settings → AI in WordPress 7.0+)', 'ai-seo-rank-manager'),
+                    'openai'    => __('OpenAI API key below', 'ai-seo-rank-manager'),
+                ]), AISRM_AI::core_available() ? __('WordPress AI Client: a provider is configured on this site.', 'ai-seo-rank-manager') : __('WordPress AI Client: not available (WordPress 7.0+ with a configured AI provider is required).', 'ai-seo-rank-manager'));
                 $f('openai_key', __('OpenAI API key', 'ai-seo-rank-manager'), $secret('openai_key', 'sk-…'), __('Stored encrypted. Content you analyse is sent to OpenAI.', 'ai-seo-rank-manager'));
                 $models = '<datalist id="aisrm-models"><option value="gpt-6-luna"><option value="gpt-6.2-sol"><option value="gpt-6.2-astra"></datalist>';
                 $f('model_default', __('Default model', 'ai-seo-rank-manager'), str_replace('<input ', '<input list="aisrm-models" ', $text('model_default', $s['model_default'])) . $models, __('gpt-4o / gpt-4o-mini / gpt-4.1-mini are shut down by OpenAI on 14 Jan 2027 – use a current model.', 'ai-seo-rank-manager'));
@@ -416,16 +430,16 @@ final class AISRM_Admin {
                 echo '<div class="aisrm-note"><b>' . esc_html__('Google Cloud setup', 'ai-seo-rank-manager') . '</b><ol><li>' . esc_html__('Create a project at console.cloud.google.com and enable: Google Search Console API, Google Analytics Data API, Google Analytics Admin API.', 'ai-seo-rank-manager') . '</li><li>' . esc_html__('OAuth consent screen: add your Google account as a test user (or publish the app).', 'ai-seo-rank-manager') . '</li><li>' . esc_html__('Credentials → Create OAuth client ID → Web application. Authorised redirect URI:', 'ai-seo-rank-manager') . ' <code>' . esc_html(AISRM_Google::redirect_uri()) . '</code></li></ol></div>';
                 if (AISRM_Google::is_configured()) {
                     if (AISRM_Google::is_connected()) {
-                        echo '<p>' . AISRM_UI::badge(__('CONNECTED', 'ai-seo-rank-manager'), 'green') . ' ' . AISRM_UI::button(__('Disconnect Google', 'ai-seo-rank-manager'), 'google_disconnect', [], '', __('Disconnect and revoke access?', 'ai-seo-rank-manager')) . '</p>'; // phpcs:ignore
+                        echo wp_kses('<p>' . AISRM_UI::badge(__('CONNECTED', 'ai-seo-rank-manager'), 'green') . ' ' . AISRM_UI::button(__('Disconnect Google', 'ai-seo-rank-manager'), 'google_disconnect', [], '', __('Disconnect and revoke access?', 'ai-seo-rank-manager')) . '</p>', AISRM_UI::allowed_html());
                         $sites = AISRM_Google::gsc_sites();
                         if (is_wp_error($sites)) {
-                            echo AISRM_UI::error_state($sites->get_error_message()); // phpcs:ignore
+                            echo wp_kses(AISRM_UI::error_state($sites->get_error_message()), AISRM_UI::allowed_html());
                         } else {
                             $f('gsc_site', __('Search Console property', 'ai-seo-rank-manager'), $select('gsc_site', $s['gsc_site'], ['' => '—'] + array_combine($sites, $sites)));
                         }
                         $props = AISRM_Google::ga4_properties();
                         if (is_wp_error($props)) {
-                            echo AISRM_UI::error_state($props->get_error_message(), __('Enable the Google Analytics Admin API in Google Cloud.', 'ai-seo-rank-manager')); // phpcs:ignore
+                            echo wp_kses(AISRM_UI::error_state($props->get_error_message(), __('Enable the Google Analytics Admin API in Google Cloud.', 'ai-seo-rank-manager')), AISRM_UI::allowed_html());
                         } else {
                             $f('ga4_property', __('GA4 property', 'ai-seo-rank-manager'), $select('ga4_property', $s['ga4_property'], ['' => '—'] + $props));
                         }
@@ -470,7 +484,7 @@ final class AISRM_Admin {
             default:
                 $f('brand', __('Brand / website name', 'ai-seo-rank-manager'), $text('brand', $s['brand']));
                 echo '<div class="aisrm-note">' . esc_html__('Integrations: Google (Search Console, GA4, PageSpeed), DataForSEO (keywords, rankings, backlinks) and OpenAI (AI suggestions) are optional. Each module shows clearly when its data source is not connected.', 'ai-seo-rank-manager') . '</div>';
-                echo AISRM_UI::panel('connection_tests'); // phpcs:ignore
+                echo wp_kses(AISRM_UI::panel('connection_tests'), AISRM_UI::allowed_html());
         }
         echo '<input type="hidden" name="s[__checkboxes]" value="' . esc_attr(implode(',', $checkboxes)) . '">';
         submit_button(__('Save settings', 'ai-seo-rank-manager'), 'primary aisrm-primary-btn');
@@ -484,12 +498,13 @@ final class AISRM_Admin {
         }
         check_admin_referer('aisrm_save_settings');
         $tab   = isset($_POST['tab']) ? sanitize_key(wp_unslash($_POST['tab'])) : 'general';
-        $input = isset($_POST['s']) && is_array($_POST['s']) ? wp_unslash($_POST['s']) : []; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput -- sanitized in AISRM_Settings::sanitize().
+        // Generic text sanitising first (keeps line breaks for list fields); AISRM_Settings::sanitize() then validates each field strictly.
+        $input = isset($_POST['s']) && is_array($_POST['s']) ? map_deep(wp_unslash($_POST['s']), 'sanitize_textarea_field') : [];
         AISRM_Settings::update(AISRM_Settings::sanitize($input));
         $notice  = 'saved';
         $allowed = ['openai_key', 'google_client_secret', 'psi_key', 'dfs_login', 'dfs_password', 'slack_webhook'];
-        $secrets = isset($_POST['secret']) && is_array($_POST['secret']) ? wp_unslash($_POST['secret']) : []; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
-        $clear   = isset($_POST['secret_clear']) && is_array($_POST['secret_clear']) ? array_map('sanitize_key', array_keys(wp_unslash($_POST['secret_clear']))) : []; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
+        $secrets = isset($_POST['secret']) && is_array($_POST['secret']) ? map_deep(wp_unslash($_POST['secret']), 'sanitize_text_field') : [];
+        $clear   = isset($_POST['secret_clear']) && is_array($_POST['secret_clear']) ? array_map('sanitize_key', array_keys(map_deep(wp_unslash($_POST['secret_clear']), 'sanitize_key'))) : [];
         foreach ($allowed as $name) {
             if (in_array($name, $clear, true)) {
                 AISRM_Settings::set_secret($name, '');
@@ -499,7 +514,10 @@ final class AISRM_Admin {
             if (!isset($secrets[$name])) {
                 continue;
             }
-            $v = trim(sanitize_text_field((string) $secrets[$name]));
+            $v = trim((string) $secrets[$name]);
+            if ($name === 'slack_webhook') {
+                $v = esc_url_raw($v);
+            }
             if ($v === '' || $v === AISRM_Settings::MASK) {
                 continue;
             }

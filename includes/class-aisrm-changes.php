@@ -61,7 +61,7 @@ final class AISRM_Changes {
                 $r = $t && !is_wp_error($t) ? wp_update_term($object_id, $t->taxonomy, ['description' => $value]) : new WP_Error('aisrm_term', 'Term not found.');
                 return is_wp_error($r) ? $r : true;
             }
-            return $value === '' ? delete_term_meta($object_id, $name) || true : (update_term_meta($object_id, $name, $value) !== false);
+            return $value === '' ? delete_term_meta($object_id, $name) || true : (update_term_meta($object_id, $name, wp_slash($value)) !== false);
         }
         if ($def[1] === 'column') {
             $r = wp_update_post(['ID' => $object_id, $name => $value], true);
@@ -75,7 +75,7 @@ final class AISRM_Changes {
             delete_post_meta($object_id, $name);
             return true;
         }
-        update_post_meta($object_id, $name, $value);
+        update_post_meta($object_id, $name, wp_slash($value));
         return true;
     }
 
@@ -91,7 +91,7 @@ final class AISRM_Changes {
                 return esc_url_raw($value);
             case '_aisrm_schema':
                 $d = json_decode($value, true);
-                return is_array($d) ? wp_json_encode($d, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) : '';
+                return is_array($d) ? (string) wp_json_encode(AISRM_Schema::sanitize($d)) : '';
             case 'rank_math_robots':
                 $d = json_decode($value, true);
                 return is_array($d) ? wp_json_encode(array_values(array_intersect($d, ['index', 'noindex', 'follow', 'nofollow', 'noarchive', 'nosnippet', 'noimageindex']))) : '[]';
@@ -104,6 +104,16 @@ final class AISRM_Changes {
             default:
                 return sanitize_text_field($value);
         }
+    }
+
+    /** Whether the current user may see and act on this change record (needs edit rights on the object). */
+    public static function user_can($c) {
+        return is_object($c) && self::can_edit($c->object_type, (int) $c->object_id);
+    }
+
+    /** Filter change records down to the ones the current user may see. */
+    public static function visible($rows) {
+        return array_values(array_filter((array) $rows, [__CLASS__, 'user_can']));
     }
 
     private static function can_edit($object_type, $object_id) {
@@ -193,6 +203,9 @@ final class AISRM_Changes {
         $c = self::get($id);
         if (!$c || $c->status !== 'pending') {
             return new WP_Error('aisrm_change', 'Change not found or not pending.');
+        }
+        if (!self::can_edit($c->object_type, (int) $c->object_id)) {
+            return new WP_Error('aisrm_perm', 'You are not allowed to edit this item.');
         }
         $wpdb->update(AISRM_Install::table('changes'), ['status' => 'rejected'], ['id' => $c->id]);
         AISRM_Log::add('admin', 'change_rejected', sprintf('#%d %s', $c->id, $c->field));
