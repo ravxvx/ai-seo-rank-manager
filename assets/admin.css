@@ -99,3 +99,5 @@ html.wp-toolbar:has(body.aisrm-print-mode){padding-top:0!important}
 .aisrm-print-mode{background:#fff!important}
 .aisrm-print-wrap{background:#fff;padding:24px}
 @media print{.aisrm-noprint{display:none}}
+.aisrm-form-row input[type=checkbox]{width:16px!important;min-height:0;height:16px;padding:0!important;margin:0 6px 0 0;vertical-align:middle;display:inline-block}
+.aisrm-form-row .aisrm-check-inline{display:inline-flex;align-items:center;margin:8px 0 0;font-weight:500;letter-spacing:0;text-transform:none}

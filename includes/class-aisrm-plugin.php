@@ -45,7 +45,6 @@ final class AISRM_Plugin {
     }
 
     public function load_textdomain() {
-        load_plugin_textdomain('ai-seo-rank-manager', false, dirname(plugin_basename(AISRM_FILE)) . '/languages');
     }
 
     public function editor_assets() {
@@ -54,6 +53,6 @@ final class AISRM_Plugin {
             return;
         }
         wp_enqueue_script('aisrm-editor', AISRM_URL . 'assets/editor.js', ['wp-plugins', 'wp-editor', 'wp-edit-post', 'wp-element', 'wp-components', 'wp-data', 'wp-api-fetch', 'wp-i18n'], AISRM_VERSION, true);
-        wp_set_script_translations('aisrm-editor', 'ai-seo-rank-manager', AISRM_DIR . 'languages');
+        wp_set_script_translations('aisrm-editor', 'serplio', AISRM_DIR . 'languages');
     }
 }

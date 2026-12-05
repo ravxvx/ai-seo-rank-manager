@@ -18,7 +18,7 @@ jobs:
 
       - name: Check that the tag matches the plugin version
         run: |
-          grep -q "Version: ${VERSION}$" ai-seo-rank-manager.php || { echo "Plugin header Version is not ${VERSION}"; exit 1; }
+          grep -q "Version: ${VERSION}$" serplio.php || { echo "Plugin header Version is not ${VERSION}"; exit 1; }
           grep -q "Stable tag: ${VERSION}$" readme.txt || { echo "readme.txt Stable tag is not ${VERSION}"; exit 1; }
 
       - name: Deploy to WordPress.org SVN
@@ -29,7 +29,7 @@ jobs:
         env:
           SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
           SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
-          SLUG: ai-seo-rank-manager
+          SLUG: serplio
           VERSION: ${{ env.VERSION }}
 
       - name: Attach the ZIP to the GitHub release

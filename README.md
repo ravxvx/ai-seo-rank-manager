@@ -1,8 +1,8 @@
-# AI SEO Rank Manager – AI SEO Optimizer & eCommerce SEO
+# Serplio – SEO Workspace
 
 WordPress plugin by [SmartSite](https://smartsite.ie) that works alongside Rank Math. It connects Google Search Console, GA4, DataForSEO, PageSpeed Insights and OpenAI. Every change it makes goes through an approval queue with history and rollback.
 
-**Version:** 5.0.3 · **Requires:** WordPress 6.2+, PHP 7.4+ · **Text domain:** `ai-seo-rank-manager`
+**Version:** 5.1.0 · **Requires:** WordPress 6.2+, PHP 7.4+ · **Text domain:** `serplio`
 
 ## Features
 
@@ -20,9 +20,9 @@ Data that could not be fetched is never faked. The plugin shows a clear empty or
 
 ## Installation
 
-1. Download the zip from [Releases](../../releases) or zip this repository as an `ai-seo-rank-manager/` folder.
+1. Download the zip from [Releases](../../releases) or zip this repository as a `serplio/` folder.
 2. In WordPress, open **Plugins → Add New → Upload Plugin**, then upload and activate it.
-3. Open **AI SEO Rank Manager → Settings** and add your API keys and Google connection.
+3. Open **Serplio → Settings** and add your API keys and Google connection.
 
 API keys are stored encrypted. You can set `AISRM_ENCRYPTION_KEY` in `wp-config.php` to use your own key.
 
@@ -33,7 +33,7 @@ API keys are stored encrypted. You can set `AISRM_ENCRYPTION_KEY` in `wp-config.
 WP_LOAD=/path/to/wordpress/wp-load.php phpunit
 ```
 
-Translations template: `languages/ai-seo-rank-manager.pot`.
+Translations template: `languages/serplio.pot`.
 
 ## Releasing to WordPress.org
 

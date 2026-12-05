@@ -19,7 +19,7 @@ final class AISRM_Alerts {
         $alerts = [];
 
         foreach (AISRM_Keywords::drops((int) ($s['alert_rank_drop'] ?? 5)) as $d) {
-            $alerts[] = ['key' => 'rank:' . $d['keyword'] . ':' . $d['to'], 'msg' => sprintf(/* translators: 1: keyword, 2: previous position, 3: new position. */ __('Ranking drop: "%1$s" moved from %2$d to %3$s', 'ai-seo-rank-manager'), $d['keyword'], $d['from'], $d['to'] === null ? '>100' : $d['to'])];
+            $alerts[] = ['key' => 'rank:' . $d['keyword'] . ':' . $d['to'], 'msg' => sprintf(/* translators: 1: keyword, 2: previous position, 3: new position. */ __('Ranking drop: "%1$s" moved from %2$d to %3$s', 'serplio'), $d['keyword'], $d['from'], $d['to'] === null ? '>100' : $d['to'])];
         }
 
         $run  = AISRM_Crawler::current_run();
@@ -31,7 +31,7 @@ final class AISRM_Alerts {
             $known = $prev ? $wpdb->get_col($wpdb->prepare("SELECT url FROM %i WHERE run_id = %s AND status_code IN (404,410)", $t, $prev)) : [];
             $new   = array_diff($now, $known);
             if ($new) {
-                $alerts[] = ['key' => '404:' . $run, 'msg' => sprintf(/* translators: 1: number of broken pages, 2: list of URLs. */ _n('%1$d new broken page (404) found by the crawler: %2$s', '%1$d new broken pages (404) found by the crawler: %2$s', count($new), 'ai-seo-rank-manager'), count($new), implode(', ', array_slice($new, 0, 5)))];
+                $alerts[] = ['key' => '404:' . $run, 'msg' => sprintf(/* translators: 1: number of broken pages, 2: list of URLs. */ _n('%1$d new broken page (404) found by the crawler: %2$s', '%1$d new broken pages (404) found by the crawler: %2$s', count($new), 'serplio'), count($new), implode(', ', array_slice($new, 0, 5)))];
             }
         }
 
@@ -44,7 +44,7 @@ final class AISRM_Alerts {
             if (!is_wp_error($a) && !is_wp_error($b) && $b['clicks'] >= 20) {
                 $pct = AISRM_Reports::pct($a['clicks'], $b['clicks']);
                 if ($pct !== null && $pct <= -$threshold) {
-                    $alerts[] = ['key' => 'traffic:' . $e1, 'msg' => sprintf(/* translators: 1: percentage drop, 2: clicks last week, 3: clicks this week. */ __('Search Console clicks fell %1$s%% week over week (%2$d → %3$d).', 'ai-seo-rank-manager'), number_format_i18n($pct, 1), $b['clicks'], $a['clicks'])];
+                    $alerts[] = ['key' => 'traffic:' . $e1, 'msg' => sprintf(/* translators: 1: percentage drop, 2: clicks last week, 3: clicks this week. */ __('Search Console clicks fell %1$s%% week over week (%2$d → %3$d).', 'serplio'), number_format_i18n($pct, 1), $b['clicks'], $a['clicks'])];
                 }
             }
             // Indexing check of the top pages (rotating 5 URLs/day to respect the 2,000/day inspection quota).
@@ -67,7 +67,7 @@ final class AISRM_Alerts {
                 $state   = $r['indexStatusResult']['coverageState'] ?? '';
                 update_option('aisrm_index_' . md5($url), ['url' => $url, 'verdict' => $verdict, 'state' => $state, 'checked' => time()], false);
                 if ($verdict && $verdict !== 'PASS') {
-                    $alerts[] = ['key' => 'index:' . $url . ':' . $verdict, 'msg' => sprintf(/* translators: 1: URL, 2: indexing status. */ __('Indexing problem: %1$s – %2$s', 'ai-seo-rank-manager'), $url, $state ?: $verdict)];
+                    $alerts[] = ['key' => 'index:' . $url . ':' . $verdict, 'msg' => sprintf(/* translators: 1: URL, 2: indexing status. */ __('Indexing problem: %1$s – %2$s', 'serplio'), $url, $state ?: $verdict)];
                 }
             }
         }
@@ -95,7 +95,7 @@ final class AISRM_Alerts {
 
     public static function deliver(array $messages) {
         $s     = AISRM_Settings::all();
-        $title = sprintf(/* translators: %s: site name. */ __('[%s] SEO alerts', 'ai-seo-rank-manager'), wp_specialchars_decode(get_bloginfo('name'), ENT_QUOTES));
+        $title = sprintf(/* translators: %s: site name. */ __('[%s] SEO alerts', 'serplio'), wp_specialchars_decode(get_bloginfo('name'), ENT_QUOTES));
         if (!empty($s['report_email']) && !empty($s['alerts_email'])) {
             wp_mail(array_map('trim', explode(',', $s['report_email'])), $title, "• " . implode("\n• ", $messages) . "\n\n" . admin_url('admin.php?page=aisrm-dashboard'));
         }

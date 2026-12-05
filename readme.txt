@@ -1,10 +1,10 @@
-=== AI SEO Rank Manager – AI SEO Optimizer & eCommerce SEO ===
+=== Serplio – SEO Workspace ===
 Contributors: ravxvx
 Tags: seo, ai seo, search console, keyword research, woocommerce seo
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 5.0.3
+Stable tag: 5.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,7 +12,7 @@ AI SEO for WordPress and WooCommerce: Search Console + GA4, keyword research, ra
 
 == Description ==
 
-AI SEO Rank Manager is an SEO workspace inside WordPress. It works alongside Rank Math (it reads and writes Rank Math's SEO title, description and focus keyword fields) and also runs without it.
+Serplio is an SEO workspace inside WordPress, made by SmartSite.ie. It is not affiliated with Rank Math, Google, OpenAI, DataForSEO or WooCommerce. It works alongside Rank Math (it reads and writes Rank Math's SEO title, description and focus keyword fields) and also runs without it.
 
 Every number comes from a real source. When a source is not connected or a request fails, the plugin shows that clearly – it never shows estimated or placeholder data.
 
@@ -92,7 +92,7 @@ The crawler and robots/sitemap checks request pages of your own site only, plus 
 == Installation ==
 
 1. Upload the plugin ZIP in Plugins → Add New → Upload Plugin and activate it.
-2. Open AI SEO Rank Manager → Settings.
+2. Open Serplio → Settings.
 3. AI: add an OpenAI API key and choose models and a monthly budget.
 4. Google: create an OAuth client (Web application) in Google Cloud, enable Search Console API, Analytics Data API and Analytics Admin API, paste the Client ID and secret, add the redirect URI shown on the settings page, then click "Connect Google account" and choose your properties.
 5. DataForSEO: add your API login and password, location and language codes, and a monthly budget.
@@ -121,9 +121,15 @@ Reports → "Open printable / PDF", then use your browser's Print → Save as PD
 2. AI content optimiser: on-page checks, real Search Console queries and AI metadata suggestions.
 3. Technical SEO: background site crawl with health score and issue list.
 4. Changes & History: every AI suggestion waits for approval and can be rolled back.
-5. Settings: connections to OpenAI, Google and DataForSEO with encrypted keys.
+5. Settings: AI provider (WordPress AI Client or OpenAI), Google and DataForSEO connections with encrypted keys.
 
 == Changelog ==
+
+= 5.1.0 =
+* Changed: plugin renamed to Serplio (slug and text domain "serplio").
+* New: AI features use the WordPress AI Client (WordPress 7.0+) when a provider is configured; OpenAI stays available as a fallback.
+* Security: stricter sanitising of request data and schema JSON, escaped admin output, tighter REST API permissions.
+* Changed: sitemap index is read from Rank Math or the WordPress sitemaps API.
 
 = 5.0.3 =
 * Changed: plugin name is now "AI SEO Rank Manager – AI SEO Optimizer & eCommerce SEO" (WordPress.org naming rules).
@@ -153,6 +159,9 @@ Reports → "Open printable / PDF", then use your browser's Print → Save as PD
 * Initial release.
 
 == Upgrade Notice ==
+
+= 5.1.0 =
+Renamed to Serplio. Security hardening and WordPress AI Client support.
 
 = 5.0.3 =
 Plugin name change only.

@@ -130,29 +130,29 @@ final class AISRM_Reports {
             return '<td style="padding:12px;border:1px solid #e5e7eb;border-radius:8px;vertical-align:top"><div style="font-size:11px;color:#6b7280;text-transform:uppercase;letter-spacing:.5px">' . esc_html($label) . '</div><div style="font-size:22px;font-weight:700;color:#111827;margin-top:4px">' . $value . '</div><div style="font-size:12px;margin-top:2px">' . $delta . '</div></td>';
         };
         $na = static function ($msg) {
-            return '<p style="color:#92400e;background:#fffbeb;border:1px solid #fde68a;padding:10px;border-radius:6px;font-size:13px">' . esc_html__('Data not available:', 'ai-seo-rank-manager') . ' ' . esc_html($msg) . '</p>';
+            return '<p style="color:#92400e;background:#fffbeb;border:1px solid #fde68a;padding:10px;border-radius:6px;font-size:13px">' . esc_html__('Data not available:', 'serplio') . ' ' . esc_html($msg) . '</p>';
         };
         $h = '<div style="font-family:-apple-system,Segoe UI,Arial,sans-serif;max-width:860px;margin:0 auto;color:#111827">';
-        $h .= '<h1 style="font-size:22px;margin:0 0 4px">' . esc_html(sprintf(/* translators: %s: site name. */ __('SEO report – %s', 'ai-seo-rank-manager'), $d['brand'])) . '</h1>';
-        $h .= '<p style="color:#6b7280;margin:0 0 18px;font-size:13px">' . esc_html(sprintf(/* translators: 1: number of days, 2: date and time. */ __('Last %1$d days compared with the previous %1$d days · generated %2$s', 'ai-seo-rank-manager'), $d['days'], wp_date(get_option('date_format') . ' ' . get_option('time_format'), $d['generated']))) . '</p>';
+        $h .= '<h1 style="font-size:22px;margin:0 0 4px">' . esc_html(sprintf(/* translators: %s: site name. */ __('SEO report – %s', 'serplio'), $d['brand'])) . '</h1>';
+        $h .= '<p style="color:#6b7280;margin:0 0 18px;font-size:13px">' . esc_html(sprintf(/* translators: 1: number of days, 2: date and time. */ __('Last %1$d days compared with the previous %1$d days · generated %2$s', 'serplio'), $d['days'], wp_date(get_option('date_format') . ' ' . get_option('time_format'), $d['generated']))) . '</p>';
 
-        $h .= '<h2 style="font-size:16px;margin:22px 0 8px">' . esc_html__('Google Search Console', 'ai-seo-rank-manager') . '</h2>';
+        $h .= '<h2 style="font-size:16px;margin:22px 0 8px">' . esc_html__('Google Search Console', 'serplio') . '</h2>';
         if (!empty($d['gsc']['error'])) {
             $h .= $na($d['gsc']['error']);
         } else {
             $c = $d['gsc']['cur'];
             $p = $d['gsc']['prev'];
             $h .= '<p style="font-size:12px;color:#6b7280">' . esc_html($d['gsc']['period'][0] . ' – ' . $d['gsc']['period'][1]) . '</p><table style="width:100%;border-spacing:8px"><tr>'
-                . $kpi(__('Clicks', 'ai-seo-rank-manager'), esc_html(number_format_i18n($c['clicks'])), self::delta_html($c['clicks'], $p['clicks']))
-                . $kpi(__('Impressions', 'ai-seo-rank-manager'), esc_html(number_format_i18n($c['impressions'])), self::delta_html($c['impressions'], $p['impressions']))
-                . $kpi(__('CTR', 'ai-seo-rank-manager'), esc_html(number_format_i18n($c['ctr'] * 100, 2)) . '%', self::delta_html($c['ctr'], $p['ctr']))
-                . $kpi(__('Avg. position', 'ai-seo-rank-manager'), $c['position'] === null ? '–' : esc_html(number_format_i18n($c['position'], 1)), $c['position'] === null ? '' : self::delta_html($c['position'], $p['position'], true))
+                . $kpi(__('Clicks', 'serplio'), esc_html(number_format_i18n($c['clicks'])), self::delta_html($c['clicks'], $p['clicks']))
+                . $kpi(__('Impressions', 'serplio'), esc_html(number_format_i18n($c['impressions'])), self::delta_html($c['impressions'], $p['impressions']))
+                . $kpi(__('CTR', 'serplio'), esc_html(number_format_i18n($c['ctr'] * 100, 2)) . '%', self::delta_html($c['ctr'], $p['ctr']))
+                . $kpi(__('Avg. position', 'serplio'), $c['position'] === null ? '–' : esc_html(number_format_i18n($c['position'], 1)), $c['position'] === null ? '' : self::delta_html($c['position'], $p['position'], true))
                 . '</tr></table>';
-            foreach (['queries' => __('Top queries', 'ai-seo-rank-manager'), 'pages' => __('Top pages', 'ai-seo-rank-manager')] as $k => $title) {
+            foreach (['queries' => __('Top queries', 'serplio'), 'pages' => __('Top pages', 'serplio')] as $k => $title) {
                 if (empty($d['gsc'][$k])) {
                     continue;
                 }
-                $h .= '<h3 style="font-size:14px;margin:14px 0 6px">' . esc_html($title) . '</h3><table style="width:100%;border-collapse:collapse;font-size:12px"><tr style="background:#f3f4f6"><th style="text-align:left;padding:6px">' . esc_html($title) . '</th><th style="padding:6px">' . esc_html__('Clicks', 'ai-seo-rank-manager') . '</th><th style="padding:6px">' . esc_html__('Change', 'ai-seo-rank-manager') . '</th><th style="padding:6px">' . esc_html__('Position', 'ai-seo-rank-manager') . '</th></tr>';
+                $h .= '<h3 style="font-size:14px;margin:14px 0 6px">' . esc_html($title) . '</h3><table style="width:100%;border-collapse:collapse;font-size:12px"><tr style="background:#f3f4f6"><th style="text-align:left;padding:6px">' . esc_html($title) . '</th><th style="padding:6px">' . esc_html__('Clicks', 'serplio') . '</th><th style="padding:6px">' . esc_html__('Change', 'serplio') . '</th><th style="padding:6px">' . esc_html__('Position', 'serplio') . '</th></tr>';
                 foreach ($d['gsc'][$k] as $r) {
                     $h .= '<tr><td style="padding:6px;border-bottom:1px solid #eee;word-break:break-all">' . esc_html($r['key']) . '</td><td style="padding:6px;border-bottom:1px solid #eee;text-align:center">' . esc_html(number_format_i18n($r['clicks'])) . '</td><td style="padding:6px;border-bottom:1px solid #eee;text-align:center">' . self::delta_html($r['clicks'], $r['clicks_prev']) . '</td><td style="padding:6px;border-bottom:1px solid #eee;text-align:center">' . esc_html($r['position'] === null ? '–' : $r['position']) . '</td></tr>';
                 }
@@ -160,32 +160,32 @@ final class AISRM_Reports {
             }
         }
 
-        $h .= '<h2 style="font-size:16px;margin:22px 0 8px">' . esc_html__('Google Analytics 4 – organic search', 'ai-seo-rank-manager') . '</h2>';
+        $h .= '<h2 style="font-size:16px;margin:22px 0 8px">' . esc_html__('Google Analytics 4 – organic search', 'serplio') . '</h2>';
         if (!empty($d['ga4']['error'])) {
             $h .= $na($d['ga4']['error']);
         } else {
             $c = $d['ga4']['cur'];
             $p = $d['ga4']['prev'];
             $h .= '<table style="width:100%;border-spacing:8px"><tr>'
-                . $kpi(__('Organic sessions', 'ai-seo-rank-manager'), esc_html(number_format_i18n($c['sessions'])), self::delta_html($c['sessions'], $p['sessions']))
-                . $kpi(__('Engaged sessions', 'ai-seo-rank-manager'), esc_html(number_format_i18n($c['engagedSessions'])), self::delta_html($c['engagedSessions'], $p['engagedSessions']))
-                . $kpi(__('Key events', 'ai-seo-rank-manager'), esc_html(number_format_i18n($c['keyEvents'])), self::delta_html($c['keyEvents'], $p['keyEvents']))
+                . $kpi(__('Organic sessions', 'serplio'), esc_html(number_format_i18n($c['sessions'])), self::delta_html($c['sessions'], $p['sessions']))
+                . $kpi(__('Engaged sessions', 'serplio'), esc_html(number_format_i18n($c['engagedSessions'])), self::delta_html($c['engagedSessions'], $p['engagedSessions']))
+                . $kpi(__('Key events', 'serplio'), esc_html(number_format_i18n($c['keyEvents'])), self::delta_html($c['keyEvents'], $p['keyEvents']))
                 . '</tr></table>';
         }
 
-        $h .= '<h2 style="font-size:16px;margin:22px 0 8px">' . esc_html__('Keyword rankings (DataForSEO)', 'ai-seo-rank-manager') . '</h2>';
+        $h .= '<h2 style="font-size:16px;margin:22px 0 8px">' . esc_html__('Keyword rankings (DataForSEO)', 'serplio') . '</h2>';
         if (!empty($d['ranks']['error'])) {
             $h .= $na($d['ranks']['error']);
         } else {
             $r  = $d['ranks'];
             $h .= '<table style="width:100%;border-spacing:8px"><tr>'
-                . $kpi(__('Tracked', 'ai-seo-rank-manager'), esc_html($r['tracked']), esc_html(sprintf(/* translators: %d: number of keywords. */ __('%d in top 100', 'ai-seo-rank-manager'), $r['ranking'])))
-                . $kpi(__('Top 3', 'ai-seo-rank-manager'), esc_html($r['top3']))
-                . $kpi(__('Top 10', 'ai-seo-rank-manager'), esc_html($r['top10']))
-                . $kpi(__('Moved up / down', 'ai-seo-rank-manager'), esc_html($r['up'] . ' / ' . $r['down']))
+                . $kpi(__('Tracked', 'serplio'), esc_html($r['tracked']), esc_html(sprintf(/* translators: %d: number of keywords. */ __('%d in top 100', 'serplio'), $r['ranking'])))
+                . $kpi(__('Top 3', 'serplio'), esc_html($r['top3']))
+                . $kpi(__('Top 10', 'serplio'), esc_html($r['top10']))
+                . $kpi(__('Moved up / down', 'serplio'), esc_html($r['up'] . ' / ' . $r['down']))
                 . '</tr></table>';
             if ($r['drops']) {
-                $h .= '<p style="font-size:13px"><strong>' . esc_html__('Significant drops:', 'ai-seo-rank-manager') . '</strong> ';
+                $h .= '<p style="font-size:13px"><strong>' . esc_html__('Significant drops:', 'serplio') . '</strong> ';
                 $parts = [];
                 foreach ($r['drops'] as $dr) {
                     $parts[] = esc_html($dr['keyword'] . ' (' . $dr['from'] . ' → ' . ($dr['to'] === null ? '>100' : $dr['to']) . ')');
@@ -194,21 +194,21 @@ final class AISRM_Reports {
             }
         }
 
-        $h .= '<h2 style="font-size:16px;margin:22px 0 8px">' . esc_html__('Technical health & changes', 'ai-seo-rank-manager') . '</h2>';
+        $h .= '<h2 style="font-size:16px;margin:22px 0 8px">' . esc_html__('Technical health & changes', 'serplio') . '</h2>';
         if (!empty($d['tech']['error'])) {
             $h .= $na($d['tech']['error']);
         } else {
             $t  = $d['tech'];
             $h .= '<table style="width:100%;border-spacing:8px"><tr>'
-                . $kpi(__('Crawl health', 'ai-seo-rank-manager'), esc_html($t['health']) . '/100')
-                . $kpi(__('Pages crawled', 'ai-seo-rank-manager'), esc_html($t['pages']))
-                . $kpi(__('Errors / warnings', 'ai-seo-rank-manager'), esc_html($t['by_level']['error'] . ' / ' . $t['by_level']['warning']))
-                . $kpi(__('4xx / 5xx', 'ai-seo-rank-manager'), esc_html($t['status']['4xx'] . ' / ' . $t['status']['5xx']))
+                . $kpi(__('Crawl health', 'serplio'), esc_html($t['health']) . '/100')
+                . $kpi(__('Pages crawled', 'serplio'), esc_html($t['pages']))
+                . $kpi(__('Errors / warnings', 'serplio'), esc_html($t['by_level']['error'] . ' / ' . $t['by_level']['warning']))
+                . $kpi(__('4xx / 5xx', 'serplio'), esc_html($t['status']['4xx'] . ' / ' . $t['status']['5xx']))
                 . '</tr></table>';
         }
         $c  = $d['changes'];
-        $h .= '<p style="font-size:13px">' . esc_html(sprintf(/* translators: 1: applied changes, 2: rolled back changes, 3: pending changes. */ __('SEO changes applied in this period: %1$d (rolled back: %2$d). Pending approval: %3$d.', 'ai-seo-rank-manager'), $c['applied'], $c['rolled_back'], $c['pending'])) . '</p>';
-        $h .= '<p style="font-size:11px;color:#9ca3af;margin-top:24px">' . esc_html__('Sources: Google Search Console API, Google Analytics Data API, DataForSEO, on-site crawler. Search Console data lags 2–3 days. Missing sections were not available and are not estimated.', 'ai-seo-rank-manager') . '</p></div>';
+        $h .= '<p style="font-size:13px">' . esc_html(sprintf(/* translators: 1: applied changes, 2: rolled back changes, 3: pending changes. */ __('SEO changes applied in this period: %1$d (rolled back: %2$d). Pending approval: %3$d.', 'serplio'), $c['applied'], $c['rolled_back'], $c['pending'])) . '</p>';
+        $h .= '<p style="font-size:11px;color:#9ca3af;margin-top:24px">' . esc_html__('Sources: Google Search Console API, Google Analytics Data API, DataForSEO, on-site crawler. Search Console data lags 2–3 days. Missing sections were not available and are not estimated.', 'serplio') . '</p></div>';
         return $h;
     }
 
@@ -220,7 +220,7 @@ final class AISRM_Reports {
         $html = self::render_html(self::data($days));
         $ok   = wp_mail(
             array_map('trim', explode(',', $to)),
-            sprintf(/* translators: 1: site name, 2: number of days. */ __('[%1$s] SEO report – last %2$d days', 'ai-seo-rank-manager'), wp_specialchars_decode(get_bloginfo('name'), ENT_QUOTES), $days),
+            sprintf(/* translators: 1: site name, 2: number of days. */ __('[%1$s] SEO report – last %2$d days', 'serplio'), wp_specialchars_decode(get_bloginfo('name'), ENT_QUOTES), $days),
             '<html><body style="background:#f9fafb;padding:20px">' . $html . '</body></html>',
             ['Content-Type: text/html; charset=UTF-8']
         );

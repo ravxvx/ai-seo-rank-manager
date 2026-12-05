@@ -1,4 +1,4 @@
-/* AI SEO Rank Manager – block editor sidebar (no build step required). */
+/* Serplio – block editor sidebar (no build step required). */
 (function (wp) {
   'use strict';
   if (!wp || !wp.plugins || !wp.element) { return; }
@@ -35,7 +35,7 @@
     function apply() {
       setBusy(true);
       apiFetch({ path: '/aisrm/v1/post/' + postId + '/apply', method: 'POST', data: { seo_title: sug.seo_title, meta_description: sug.meta_description, focus_keyword: sug.focus_keyword } })
-        .then(function () { setMsg(__('Saved to Rank Math (can be rolled back in Changes & History). Reload the editor to see it in the Rank Math panel.', 'ai-seo-rank-manager')); load(); })
+        .then(function () { setMsg(__('Saved to Rank Math (can be rolled back in Changes & History). Reload the editor to see it in the Rank Math panel.', 'serplio')); load(); })
         .catch(function (e) { setMsg(e.message || 'Error'); })
         .finally(function () { setBusy(false); });
     }
@@ -51,42 +51,42 @@
     if (error) { body.push(el(C.Notice, { status: 'error', isDismissible: false, key: 'e' }, error)); }
     if (!data && !error) { body.push(el(C.Spinner, { key: 's' })); }
     if (data) {
-      body.push(el(C.PanelBody, { title: __('On-page score', 'ai-seo-rank-manager') + ': ' + data.score + '/100', initialOpen: true, key: 'score' },
+      body.push(el(C.PanelBody, { title: __('On-page score', 'serplio') + ': ' + data.score + '/100', initialOpen: true, key: 'score' },
         el('ul', { className: 'aisrm-ed-checks' }, data.checks.map(function (c, i) {
           return el('li', { key: i, style: { color: c.ok ? '#16a34a' : (c.level === 'error' ? '#dc2626' : '#b45309'), marginBottom: '4px' } }, (c.ok ? '✓ ' : '• ') + c.label);
         }))
       ));
       var g = data.gsc;
-      body.push(el(C.PanelBody, { title: __('Google queries (28 days)', 'ai-seo-rank-manager'), initialOpen: false, key: 'gsc' },
-        !g ? el('p', null, __('Search Console not connected or post not published.', 'ai-seo-rank-manager')) :
+      body.push(el(C.PanelBody, { title: __('Google queries (28 days)', 'serplio'), initialOpen: false, key: 'gsc' },
+        !g ? el('p', null, __('Search Console not connected or post not published.', 'serplio')) :
           g.error ? el(C.Notice, { status: 'warning', isDismissible: false }, g.error) :
-            !g.rows.length ? el('p', null, __('No Search Console data for this URL yet.', 'ai-seo-rank-manager')) :
+            !g.rows.length ? el('p', null, __('No Search Console data for this URL yet.', 'serplio')) :
               el('table', { style: { width: '100%', fontSize: '12px' } }, el('tbody', null, g.rows.map(function (r, i) {
                 return el('tr', { key: i }, el('td', null, r.query), el('td', null, r.clicks), el('td', null, r.position));
               })))
       ));
-      body.push(el(C.PanelBody, { title: __('Internal link ideas', 'ai-seo-rank-manager'), initialOpen: false, key: 'links' },
-        !data.links.length ? el('p', null, __('No natural anchors found.', 'ai-seo-rank-manager')) :
+      body.push(el(C.PanelBody, { title: __('Internal link ideas', 'serplio'), initialOpen: false, key: 'links' },
+        !data.links.length ? el('p', null, __('No natural anchors found.', 'serplio')) :
           el('ul', null, data.links.map(function (l, i) { return el('li', { key: i }, '"' + l.anchor + '" → ' + l.title); }))
       ));
-      body.push(el(C.PanelBody, { title: __('AI SEO suggestions', 'ai-seo-rank-manager'), initialOpen: true, key: 'ai' },
-        !data.ai_ready ? el('p', null, __('Add an OpenAI key in AI SEO Rank Manager → Settings.', 'ai-seo-rank-manager')) :
+      body.push(el(C.PanelBody, { title: __('AI SEO suggestions', 'serplio'), initialOpen: true, key: 'ai' },
+        !data.ai_ready ? el('p', null, __('Set up an AI provider in WordPress or add an OpenAI key in Serplio → Settings.', 'serplio')) :
           el('div', null,
-            el(C.Button, { variant: 'secondary', isBusy: busy, disabled: busy, onClick: suggest }, __('Generate suggestions', 'ai-seo-rank-manager')),
+            el(C.Button, { variant: 'secondary', isBusy: busy, disabled: busy, onClick: suggest }, __('Generate suggestions', 'serplio')),
             sug && el('div', { style: { marginTop: '12px' } },
-              field('seo_title', __('SEO title', 'ai-seo-rank-manager')),
-              field('meta_description', __('Meta description', 'ai-seo-rank-manager'), true),
-              field('focus_keyword', __('Focus keyword', 'ai-seo-rank-manager')),
-              sug.search_intent && el('p', null, __('Intent', 'ai-seo-rank-manager') + ': ' + sug.search_intent),
-              el(C.Button, { variant: 'primary', isBusy: busy, disabled: busy, onClick: apply }, __('Approve & save', 'ai-seo-rank-manager'))
+              field('seo_title', __('SEO title', 'serplio')),
+              field('meta_description', __('Meta description', 'serplio'), true),
+              field('focus_keyword', __('Focus keyword', 'serplio')),
+              sug.search_intent && el('p', null, __('Intent', 'serplio') + ': ' + sug.search_intent),
+              el(C.Button, { variant: 'primary', isBusy: busy, disabled: busy, onClick: apply }, __('Approve & save', 'serplio'))
             ),
             msg && el('p', { style: { marginTop: '8px' } }, msg)
           )
       ));
     }
     return el(wp.element.Fragment, null,
-      el(PluginSidebarMoreMenuItem, { target: 'aisrm-sidebar' }, 'AI SEO Rank Manager'),
-      el(PluginSidebar, { name: 'aisrm-sidebar', title: 'AI SEO Rank Manager', icon: 'chart-area' }, body)
+      el(PluginSidebarMoreMenuItem, { target: 'aisrm-sidebar' }, 'Serplio'),
+      el(PluginSidebar, { name: 'aisrm-sidebar', title: 'Serplio', icon: 'chart-area' }, body)
     );
   }
   wp.plugins.registerPlugin('aisrm-sidebar', { render: Sidebar, icon: 'chart-area' });

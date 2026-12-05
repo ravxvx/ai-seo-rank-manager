@@ -62,7 +62,7 @@ final class AISRM_UI {
         }
         $h .= '</tr></thead><tbody>';
         if (!$rows) {
-            $h .= '<tr><td colspan="' . count($headers) . '">' . esc_html($empty ?: __('No data.', 'ai-seo-rank-manager')) . '</td></tr>';
+            $h .= '<tr><td colspan="' . count($headers) . '">' . esc_html($empty ?: __('No data.', 'serplio')) . '</td></tr>';
         }
         $labels = array_values($headers);
         foreach ($rows as $r) {
@@ -85,7 +85,7 @@ final class AISRM_UI {
 
     /** Explicit "data not available" state – used instead of ever showing placeholder numbers. */
     public static function error_state($msg, $hint = '') {
-        return '<div class="aisrm-error-box"><strong>' . esc_html__('Data not available', 'ai-seo-rank-manager') . '</strong><p>' . esc_html($msg) . '</p>' . ($hint ? '<small>' . esc_html($hint) . '</small>' : '') . '</div>';
+        return '<div class="aisrm-error-box"><strong>' . esc_html__('Data not available', 'serplio') . '</strong><p>' . esc_html($msg) . '</p>' . ($hint ? '<small>' . esc_html($hint) . '</small>' : '') . '</div>';
     }
 
     public static function notice($msg, $type = 'info') {
@@ -105,7 +105,7 @@ final class AISRM_UI {
     public static function sparkline(array $values, $invert = false, $w = 120, $h = 28) {
         $vals = array_values(array_filter($values, static function ($v) { return $v !== null; }));
         if (count($vals) < 2) {
-            return '<span class="aisrm-muted">' . esc_html__('not enough data', 'ai-seo-rank-manager') . '</span>';
+            return '<span class="aisrm-muted">' . esc_html__('not enough data', 'serplio') . '</span>';
         }
         $min = min($vals);
         $max = max($vals);
@@ -136,7 +136,7 @@ final class AISRM_UI {
         }
         sort($labels);
         if (count($labels) < 2 || !$all) {
-            return self::empty_state(__('Not enough data for a chart', 'ai-seo-rank-manager'), __('At least two data points are needed.', 'ai-seo-rank-manager'));
+            return self::empty_state(__('Not enough data for a chart', 'serplio'), __('At least two data points are needed.', 'serplio'));
         }
         $max    = max($all) ?: 1;
         $n      = count($labels);
@@ -184,7 +184,7 @@ final class AISRM_UI {
     }
 
     public static function panel($name, array $args = [], $placeholder = '') {
-        return '<div class="aisrm-panel" data-panel="' . esc_attr($name) . '" data-args="' . esc_attr(wp_json_encode($args)) . '"><div class="aisrm-loading-box"><span class="spinner is-active"></span>' . esc_html($placeholder ?: __('Loading…', 'ai-seo-rank-manager')) . '</div></div>';
+        return '<div class="aisrm-panel" data-panel="' . esc_attr($name) . '" data-args="' . esc_attr(wp_json_encode($args)) . '"><div class="aisrm-loading-box"><span class="spinner is-active"></span>' . esc_html($placeholder ?: __('Loading…', 'serplio')) . '</div></div>';
     }
 
     public static function bytes($b) {

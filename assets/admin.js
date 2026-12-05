@@ -1,4 +1,4 @@
-/* AI SEO Rank Manager – admin UI */
+/* Serplio – admin UI */
 (function ($) {
   'use strict';
   var S = (window.AISRM && AISRM.strings) || {};
