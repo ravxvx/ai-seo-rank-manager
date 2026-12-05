@@ -425,7 +425,7 @@ final class AISRM_Admin {
                 $f('language', __('Output language', 'serplio'), $select('language', $s['language'], array_combine($l = ['English', 'Polish', 'Irish English', 'German', 'French', 'Spanish', 'Italian', 'Dutch', 'Portuguese', 'Czech', 'Ukrainian'], $l)));
                 break;
             case 'google':
-                $f('google_client_id', __('OAuth Client ID', 'serplio'), $text('google_client_id', $s['google_client_id'], 'text', '….apps.googleusercontent.com'));
+                $f('google_client_id', __('OAuth Client ID', 'serplio'), $text('google_client_id', $s['google_client_id'], 'text', __('Client ID from Google Cloud → Credentials', 'serplio')));
                 $f('google_client_secret', __('OAuth Client secret', 'serplio'), $secret('google_client_secret'));
                 echo '<div class="aisrm-note"><b>' . esc_html__('Google Cloud setup', 'serplio') . '</b><ol><li>' . esc_html__('Create a project at console.cloud.google.com and enable: Google Search Console API, Google Analytics Data API, Google Analytics Admin API.', 'serplio') . '</li><li>' . esc_html__('OAuth consent screen: add your Google account as a test user (or publish the app).', 'serplio') . '</li><li>' . esc_html__('Credentials → Create OAuth client ID → Web application. Authorised redirect URI:', 'serplio') . ' <code>' . esc_html(AISRM_Google::redirect_uri()) . '</code></li></ol></div>';
                 if (AISRM_Google::is_configured()) {

@@ -4,7 +4,7 @@ Tags: seo, ai seo, search console, keyword research, woocommerce seo
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 5.1.0
+Stable tag: 5.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -125,6 +125,9 @@ Reports → "Open printable / PDF", then use your browser's Print → Save as PD
 
 == Changelog ==
 
+= 5.1.1 =
+* Fixed: removed a remote domain used as a form placeholder (Plugin Check).
+
 = 5.1.0 =
 * Changed: plugin renamed to Serplio (slug and text domain "serplio").
 * New: AI features use the WordPress AI Client (WordPress 7.0+) when a provider is configured; OpenAI stays available as a fallback.
@@ -159,6 +162,9 @@ Reports → "Open printable / PDF", then use your browser's Print → Save as PD
 * Initial release.
 
 == Upgrade Notice ==
+
+= 5.1.1 =
+Small Plugin Check fix.
 
 = 5.1.0 =
 Renamed to Serplio. Security hardening and WordPress AI Client support.

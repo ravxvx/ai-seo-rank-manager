@@ -2,7 +2,7 @@
 
 WordPress plugin by [SmartSite](https://smartsite.ie) that works alongside Rank Math. It connects Google Search Console, GA4, DataForSEO, PageSpeed Insights and OpenAI. Every change it makes goes through an approval queue with history and rollback.
 
-**Version:** 5.1.0 · **Requires:** WordPress 6.2+, PHP 7.4+ · **Text domain:** `serplio`
+**Version:** 5.1.1 · **Requires:** WordPress 6.2+, PHP 7.4+ · **Text domain:** `serplio`
 
 ## Features
 
