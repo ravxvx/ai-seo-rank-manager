@@ -1,10 +1,18 @@
 name: Deploy to WordPress.org
 
-# Runs when you publish a GitHub release (tag like v5.0.1).
-# Needs repository secrets SVN_USERNAME and SVN_PASSWORD (your wordpress.org login).
+# Runs when you publish a GitHub release (tag like 5.1.1 or v5.1.1),
+# or by hand: Actions -> "Deploy to WordPress.org" -> Run workflow -> enter the version.
+# Needs repository secrets SVN_USERNAME and SVN_PASSWORD (your wordpress.org login)
+# and repository variable WPORG_LIVE = true.
 on:
   release:
     types: [published]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Plugin version to deploy (must match serplio.php and readme.txt Stable tag)
+        required: true
+        default: 5.1.1
 
 jobs:
   deploy:
@@ -13,8 +21,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Version from tag (v5.0.1 -> 5.0.1)
-        run: echo "VERSION=${GITHUB_REF_NAME#v}" >> "$GITHUB_ENV"
+      - name: Version from tag or manual input (v5.1.1 -> 5.1.1)
+        env:
+          INPUT_VERSION: ${{ inputs.version }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          V="${INPUT_VERSION:-$TAG}"
+          echo "VERSION=${V#v}" >> "$GITHUB_ENV"
 
       - name: Check that the tag matches the plugin version
         run: |
@@ -27,12 +40,15 @@ jobs:
         with:
           generate-zip: true
         env:
+          # .wordpress-org/ (icons, banners, screenshots) goes to SVN /assets
+          ASSETS_DIR: .wordpress-org
           SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
           SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
           SLUG: serplio
           VERSION: ${{ env.VERSION }}
 
       - name: Attach the ZIP to the GitHub release
+        if: github.event_name == 'release'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release upload "$GITHUB_REF_NAME" "${{ steps.deploy.outputs.zip-path }}" --clobber
+        run: gh release upload "${{ github.event.release.tag_name }}" "${{ steps.deploy.outputs.zip-path }}" --clobber

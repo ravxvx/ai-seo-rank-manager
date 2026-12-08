@@ -91,14 +91,19 @@ The crawler and robots/sitemap checks request pages of your own site only, plus 
 
 == Installation ==
 
-1. Upload the plugin ZIP in Plugins → Add New → Upload Plugin and activate it.
+1. In WordPress, go to Plugins → Add New, search for "Serplio", then click Install Now and Activate. (Or upload the plugin ZIP in Plugins → Add New → Upload Plugin.)
 2. Open Serplio → Settings.
-3. AI: add an OpenAI API key and choose models and a monthly budget.
+3. AI: on WordPress 7.0+ with an AI provider configured, nothing else is needed. Otherwise add an OpenAI API key, then choose models and a monthly budget.
 4. Google: create an OAuth client (Web application) in Google Cloud, enable Search Console API, Analytics Data API and Analytics Admin API, paste the Client ID and secret, add the redirect URI shown on the settings page, then click "Connect Google account" and choose your properties.
-5. DataForSEO: add your API login and password, location and language codes, and a monthly budget.
+5. DataForSEO (optional): add your API login and password, location and language codes, and a monthly budget.
 6. Optional: define `AISRM_ENCRYPTION_KEY` in wp-config.php so stored keys survive a change of WordPress salts.
 
+Every module works on its own: you can start with Search Console only and add the other services later.
+
 == Frequently Asked Questions ==
+
+= Is Serplio free? =
+Yes. The plugin is free and GPL licensed. Some connected services are paid by your own account: OpenAI (per request) and DataForSEO (per request). Google Search Console, GA4 and PageSpeed Insights are free. You can set a monthly budget cap for paid services.
 
 = Do I need Rank Math? =
 No, but it is recommended. SEO title, description and focus keyword are stored in Rank Math's fields so Rank Math outputs them.
@@ -108,6 +113,15 @@ No. AI suggestions and link insertions become pending changes. You approve them,
 
 = Why is some data shown as "not available"? =
 Because the related service is not connected, has no data for your site, or returned an error. The plugin never fills gaps with estimates.
+
+= Does it work with WooCommerce? =
+Yes. When WooCommerce is active, a WooCommerce SEO module appears with a store audit, AI product and category texts, extra product structured data and GA4 e-commerce revenue.
+
+= Where is my data stored? =
+In your own WordPress database. API keys and Google tokens are encrypted. Data is sent to an external service only when you connect it and use a feature that needs it (see "External services" below).
+
+= Is Serplio made by Rank Math, Google or OpenAI? =
+No. Serplio is an independent plugin by SmartSite.ie and is not affiliated with or endorsed by those companies.
 
 = How do I export a PDF report? =
 Reports → "Open printable / PDF", then use your browser's Print → Save as PDF.

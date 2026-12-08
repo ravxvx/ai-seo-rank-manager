@@ -8,6 +8,7 @@ on:
     paths:
       - readme.txt
       - .wordpress-org/**
+  workflow_dispatch:
 
 jobs:
   assets:
@@ -20,4 +21,5 @@ jobs:
           SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
           SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
           SLUG: serplio
+          ASSETS_DIR: .wordpress-org
           IGNORE_OTHER_FILES: true
